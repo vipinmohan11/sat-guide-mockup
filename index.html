@@ -58,6 +58,7 @@ summary{display:grid;grid-template-columns:1fr 22px;gap:12px;align-items:center;
 .pile .sticker{height:52px}.pile [aria-pressed=false] .sticker{filter:grayscale(1);opacity:.4}
 .looks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.looks button{height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--ink);font-weight:600}.looks [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 h2{font-size:22px;font-weight:800;margin:28px 0 8px}
+h3{font-size:19px;font-weight:800;margin:22px 0 2px}
 nav button{font-size:16px}
 summary small{display:block;font-weight:400;font-size:15px;margin-top:2px}
 .in2{padding:0 20px 16px}.in2 p{margin-bottom:8px}a.link{display:inline-block;color:inherit;margin-top:0;line-height:44px}
@@ -120,16 +121,20 @@ const X={
 'SAT day':['Eat breakfast. You know this test by now.',['Pack your laptop and charger','Pack your photo ID and admission ticket','Leave early']],
 'Off':['No SAT today.',[]]};
 function topic(i){const w=i/7|0,d=i%7;if(i===SATday)return'SAT day';if(i>=67)return'Off';if(classes.includes(d))return'Class';if(d===4)return'Off';if(d===5)return w%2?'Full test':'Mix';if(d===6)return'Fix it';return weak.length?weak[i%weak.length]:'Weak spot'}
-// name, one line, details, typical SAT
-const U=[['Carnegie Mellon','A full robotics degree','Pittsburgh. The degree started in 2023 and sits inside the School of Computer Science, so expect a lot of code.','1450 to 1560','https://www.ri.cmu.edu/education/academic-programs/bachelor-of-science-in-robotics/'],
-['Michigan','A full robotics degree','Ann Arbor. Robotics has its own department. First-year students can start with ROB 102, an intro to AI and programming.','1370 to 1530','https://robotics.umich.edu/academics/undergraduate/'],
-['WPI','A full robotics degree','Worcester, near Boston. It has offered robotics engineering since 2007, one of the first in the US.','','https://www.wpi.edu/academics/study/robotics-engineering-bs'],
-['MIT','Any major, plus Autonomous Machines','Cambridge. You choose a major and add a certificate where you design and build autonomous robots.','1520 to 1570','https://neet.mit.edu/'],
-['Stanford','Computer science with robotics','California. Robotics is part of the AI path, and computer engineering has a robotics and mechatronics area.','1520 to 1570','https://cs.stanford.edu/degrees/undergrad/'],
-['Cornell','Any major, plus a robotics minor','Ithaca, New York. The minor is six courses about designing, building and programming robots.','','https://catalog.cornell.edu/programs/robotics-minor/'],
-['Georgia Tech','Any major, plus a robotics minor','Atlanta. Five engineering and computing schools run the minor together.','','https://catalog.gatech.edu/programs/minor-robotics/'],
-['Columbia','Robotics labs close to home','New York City. Undergraduates can take robotics courses and do research in the labs.','','https://robotics.columbia.edu/'],
-['Penn','Research in the GRASP robotics lab','Philadelphia. Undergraduates can join research with professors.','','https://www.grasp.upenn.edu/academics/']];
+// group, what it means, then per university: name, one line, details, typical SAT, link.
+const U=[['Study robotics itself','Robotics is your major from the start.',[
+['Carnegie Mellon','Robotics with a lot of code','Pittsburgh. The degree started in 2023 and sits inside the School of Computer Science.','1500 to 1560','https://www.ri.cmu.edu/education/academic-programs/bachelor-of-science-in-robotics/'],
+['Michigan','A whole department just for robotics','Ann Arbor. First-year students can start with ROB 102, an intro to AI and programming.','1370 to 1530','https://robotics.umich.edu/academics/undergraduate/'],
+['WPI','Robotics engineering since 2007','Worcester, near Boston. It was one of the first in the US to offer this degree.','','https://www.wpi.edu/academics/study/robotics-engineering-bs']]],
+['Mix robotics with another major','Pick computer science, engineering or something else, and add robotics.',[
+['MIT','Design and build autonomous robots','Cambridge. You choose any major and add the Autonomous Machines certificate.','1520 to 1570','https://neet.mit.edu/'],
+['Stanford','Robotics as part of AI','California. Computer engineering also has a robotics and mechatronics area.','1520 to 1570','https://cs.stanford.edu/degrees/undergrad/'],
+['Cornell','Design, build and program robots','Ithaca, New York. The robotics minor is six courses, next to your major.','','https://catalog.cornell.edu/programs/robotics-minor/'],
+['Georgia Tech','A minor run by five schools','Atlanta. The robotics minor is open to students in any major.','','https://catalog.gatech.edu/programs/minor-robotics/']]],
+['Join a robotics lab or team','Study what you like, and work on robots with other people.',[
+['Penn','Research in the GRASP robotics lab','Philadelphia. Undergraduates can join research with professors.','','https://www.grasp.upenn.edu/academics/'],
+['Columbia','Robotics labs in New York City','Undergraduates can take robotics courses and do research in the labs.','','https://robotics.columbia.edu/'],
+['Stony Brook','A student team that builds robots','Long Island. The robotics team enters international competitions and works on things like self-driving vehicles.','','https://stonybrook.edu/commcms/ceas-undergrad/student_organization/robotics_team.php']]]];
 // name, time, need, first step, then
 const P=[['Robot arm on your screen','One weekend','A laptop','Draw two lines joined at one point. Make each angle follow a slider.','Make the hand follow your mouse. You’ll need sine and cosine, the same ones as in the SAT.'],
 ['The plant that complains','One weekend','micro:bit and a soil sensor','Show a sad face when the soil is dry.','Log a week of data. Does it dry faster in the sun?'],
@@ -139,7 +144,7 @@ const P=[['Robot arm on your screen','One weekend','A laptop','Draw two lines jo
 ['What should I watch next?','One weekend','A laptop, some Python','Rate 20 series you’ve seen. Tag each one: funny, dark, romance, mystery.','Make it guess your rating for a new one. Was it right?'],
 ['Balance a stick','Two weekends','A laptop, some Python','Simulate a stick on a cart falling over.','Move the cart so the stick stays up. Landing a rocket upright is the same problem.']];
 const G=[['Your school’s robotics team','New season starts January 9','You don’t need experience. Find the teacher who runs it and ask if you can come and watch once.','https://www.firstinspires.org/robotics/frc','See how the competition works'],
-['MIT Beaver Works','Free online, opens February 1','Free online engineering courses from MIT. Start after your SAT on March 6. You can also apply for the summer program until March 31, but most places go to 11th graders.','https://bwsi.mit.edu/apply/','See how to join'],
+['MIT Beaver Works','Free online, opens February 1','Free online engineering courses from MIT. Start after your SAT on March 6. You can also apply for the summer program until March 31.','https://bwsi.mit.edu/apply/','See how to join'],
 ['Robotics week at Stony Brook','July 18 to 23, on Long Island','Build and program a robot with Arduino on a university campus. It costs money, so ask at home first. Sign-up opens January 4.','https://www.stonybrook.edu/precollege-summer/courses/robotics-engineering.html','See the course']];
 const spots=[[5,8],[36,5],[68,12],[8,52],[39,50],[70,54],[22,28],[54,30]],got={0:[5,8,-9],2:[60,38,10]};
 let tab='Today',day=8,wk=1,busy=false,fresh=-1,pick=-1,asked=false;const ticks={};
@@ -176,8 +181,8 @@ function robots(){return `<h1 class="title">Robots to build and places to go</h1
  ${G.map((g,i)=>`<details ${i?'':'open'}><summary><span>${g[0]}<small>${g[1]}</small></span>${down}</summary><div class="in2"><p>${g[2]}</p><a class="link" href="${g[3]}" target="_blank" rel="noopener">${g[4]}</a></div></details>`).join('')}
  <h2>Small things to build</h2><button class="link" style="margin:0 0 4px" onclick="pick=(pick+1+Math.floor(Math.random()*${P.length-1}))%${P.length};draw(1);document.querySelectorAll('.p')[pick].scrollIntoView({block:'center'})">Pick one for me</button>
  ${P.map((p,i)=>`<details class="p" ${i===pick?'open':''}><summary><span>${p[0]}<small>${p[1]}. ${p[2]}.</small></span>${down}</summary><div class="in2"><p><b>Start:</b> ${p[3]}</p><p><b>Then:</b> ${p[4]}</p></div></details>`).join('')}
- <h2>Universities and their robots</h2>
- ${U.map(u=>`<details><summary><span>${u[0]}<small>${u[1]}</small></span>${down}</summary><div class="in2"><p>${u[2]}</p>${u[3]?`<p>Half of the students there scored ${u[3]} on the SAT.</p>`:''}<a class="link" href="${u[4]}" target="_blank" rel="noopener">See the program</a></div></details>`).join('')}`}
+ <h2>Universities and their robots</h2><p>Which way sounds most like you?</p>
+ ${U.map(g=>`<h3>${g[0]}</h3><p class="find" style="margin-top:0">${g[1]}</p>${g[2].map(u=>`<details><summary><span>${u[0]}<small>${u[1]}</small></span>${down}</summary><div class="in2"><p>${u[2]}</p>${u[3]?`<p>Half of the students there scored ${u[3]} on the SAT.</p>`:''}<a class="link" href="${u[4]}" target="_blank" rel="noopener">See the program</a></div></details>`).join('')}`).join('')}`}
 function update(){const w=day/7|0,done=Object.entries(ticks).filter(([k])=>(parseInt(k)/7|0)===w).reduce((a,[,v])=>a+v.filter(Boolean).length,0);
  return `Hi Mom! Week ${w+1} of 10. ${done?`I checked off ${done} ${done===1?'step':'steps'} this week. `:''}${weak.length?`I’m working on ${weak.join(', ').toLowerCase()}. `:''}I’m doing okay.`}
 function stick(){return `<h1 class="title">${nick?safe(nick)+(/s$/i.test(nick)?'’':'’s'):'Your'} laptop lid</h1><p style="margin-top:8px">Tap what you’ve done. Then drag the sticker where you want it.</p>
