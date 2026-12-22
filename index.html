@@ -63,7 +63,8 @@ summary small{display:block;font-weight:400;font-size:15px;margin-top:2px}
 .in2{padding:0 20px 16px}.in2 p{margin-bottom:8px}a.link{display:inline-block;color:inherit;margin-top:0;line-height:44px}
 .in{width:100%;font:inherit;font-size:20px;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:14px 18px;margin-top:16px}
 textarea.in{font-size:17px;margin:0;resize:vertical;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.seven button{min-height:44px;border:2px solid var(--ink);border-radius:22px;font-weight:600;padding:0 15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.chips a,.seven button{min-height:44px;border:2px solid var(--ink);border-radius:22px;font-weight:600;padding:0 15px}
+.chips a{display:flex;align-items:center;text-decoration:none}
 .seven{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.seven button{padding:0;text-align:center;font-size:15px}
 .chips [aria-pressed=true],.seven [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .day small{font-size:15px;font-weight:600}
@@ -142,6 +143,8 @@ const G=[['Your school’s robotics team','New season starts January 9','You don
 ['Robotics week at Stony Brook','July 18 to 23, on Long Island','Build and program a robot with Arduino on a university campus. It costs money, so ask at home first. Sign-up opens January 4.','https://www.stonybrook.edu/precollege-summer/courses/robotics-engineering.html','See the course']];
 const spots=[[5,8],[36,5],[68,12],[8,52],[39,50],[70,54],[22,28],[54,30]],got={0:[5,8,-9],2:[60,38,10]};
 let tab='Today',day=8,wk=1,busy=false,fresh=-1,pick=-1,asked=false;const ticks={};
+// The WhatsApp number comes from the private link (#wa=...), never from this file. It stays on her phone.
+const phone=(()=>{const ok=v=>/^[1-9]\d{7,14}$/.test(v)?v:'';let v=ok(decodeURI(location.hash.match(/wa=([^&]*)/)?.[1]||'').replace(/\D/g,'').replace(/^00/,''));try{if(v)localStorage.wa=v;else v=ok(localStorage.wa||'')}catch(e){}return v})();
 const m=document.getElementById('m'),n=document.getElementById('n');
 const safe=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const date=(i,o={weekday:'long',month:'long',day:'numeric'})=>new Date(start+i*864e5).toLocaleDateString('en-US',{...o,timeZone:'UTC'});
@@ -159,7 +162,7 @@ function today(){const t=topic(day),k=T[t],x=X[t],s=steps(t),key=day+(busy?'b':'
  <div id="end">${full?end():''}</div>
  ${k?`<a class="cta" href="${BANK}" target="_blank" rel="noopener">Open the question bank</a><dl class="where">${['Test','Domain','Skill'].map((l,i)=>`<dt>${l}</dt><dd>${k[3][i]}</dd>`).join('')}</dl><button class="link" onclick="busy=!busy;draw(1)">${busy?'Back to 10 questions':'Only 10 minutes? Do 5 questions'}</button>`:x[2]?`<a class="cta" href="${x[2]}" target="_blank" rel="noopener">${x[3]}</a>`:t==='Weak spot'?`<button class="cta" onclick="go('Plan')">Pick your weak spots</button>`:''}
  ${ev!==undefined?`<p class="next"><b>${ev===day?'Today':ev-day===1?'Tomorrow':'In '+(ev-day)+' days'}:</b> ${events[ev]}</p>`:''}
- ${day%7===1?`<div class="photo"><div class="pic">An old picture of you two goes here</div><p>Hallo${nick?' '+safe(nick):''}! Is everything good?</p></div><div class="chips"><button onclick="send('All good here!')">All good</button><button onclick="send('Can you help me with something?')">I need help</button><button onclick="send('Can you call me this week?')">Call me</button></div><p class="note" role="status"></p>`:''}`}
+ ${day%7===1?`<div class="photo"><div class="pic">An old picture of you two goes here</div><p>Hallo${nick?' '+safe(nick):''}! Is everything good?</p></div><div class="chips">${[['All good','All good here!'],['I need help','Can you help me with something?'],['Call me','Can you call me this week?']].map(c=>phone?`<a href="https://wa.me/${phone}?text=${encodeURIComponent(c[1])}" target="_blank" rel="noopener">${c[0]}</a>`:`<button onclick="send('${c[1]}')">${c[0]}</button>`).join('')}</div>${phone?'<p class="find">This opens WhatsApp. Press send there.</p>':''}<p class="note" role="status"></p>`:''}`}
 function tick(k,i,b){ticks[k][i]=!ticks[k][i];b.setAttribute('aria-pressed',ticks[k][i]);document.getElementById('end').innerHTML=steps(topic(day)).every((_,j)=>ticks[k][j])?end():''}
 function move(d){day=Math.min(69,Math.max(0,day+d));wk=day/7|0;busy=false;draw()}
 async function send(t){if(navigator.share)try{await navigator.share({text:t})}catch(e){}else{let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){ok=0}m.querySelector('.note').textContent=ok?'Copied. Paste it into WhatsApp or Messages.':'This browser can’t share. Open the page on your phone and try again.'}}
