@@ -353,9 +353,8 @@ let tab='Now',week=0,lock=null,asking=false,robo='Join',way=0,fresh=-1,mom=false
 try{saved=JSON.parse(localStorage[K]||'{}')}catch(e){}
 load(saved);
 // The screens of any saved episode, or nothing if it no longer exists
-function screens(x){const o=run;run=x;const s=x&&scenes(x.id);run=o;return s?.[x.i]?s:null}
+function screens(x){const o=run;try{run=x;const s=x&&scenes(x.id);return Array.isArray(s)&&s[x.i]?s:null}catch(e){return null}finally{run=o}}
 function park(){if(run?.day!==undefined&&run.i<screens(run)?.length-1){if(run.t0&&!run.pause)run.pause=Date.now();keep=run}run=null}
-if(!screens(run))run=null;if(!screens(keep))keep=null;if(run&&run.on!==real)park();
 
 const m=document.getElementById('m'),n=document.getElementById('n');
 const safe=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -480,5 +479,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(r
 // Looks for a new version when the app starts, when she comes back to it, and every 10 minutes. sw.js then reloads the page.
 if('serviceWorker'in navigator&&location.protocol!=='file:'){let sw;const look4=()=>sw?.update().catch(()=>{});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>sw=r);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)look4()});setInterval(look4,6e5)}
-draw();
+// Go back to where she was. This has to stay at the very end: the screens need everything above.
+if(!screens(run))run=null;if(!screens(keep))keep=null;if(run&&run.on!==real)park();
+// Never leave her with an empty page: if a saved screen can't be shown, forget only that screen
+try{draw()}catch(e){run=keep=null;tab='Now';draw()}
 </script></body></html>
