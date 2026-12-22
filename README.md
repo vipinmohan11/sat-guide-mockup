@@ -1,0 +1,34 @@
+# SAT guide
+
+A ten-week SAT plan that works like a series. You get one episode a day, and Fridays are usually off.
+
+**Open it: https://vipinmohan11.github.io/sat-guide-mockup/**
+
+## What's in it
+
+- **Today** has a Play button. A normal episode is one tip, five questions without a clock, then ten with it. It takes about 40 minutes. If you only have 10, there's a short version.
+- **Episodes** shows every week. Some Saturdays are a full practice test. Sundays are Bloopers, where you redo what you got wrong.
+- **Robots** has small things to build, teams to join and universities where you can study this stuff.
+- **Tips** are for when you're stuck, too slow or making silly mistakes.
+- **You** is a laptop you can cover in stickers. The six color themes are in Settings.
+
+## Put it on your iPhone
+
+1. Open the link in Safari.
+2. Tap Share, then "Add to Home Screen".
+3. Open it with the red robot icon.
+
+It opens without internet after the first time. The practice questions do need internet.
+
+## Good to know
+
+- Your scores stay on your phone. You don't need an account for this app, and it has no ads.
+- New phone? Go to You, then Settings, and save a backup.
+- The questions are in the College Board's free [question bank](https://satsuite.collegeboard.org/practice/student-question-bank). You sign in there with a free College Board account, and the app tells you which ones to pick.
+- Taking the SAT on May 1 or June 5 instead of March 6? Change the date in Settings and the plan moves with it.
+
+## Want to see how it's made?
+
+The whole app is in one file, `index.html`. Download it, change a color, and open it in your browser. You can't break the real one.
+
+SAT is a trademark of the College Board, which didn't make this app and isn't connected to it.
