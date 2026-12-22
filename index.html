@@ -15,6 +15,9 @@
 :root{--bg:#b9dcff;--ink:#3b0613;--pop:#cf0a31;--onpop:#fff;--card:#fff;--pale:#fff0a3}
 [data-look=matcha]{--bg:#cfe0a4;--ink:#173c22;--pop:#1f5a33;--onpop:#fff;--card:#fffdf2;--pale:#ffbfd8}
 [data-look=night]{--bg:#20234f;--ink:#f4efff;--pop:#ffab7a;--onpop:#20234f;--card:#34386f;--pale:#2f5178}
+[data-look=peach]{--bg:#ffd3b8;--ink:#4a1230;--pop:#a80f4b;--onpop:#fff;--card:#fffaf5;--pale:#fff0b8}
+[data-look=ocean]{--bg:#0b3b52;--ink:#e6fbff;--pop:#7fe7d0;--onpop:#0b3b52;--card:#155570;--pale:#1f6b78}
+[data-look=mono]{--bg:#f2f2f2;--ink:#111;--pop:#111;--onpop:#fff;--card:#fff;--pale:#dcdcdc}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:400 17px/1.4 Brico,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -22,51 +25,46 @@ h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
 button,a{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 .app{max-width:430px;height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
-main{flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 20px 36px}
-nav{display:flex;gap:6px;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
-nav button{flex:1;text-align:center;height:48px;border-radius:24px;font-weight:700}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 20px 12px;overscroll-behavior:contain}
+nav{display:flex;gap:6px;padding:6px 14px max(10px,calc(env(safe-area-inset-bottom) - 8px))}
+nav:empty{display:none}
+nav button{flex:1;text-align:center;height:44px;border-radius:24px;font-weight:700}
 nav [aria-current]{background:var(--ink);color:var(--bg)}
 .top{display:flex;align-items:center;justify-content:space-between;font-weight:600}
 .arrows{display:flex}.arrows button{width:44px;height:44px;display:grid;place-items:center}.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.huge{font-weight:800;font-stretch:75%;line-height:.88;color:var(--pop);margin:16px 0 16px -3px;overflow-wrap:normal}
-.say{font-size:20px;line-height:1.3;max-width:19em}
-.steps{margin-top:24px}
-.step{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;width:100%;padding:13px 0}
+.huge{font-weight:800;font-stretch:75%;line-height:.88;color:var(--pop);margin:4px 0 8px -3px;overflow-wrap:normal}
+.say{font-size:18px;line-height:1.3;max-width:19em}
+.steps{margin-top:8px}
+.step{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 0}
 .tick{width:34px;height:34px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center}
 .tick svg{width:18px;stroke:var(--onpop);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .18s ease-out}
 [aria-pressed=true] .tick{background:var(--pop);border-color:var(--pop)}
 [aria-pressed=true] .tick svg{stroke-dashoffset:0}
-.step b{font-size:19px;line-height:1.2;display:block}
+.step b{font-size:18px;line-height:1.2;display:block}
 .step[aria-pressed=true] b{text-decoration:line-through;text-decoration-thickness:2px}
-.tip{background:var(--pale);border-radius:16px 16px 16px 4px;padding:18px 20px;margin:18px 0 4px}
-.tip b{display:block;font-size:19px;margin-bottom:4px}
-.cta{display:block;text-align:center;text-decoration:none;width:100%;background:var(--pop);color:var(--onpop);border-radius:32px;padding:18px;font-weight:700;font-size:19px;margin-top:16px}
+.tip{background:var(--pale);border-radius:16px 16px 16px 4px;padding:10px 14px;margin:10px 0 0;font-size:16px;line-height:1.35}
+.tip b{display:block;font-size:18px;margin-bottom:2px}
+.cta{display:block;text-align:center;text-decoration:none;width:100%;background:var(--pop);color:var(--onpop);border-radius:32px;padding:14px;font-weight:700;font-size:18px;margin-top:10px}
 .find{font-size:15px;margin-top:12px}
-.link{text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:44px;margin-top:10px}
-.done{font-size:38px;font-weight:800;font-stretch:75%;line-height:1;color:var(--pop);margin:24px 0 8px}
-.title{font-size:44px;font-weight:800;font-stretch:75%;line-height:.92}
-.weeks{display:flex;gap:6px;overflow-x:auto;margin:20px -20px 0;padding:4px 20px;scrollbar-width:none}
-.weeks button{flex:0 0 46px;height:46px;border-radius:50%;text-align:center;font-weight:700;border:2px solid var(--ink)}
-.weeks [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.day{display:grid;grid-template-columns:48px 1fr;width:100%;padding:12px 0;font-size:18px}
+.link{text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:44px;margin-top:2px}
+.done{font-size:34px;font-weight:800;font-stretch:75%;line-height:1;color:var(--pop);margin:10px 0 4px}
+.title{font-size:38px;margin:4px 0 0;font-weight:800;font-stretch:75%;line-height:.92}
+.day{display:grid;grid-template-columns:48px 1fr;align-items:center;width:100%;min-height:44px;padding:4px 0;font-size:18px;line-height:1.25}
 .day b{font-weight:700}.day.off{opacity:.72}.day.here span:last-child{background:var(--pale);border-radius:8px;padding:0 8px;margin-left:-8px;justify-self:start}
-details{background:var(--card);border-radius:16px;margin-top:10px}
-summary{display:grid;grid-template-columns:1fr 22px;gap:12px;align-items:center;padding:16px 20px;font-weight:700;font-size:20px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-.lid{position:relative;aspect-ratio:1.36;background:#d6d9df;border-radius:20px 20px 8px 8px;margin:20px 0 0;border:2px solid #aeb4be;touch-action:pan-y}
-.base{height:11px;background:#aeb4be;border-radius:0 0 14px 14px;margin:0 -8px 22px}
-.st{position:absolute;width:88px;height:88px;touch-action:none;cursor:grab}
+details{background:var(--card);border-radius:16px;margin-top:8px}
+summary{display:grid;grid-template-columns:1fr 22px;gap:12px;align-items:center;padding:10px 16px;font-weight:700;font-size:18px;line-height:1.25;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.lid{position:relative;aspect-ratio:1.7;background:var(--lid,#d6d9df);border-radius:20px 20px 8px 8px;margin:10px 0 0;border:2px solid #aeb4be;touch-action:pan-y}
+.base{height:11px;background:#aeb4be;border-radius:0 0 14px 14px;margin:0 -8px 12px}
+.st{position:absolute;width:76px;height:76px;touch-action:none;cursor:grab}
 .sticker{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #0005)}
 .st.new .sticker{animation:slap .2s ease-out}
 @keyframes slap{from{transform:scale(1.7) rotate(12deg);opacity:0}}
-.pile{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 14px}
-.pile button{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;min-height:56px;line-height:1.15;font-weight:600;font-size:16px}
-.pile .sticker{height:52px}.pile [aria-pressed=false] .sticker{filter:grayscale(1);opacity:.4}
-.looks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.looks button{height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--ink);font-weight:600}.looks [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-h2{font-size:22px;font-weight:800;margin:28px 0 8px}
-h3{font-size:19px;font-weight:800;margin:22px 0 2px}
+.pile{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px}
+.pile button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;line-height:1.15;font-weight:600;font-size:13px}
+.pile .sticker{width:50px;height:50px}.pile [aria-pressed=false] .sticker{filter:grayscale(1);opacity:.4}
 nav button{font-size:16px}
 summary small{display:block;font-weight:400;font-size:15px;margin-top:2px}
-.in2{padding:0 20px 16px}.in2 p{margin-bottom:8px}a.link{display:inline-block;color:inherit;margin-top:0;line-height:44px}
+.in2{padding:0 16px 6px;font-size:16px}.in2 p{margin-bottom:8px}a.link{display:inline-block;color:inherit;margin-top:0;line-height:44px}
 .in{width:100%;font:inherit;font-size:20px;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:14px 18px;margin-top:16px}
 textarea.in{font-size:17px;margin:0;resize:vertical;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.chips a,.seven button{min-height:44px;border:2px solid var(--ink);border-radius:22px;font-weight:600;padding:0 15px}
@@ -74,16 +72,34 @@ textarea.in{font-size:17px;margin:0;resize:vertical;display:block}
 .seven{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.seven button{padding:0;text-align:center;font-size:15px}
 .chips [aria-pressed=true],.seven [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .day small{font-size:15px;font-weight:600}
-.next{margin-top:20px;font-size:18px}
-.photo{background:#fff;color:#3b0613;width:230px;padding:12px 12px 16px;margin:34px auto 20px;rotate:-3deg;box-shadow:0 2px 8px #0003}
+.next{margin-top:8px;font-size:16px}
+.photo{background:#fff;color:#3b0613;width:230px;padding:12px 12px 16px;margin:28px auto 18px;rotate:-3deg;box-shadow:0 2px 8px #0003}
 .photo.plain{padding:22px 20px}
 .photo p{font-weight:600;line-height:1.25}
 summary .ic{transition:transform .18s ease-out}[open]>summary .ic{transform:rotate(180deg)}
 h1,h2,summary{text-wrap:balance}p,.tip,.step b{text-wrap:pretty}
 .next,.top,.weeks,.where{font-variant-numeric:tabular-nums}
-.where{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:14px 0 0;font-size:16px}.where dt{font-weight:700}.where dd{margin:0}
+.where{display:grid;grid-template-columns:auto 1fr;gap:0 12px;margin:8px 0 0;font-size:15px;line-height:1.3}.where dt{font-weight:700}.where dd{margin:0}
 .note{margin-top:12px;font-weight:600}.note:empty{display:none}
 .install{margin:22px 0 0;padding-left:1.3em;font-size:18px}.install li{margin-bottom:12px;padding-left:4px}
+.help{border:2px solid var(--ink);border-radius:22px;height:36px;padding:0 13px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px}
+.top>span:last-child{display:flex;align-items:center;gap:2px}
+.set{font-size:16px;font-weight:700;margin:10px 0 4px}
+.gear{width:40px;height:44px;display:grid;place-items:center}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.themes button{height:46px;border-radius:14px;border:2px solid #0003;font-weight:700;font-size:15px;text-align:center}
+.themes [aria-pressed=true]{border:3px solid var(--ink);outline:2px solid var(--bg);outline-offset:-5px}
+.lids{display:flex;gap:10px}.lids button{width:44px;height:44px;border-radius:50%;border:2px solid #0003}.lids [aria-pressed=true]{border:4px solid var(--ink)}
+.sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;font-weight:600;font-size:16px}
+.sw i{width:50px;height:30px;border-radius:15px;border:2px solid var(--ink);position:relative}.sw i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--ink);left:3px;top:3px;transition:transform .18s ease-out}
+.sw[aria-checked=true] i{background:var(--pop)}.sw[aria-checked=true] i::after{transform:translateX(20px);background:var(--onpop)}
+.seg{display:flex;gap:6px;margin:10px 0 4px}.seg button{flex:1;text-align:center;height:44px;border:2px solid var(--ink);border-radius:22px;font-weight:600;font-size:16px}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.way{display:block;width:100%;min-height:44px;padding:6px 14px;margin-top:6px;border:2px solid var(--ink);border-radius:16px;font-weight:700;line-height:1.2}
+.way[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fold{display:grid;grid-template-columns:1fr 22px;gap:12px;align-items:center;width:100%;min-height:52px;background:var(--card);border-radius:16px;padding:8px 16px;margin-top:8px;font-weight:700;line-height:1.25}
+.fold small{display:block;font-weight:400;font-size:15px}.fold .ic{transition:transform .18s ease-out}.fold[aria-expanded=true] .ic{transform:rotate(180deg)}
+.gift{height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:#3b0613;font-weight:600}
 ::selection{background:var(--pop);color:var(--onpop)}input,textarea{caret-color:var(--pop)}
 main{scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
@@ -96,7 +112,7 @@ const BANK='https://satsuite.collegeboard.org/practice/student-question-bank',BL
 // say, tip title, tip, then test / domain / skill as named in the official question bank
 const RW='Reading and Writing';
 const T={
-'Linear equations':['Straight lines, one unknown. These are easy points if you read the question twice.','Read the last line again','It might ask for 2x + 1. The value of x will be there too, as a wrong answer.',['Math','Algebra','Linear equations in one variable']],
+'Equations':['Straight lines, one unknown. These are easy points if you read the question twice.','Read the last line again','It might ask for 2x + 1. The value of x will be there too, as a wrong answer.',['Math','Algebra','Linear equations in one variable']],
 'Transitions':['However, therefore, for example. Which one links these two sentences?','Cover the choices','Read both sentences first. Does the second one agree, disagree or explain? Then look at the choices.',[RW,'Expression of Ideas','Transitions']],
 'Systems':['Two lines. Where do they cross, if they cross at all?','Let Desmos do it','Type in both equations and tap the point where they cross. Parallel lines mean no solution.',['Math','Algebra','Systems of two linear equations in two variables']],
 'Punctuation':['Commas, semicolons, colons. They follow rules, like math does.','Look for two full sentences','Can both sides stand alone? Then a comma can’t join them by itself. Use a period or a semicolon.',[RW,'Standard English Conventions','Boundaries']],
@@ -115,8 +131,12 @@ const S=[['Day one',1,'<circle cx="50" cy="50" r="42" fill="#cf0a31"/><text x="5
 ['Asked for help',1,'<path d="M12 12h76a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H50L28 94V72H12a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="#1696d2"/><text x="50" y="61" text-anchor="middle" font-size="52" font-weight="800" fill="#fff">?</text>'],
 ['Halfway',1,'<circle cx="50" cy="50" r="42" fill="#fff"/><path d="M50 8a42 42 0 0 1 0 84z" fill="#ff6a2b"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ff6a2b" stroke-width="6"/>'],
 ['SAT, finished',1,'<path d="M50 4v14" stroke="#3b0613" stroke-width="7"/><rect x="10" y="18" width="80" height="68" rx="20" fill="#9be7c4"/><circle cx="34" cy="46" r="9" fill="#3b0613"/><circle cx="66" cy="46" r="9" fill="#3b0613"/><path d="M34 66q16 12 32 0" fill="none" stroke="#3b0613" stroke-width="6" stroke-linecap="round"/>']];
-const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],start=Date.UTC(2026,11,28),SATday=68;
-const events={7:'Stony Brook robotics week opens for sign-up',12:'Robotics season starts. Ask your school team.',35:'Free MIT robotics courses open',53:'Last day to register for March 6',68:'SAT'};
+const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],SATday=68;
+const SATS={mar:['March 6',Date.UTC(2027,2,6),'Last day to register for March 6',Date.UTC(2027,1,19)],may:['May 1',Date.UTC(2027,4,1),'Last day to register for May 1',Date.UTC(2027,3,16)],jun:['June 5',Date.UTC(2027,5,5),'Last day to register for June 5',Date.UTC(2027,4,21)]};
+let sat='mar',start,events;
+function setSat(v){sat=SATS[v]?v:'mar';const a=SATS[sat];start=a[1]-SATday*864e5;events={};
+ for(const[t,e]of[[Date.UTC(2027,0,4),'Stony Brook robotics week opens for sign-up'],[Date.UTC(2027,0,9),'Robotics season starts. Ask your school team.'],[Date.UTC(2027,1,1),'Free MIT robotics courses open'],[a[3],a[2]],[a[1],'SAT']])events[Math.round((t-start)/864e5)]=e}
+setSat('mar');
 let classes=[],weak=[],nick='';
 const X={
 'Class':['You have class. That’s enough SAT for one day.',['Go to class','Do the homework','Write down one thing you didn’t get']],
@@ -126,7 +146,7 @@ const X={
 'Weak spot':['You haven’t picked any weak spots yet, so there’s nothing to practice.',[]],
 'SAT day':['Eat breakfast. You know this test by now.',['Pack your laptop and charger','Pack your photo ID and admission ticket','Leave early']],
 'Off':['No SAT today.',[]],
-'Get ready':['Your plan starts Monday, December 28.',['Pick your class days in Plan','Register for the SAT on March 6','Pick your weak spots after your next practice test']],
+get 'Get ready'(){return[`Your plan starts ${date(0)}.`,['Pick your class days in Plan',`Register for the SAT on ${SATS[sat][0]}`,'Pick your weak spots after your next practice test']]},
 'Robots':['The SAT is done. Now build something.',[]]};
 function topic(i){const w=i/7|0,d=i%7;if(i===PRE)return'Get ready';if(i===NEXT)return'Robots';if(i===SATday)return'SAT day';if(i===67)return'Off';if(classes.includes(d))return'Class';if(d===4)return'Off';if(d===5)return w%2?'Full test':'Mix';if(d===6)return'Fix it';return weak.length?weak[i%weak.length]:'Weak spot'}
 // group, what it means, then per university: name, one line, details, typical SAT, link.
@@ -152,17 +172,25 @@ const P=[['Robot arm on your screen','One weekend','A laptop','Draw two lines jo
 ['What should I watch next?','One weekend','A laptop, some Python','Rate 20 series you’ve seen. Tag each one: funny, dark, romance, mystery.','Make it guess your rating for a new one. Was it right?'],
 ['Balance a stick','Two weekends','A laptop, some Python','Simulate a stick on a cart falling over.','Move the cart so the stick stays up. Landing a rocket upright is the same problem.']];
 const G=[['Your school’s robotics team','New season starts January 9','You don’t need experience. Find the teacher who runs it and ask if you can come and watch once.','https://www.firstinspires.org/robotics/frc','See how the competition works'],
-['MIT Beaver Works','Free online, opens February 1','Free online engineering courses from MIT. Start after your SAT on March 6. You can also apply for the summer program until March 31.','https://bwsi.mit.edu/apply/','See how to join'],
+['MIT Beaver Works','Free online, opens February 1','Free online engineering courses from MIT. Start after your SAT. You can also apply for the summer program until March 31.','https://bwsi.mit.edu/apply/','See how to join'],
 ['Robotics week at Stony Brook','July 18 to 23, on Long Island','Build and program a robot with Arduino on a university campus. It costs money, so ask at home first. Sign-up opens January 4.','https://www.stonybrook.edu/precollege-summer/courses/robotics-engineering.html','See the course']];
-const spots=[[5,8],[36,5],[68,12],[8,52],[39,50],[70,54],[22,28],[54,30]],K='satguide';let got={};
+const spots=[[2,7],[27,4],[52,8],[76,5],[4,54],[29,57],[53,53],[75,56]],K='satguide';let got={};
 // The WhatsApp number comes from the private link (#wa=...), never from this file. It stays on her phone.
-const phone=(()=>{const ok=v=>/^[1-9]\d{7,14}$/.test(v)?v:'';let v=ok(decodeURI(location.hash.match(/wa=([^&]*)/)?.[1]||'').replace(/\D/g,'').replace(/^00/,''));try{if(v)localStorage[K+'-wa']=v;else v=ok(localStorage[K+'-wa']||'')}catch(e){}return v})();
-let tab='Today',busy=false,fresh=-1,pick=-1,asked=false,here=false,ticks={};
-// Day 0 is Monday, December 28. PRE is the page before that, NEXT the one after the SAT.
+let phone=(()=>{const ok=v=>/^[1-9]\d{7,14}$/.test(v)?v:'';let v=ok(decodeURI(location.hash.match(/wa=([^&]*)/)?.[1]||'').replace(/\D/g,'').replace(/^00/,''));try{if(v)localStorage[K+'-wa']=v;else v=ok(localStorage[K+'-wa']||'')}catch(e){}return v})();
+let tab='Today',busy=false,fresh=-1,pick=-1,asked=false,here=false,ticks={},xmas=false,edit='',section='Join',way=0,party=/xmas/.test(location.hash);
+// Day 0 is the Monday ten weeks before the chosen SAT. PRE is the page before that, NEXT the one after the SAT.
 const PRE=-1,NEXT=69,realDay=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-start)/864e5)},clamp=i=>Math.min(NEXT,Math.max(PRE,i));
 let real=realDay(),now=clamp(real),day=now,wk=Math.max(0,now)/7|0;
-try{const o=JSON.parse(localStorage[K]||'{}');({nick='',asked=false,classes=[],weak=[],got={},ticks={}}=o);if(o.look)document.documentElement.dataset.look=o.look}catch(e){}
-function save(){try{localStorage[K]=JSON.stringify({nick,asked,classes,weak,got,ticks,look:document.documentElement.dataset.look})}catch(e){}}
+let look='cherry',auto=false,lidc=0,wipe=false;
+const LOOKS={cherry:['Cherry','#b9dcff','#cf0a31'],matcha:['Matcha','#cfe0a4','#1f5a33'],night:['Night','#20234f','#ffab7a'],peach:['Peach','#ffd3b8','#a80f4b'],ocean:['Ocean','#0b3b52','#7fe7d0'],mono:['Mono','#f2f2f2','#111']},LIDS=[['Silver','#d6d9df'],['Pink','#ffc2dc'],['Yellow','#ffe27a'],['Mint','#b8ecd2'],['Sky','#bfe0ff']];
+const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener('change',()=>{if(auto)draw(1)});
+function load(o){nick=String(o.nick||'').slice(0,14);asked=!!o.asked;xmas=!!o.xmas;auto=!!o.auto;look=LOOKS[o.look]?o.look:'cherry';lidc=LIDS[o.lidc]?+o.lidc:0;
+ classes=(Array.isArray(o.classes)?o.classes:[]).filter(i=>D[i]).map(Number);weak=(Array.isArray(o.weak)?o.weak:[]).filter(t=>T[t]);got={};for(const[i,p]of Object.entries(o.got||{}))if(S[i]&&Array.isArray(p))got[+i]=[0,1,2].map(n=>Number(p[n])||0);
+ ticks={};for(const[k,v]of Object.entries(o.ticks||{}))if(Array.isArray(v))ticks[k]=v.map(Boolean);setSat(o.sat);toToday()}
+function toToday(){real=realDay();day=now=clamp(real);wk=Math.max(0,Math.min(68,now))/7|0;busy=false}
+const data=()=>({nick,asked,classes,weak,got,ticks,xmas,look,auto,lidc,sat});
+try{load(JSON.parse(localStorage[K]||'{}'))}catch(e){}
+function save(){try{localStorage[K]=JSON.stringify(data())}catch(e){}}
 const m=document.getElementById('m'),n=document.getElementById('n');
 const safe=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const shown=()=>day===now?real:day;
@@ -173,48 +201,68 @@ const end=()=>`<p class="done">Done${nick?', '+safe(nick):''}. ${T[topic(day)]?'
 const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,down=ic('M5 9l7 7 7-7');
 const ios=/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function hello(){n.innerHTML='';m.innerHTML=ios&&!navigator.standalone&&!here?`<h1 class="huge" style="font-size:96px;margin-top:50px">Hi.</h1><p class="say">Put this app on your Home Screen first.</p><ol class="install"><li>Tap the Share button in Safari. You may have to tap the three dots first.</li><li>Choose “Add to Home Screen”.</li><li>Open “SAT guide” from there.</li></ol><button class="link" onclick="here=true;draw()">Use it in the browser</button>`:`<h1 class="huge" style="font-size:96px;margin-top:70px">Hi.</h1><p class="say">What’s your name?</p><form onsubmit="event.preventDefault();nick=this.who.value.trim();asked=true;draw()"><input name="who" class="in" maxlength="14" autocomplete="given-name" aria-label="Your name"><button class="cta">Start</button></form><p class="find">Your name stays on this phone.</p>`}
-function today(){const t=topic(day),k=T[t],x=X[t],s=steps(t),key=day+'|'+t+(busy?'|b':''),c=ticks[key]=ticks[key]||[];
- const full=s.length&&s.every((_,i)=>c[i]),ev=Object.keys(events).map(Number).find(e=>e>=shown()),longest=Math.max(...t.split(' ').map(w=>w.length));
- return `<div class="top"><span>${date(shown())}</span><span class="arrows"><button aria-label="Day before" onclick="move(-1)">${ic('M15 5l-7 7 7 7')}</button><button aria-label="Next day" onclick="move(1)">${ic('M9 5l7 7-7 7')}</button></span></div>
- ${day===PRE?`<div class="photo plain" style="margin:16px auto 28px"><p>Merry Christmas${nick?', '+safe(nick):''}! I made this for you.</p></div>`:''}
- <h1 class="huge" style="font-size:min(${Math.min(96,Math.round(700/Math.max(longest,3)))}px,${(186/Math.max(longest,3)).toFixed(1)}vw)">${t}</h1><p class="say">${k?k[0]:x[0]}</p>
+// Christmas: once, on December 25, 2026 . Adding "xmas" to the link shows it early as a preview.
+function gift(){n.innerHTML='';const a=nick?['Merry','Christmas,',nick+'!']:['Merry','Christmas!'];
+ m.innerHTML=`<div class="gift"><h1 class="huge" style="font-size:min(84px,${(186/Math.max(...a.map(w=>w.length))).toFixed(1)}vw)">${a.map(safe).join('<br>')}</h1><p class="say" style="font-size:24px">I made this for you.</p><button class="cta" style="margin-top:28px" onclick="if(!party)xmas=true;party=false;document.getElementById('c')?.remove();draw()">Open it</button></div>`;confetti()}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.getElementById('c')?.remove();
+ const c=document.body.appendChild(Object.assign(document.createElement('canvas'),{id:'c'})),x=c.getContext('2d'),q=devicePixelRatio||1,W=innerWidth,H=innerHeight,col=['#cf0a31','#ffd21f','#ff8fc0','#1f5a33','#1696d2','#ff6a2b','#fff'];c.width=W*q;c.height=H*q;x.scale(q,q);
+ const b=[...Array(170)].map((_,i)=>{const l=i%2;return{x:l?-10:W+10,y:H*.72,vx:(l?1:-1)*(1+Math.random()*7.5),vy:-(7+Math.random()*13),s:6+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,f:col[i%col.length],o:i%3===0}});let t0=performance.now(),last=t0;
+ (function step(t){if(!c.isConnected)return;const d=Math.min(3,(t-last)/16.7);last=t;x.clearRect(0,0,W,H);for(const p of b){p.vy+=.22*d;p.vx*=1-.012*d;if(p.vy>3.4)p.vy=3.4;p.x+=p.vx*d;p.y+=p.vy*d;p.r+=p.vr*d;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.f;if(p.o){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*(1+Math.abs(Math.sin(p.r*2))));x.restore()}
+ if(t-t0<7000&&b.some(p=>p.y<H+20))requestAnimationFrame(step);else c.remove()})(t0)}
+const wa=t=>`https://wa.me/${phone}?text=${encodeURIComponent(t)}`;
+function today(){const t=topic(day),k=T[t],x=X[t],s=steps(t),key=(day===PRE?'pre-'+sat:start/864e5+day)+'|'+t+(busy?'|b':''),c=ticks[key]=ticks[key]||[],hi=day>=0&&day%7===4;
+ const full=s.length&&s.every((_,i)=>c[i]),ev=Object.keys(events).map(Number).sort((a,b)=>a-b).find(e=>e>=shown()),dist=ev-shown();
+ return `<div class="top"><span>${date(shown(),{weekday:'short',month:'short',day:'numeric'})}</span><span>${day!==now?`<button class="help" onclick="day=now;wk=Math.max(0,day)/7|0;busy=false;draw()">Today</button>`:phone?`<a class="help" href="${wa('Can you help me with something?')}" target="_blank" rel="noopener" aria-label="Ask for help on WhatsApp">Help</a>`:''}<span class="arrows"><button aria-label="Day before" onclick="move(-1)">${ic('M15 5l-7 7 7 7')}</button><button aria-label="Next day" onclick="move(1)">${ic('M9 5l7 7-7 7')}</button></span>${gear}</span></div>
+ <h1 class="huge" style="font-size:min(84px,${(178/Math.max(t.length,3)).toFixed(1)}vw)">${t}</h1><p class="say">${k?k[0]:x[0]}</p>
  ${k?`<div class="tip"><b>${k[1]}</b>${k[2]}</div>`:''}
- <div class="steps">${s.map((a,i)=>`<button class="step" aria-pressed="${!!c[i]}" onclick="tick('${key}',${i},this)"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg></span><b style="padding-top:5px">${a}</b></button>`).join('')}</div>
- <div id="end">${full?end():''}</div>
- ${k?`<a class="cta" href="${BANK}" target="_blank" rel="noopener">Open the question bank</a><dl class="where">${['Test','Domain','Skill'].map((l,i)=>`<dt>${l}</dt><dd>${k[3][i]}</dd>`).join('')}</dl><button class="link" onclick="busy=!busy;draw(1)">${busy?'Back to 10 questions':'Only 10 minutes? Do 5 questions'}</button>`:x[2]?`<a class="cta" href="${x[2]}" target="_blank" rel="noopener">${x[3]}</a>`:t==='Weak spot'?`<button class="cta" onclick="go('Plan')">Pick your weak spots</button>`:t==='Get ready'?`<button class="cta" onclick="go('Plan')">Open Plan</button>`:t==='Robots'?`<button class="cta" onclick="go('Robots')">Pick something to build</button>`:''}
- ${day!==now?`<p><button class="link" onclick="day=now;wk=Math.max(0,day)/7|0;busy=false;draw()">Back to today</button></p>`:''}
- ${ev!==undefined?`<p class="next"><b>${ev===shown()?'Today':ev-shown()===1?'Tomorrow':'In '+(ev-shown())+' days'}:</b> ${events[ev]}</p>`:''}
- ${day===PRE||day%7===1?`${day===PRE?'':`<div class="photo plain"><p>Hallo${nick?' '+safe(nick):''}! Is everything good?</p></div>`}<div class="chips" style="margin-top:20px">${[['All good','All good here!'],['I need help','Can you help me with something?'],['Call me','Can you call me this week?']].map(c=>phone?`<a href="https://wa.me/${phone}?text=${encodeURIComponent(c[1])}" target="_blank" rel="noopener">${c[0]}</a>`:`<button onclick="send('${c[1]}')">${c[0]}</button>`).join('')}</div>${phone?'<p class="find">This opens WhatsApp. Press send there.</p>':''}<p class="note" role="status"></p>`:''}`}
-function tick(k,i,b){ticks[k][i]=!ticks[k][i];save();b.setAttribute('aria-pressed',ticks[k][i]);document.getElementById('end').innerHTML=steps(topic(day)).every((_,j)=>ticks[k][j])?end():''}
+ <div class="steps">${s.map((a,i)=>`<button class="step" aria-pressed="${!!c[i]}" onclick="tick('${key}',${i},this)"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg></span><b>${a}</b></button>`).join('')}</div>
+  ${full?end():k?`<a class="cta" href="${BANK}" target="_blank" rel="noopener">Open the question bank</a><dl class="where">${['Test','Domain','Skill'].map((l,i)=>`<dt>${l}</dt><dd>${k[3][i]}</dd>`).join('')}</dl><button class="link" onclick="busy=!busy;draw(1)">${busy?'Back to 10 questions':'Only 10 minutes? Do 5 questions'}</button>`:x[2]?`<a class="cta" href="${x[2]}" target="_blank" rel="noopener">${x[3]}</a>`:t==='Weak spot'?`<button class="cta" onclick="edit='weak';go('Plan')">Pick your weak spots</button>`:t==='Get ready'?`<button class="cta" onclick="edit='class';go('Plan')">Open Plan</button>`:t==='Robots'?`<button class="cta" onclick="section='Build';go('Robots')">Pick something to build</button>`:''}
+ ${ev!==undefined?`<p class="next"><b>${dist===0?'Today':dist===1?'Tomorrow':'In '+dist+' days'}:</b> ${events[ev]}</p>`:''}
+ ${hi?`<div class="photo plain"><p>Hallo${nick?' '+safe(nick):''}! Is everything good?</p></div><div class="chips">${[['All good','All good here!'],['I need help','Can you help me with something?'],['Call me','Can you call me this week?']].map(c=>phone?`<a href="${wa(c[1])}" target="_blank" rel="noopener">${c[0]}</a>`:`<button onclick="send('${c[1]}')">${c[0]}</button>`).join('')}</div>${phone?'<p class="find" style="margin-top:8px">This opens WhatsApp. Press send there.</p>':''}<p class="note" role="status"></p>`:''}`}
+function tick(k,i,b){const n=steps(topic(day)).length,was=ticks[k].filter(Boolean).length===n;ticks[k][i]=!ticks[k][i];save();b.setAttribute('aria-pressed',ticks[k][i]);if(was!==(ticks[k].filter(Boolean).length===n))draw(1)}
 function move(d){day=clamp(day+d);wk=Math.max(0,day)/7|0;busy=false;draw()}
 async function send(t){if(navigator.share)try{await navigator.share({text:t})}catch(e){}else{let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){ok=0}m.querySelector('.note').textContent=ok?'Copied. Paste it into WhatsApp or Messages.':'This browser can’t share. Open the page on your phone and try again.'}}
 function flip(a,v){const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);draw(1)}
-function plan(){return `<h1 class="title">Ten weeks to March 6</h1>
- <h2>Class days</h2><div class="seven">${D.map((d,i)=>`<button aria-pressed="${classes.includes(i)}" onclick="flip(classes,${i})">${d}</button>`).join('')}</div>
- <h2>Weak spots</h2><p class="find" style="margin:0 0 10px">Pick two or three after each practice test. Your free days will use them.</p><div class="chips">${Object.keys(T).map(t=>`<button aria-pressed="${weak.includes(t)}" onclick="flip(weak,'${t}')">${t}</button>`).join('')}</div>
- <h2>Weeks</h2><div class="weeks" style="margin-top:0">${[...Array(10)].map((_,i)=>`<button aria-label="Week ${i+1}" aria-pressed="${i===wk}" onclick="wk=${i};const s=this.parentNode.scrollLeft;draw(1);document.querySelector('.weeks').scrollLeft=s">${i+1}</button>`).join('')}</div>
- <div style="margin-top:14px">${D.map((d,i)=>{const j=wk*7+i,t=topic(j);return`<button class="day ${t==='Off'?'off':''} ${j===now?'here':''}" onclick="day=${j};go('Today')"><b>${d}</b><span>${t}${events[j]&&j!==68?`<br><small>${events[j]}</small>`:''}</span></button>`}).join('')}</div>`}
-function robots(){return `<h1 class="title">Robots to build and places to go</h1>
- ${G.map((g,i)=>`<details ${i?'':'open'}><summary><span>${g[0]}<small>${g[1]}</small></span>${down}</summary><div class="in2"><p>${g[2]}</p><a class="link" href="${g[3]}" target="_blank" rel="noopener">${g[4]}</a></div></details>`).join('')}
- <h2>Small things to build</h2><button class="link" style="margin:0 0 4px" onclick="pick=(pick+1+Math.floor(Math.random()*${P.length-1}))%${P.length};draw(1);document.querySelectorAll('.p')[pick].scrollIntoView({block:'center'})">Pick one for me</button>
- ${P.map((p,i)=>`<details class="p" ${i===pick?'open':''}><summary><span>${p[0]}<small>${p[1]}. ${p[2]}.</small></span>${down}</summary><div class="in2"><p><b>Start:</b> ${p[3]}</p><p><b>Then:</b> ${p[4]}</p></div></details>`).join('')}
- <h2>Universities and their robots</h2><p>Which way sounds most like you?</p>
- ${U.map(g=>`<h3>${g[0]}</h3><p class="find" style="margin-top:0">${g[1]}</p>${g[2].map(u=>`<details><summary><span>${u[0]}<small>${u[1]}</small></span>${down}</summary><div class="in2"><p>${u[2]}</p>${u[3]?`<p>Half of the students there scored ${u[3]} on the SAT.</p>`:''}<a class="link" href="${u[4]}" target="_blank" rel="noopener">See the program</a></div></details>`).join('')}`).join('')}`}
-function update(){if(now===PRE)return 'Hi Mom! My SAT plan starts on December 28.';if(now===NEXT)return 'Hi Mom! The SAT is done.';
- const w=now/7|0,done=Object.entries(ticks).filter(([k])=>parseInt(k)>=0&&(parseInt(k)/7|0)===w).reduce((a,[,v])=>a+v.filter(Boolean).length,0);
+const fold=(id,a,b)=>`<button class="fold" aria-expanded="${edit===id}" onclick="edit=edit==='${id}'?'':'${id}';draw(1);if(edit)m.scrollTop=m.scrollHeight"><span>${a}<small>${b}</small></span>${down}</button>`;
+function plan(){const f=wk*7,md=i=>date(i,{month:'short',day:'numeric'});return `<h1 class="title">Ten weeks to ${SATS[sat][0]}</h1>
+ <div class="top" style="margin-top:6px"><span>Week ${wk+1}: ${md(f)} to ${md(f+6)}</span><span class="arrows"><button aria-label="Week before" onclick="wk=Math.max(0,wk-1);draw(1)">${ic('M15 5l-7 7 7 7')}</button><button aria-label="Next week" onclick="wk=Math.min(9,wk+1);draw(1)">${ic('M9 5l7 7-7 7')}</button></span></div>
+ ${D.map((d,i)=>{const j=f+i,t=topic(j);return`<button class="day ${t==='Off'?'off':''} ${j===now?'here':''}" onclick="day=${j};go('Today')"><b>${d}</b><span>${t}${events[j]&&j!==68?`<br><small>${events[j]}</small>`:''}</span></button>`}).join('')}
+ ${fold('class','Class days',classes.length?[...classes].sort().map(i=>D[i]).join(', '):'Tap to pick them')}${edit==='class'?`<div class="seven" style="margin-top:8px">${D.map((d,i)=>`<button aria-pressed="${classes.includes(i)}" onclick="flip(classes,${i})">${d}</button>`).join('')}</div>`:''}
+ ${fold('weak','Weak spots',weak.length?weak.join(', '):'Pick two or three after a practice test')}${edit==='weak'?`<div class="chips" style="margin-top:8px">${Object.keys(T).map(t=>`<button aria-pressed="${weak.includes(t)}" onclick="flip(weak,'${t}')">${t}</button>`).join('')}</div>`:''}`}
+const card=(a,b,c,open)=>`<details name="r" ${open?'open':''}><summary><span>${a}<small>${b}</small></span>${down}</summary><div class="in2">${c}</div></details>`,more=(u,t)=>`<a class="link" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+function robots(){return `<h1 class="title">Robots</h1>
+ <div class="seg">${['Join','Build','Study'].map(x=>`<button aria-pressed="${x===section}" onclick="section='${x}';pick=-1;draw()">${x}</button>`).join('')}</div>
+ ${section==='Join'?G.map((g,i)=>card(g[0],g[1],`<p>${g[2]}</p>${more(g[3],g[4])}`,!i)).join('')
+ :section==='Build'?`<button class="link" onclick="pick=(pick+1+Math.floor(Math.random()*${P.length-1}))%${P.length};draw(1);m.querySelectorAll('details')[pick].scrollIntoView({block:'nearest'})">Pick one for me</button>${P.map((p,i)=>card(p[0],p[1]+'. '+p[2]+'.',`<p><b>Start:</b> ${p[3]}</p><p><b>Then:</b> ${p[4]}</p>`,i===pick)).join('')}`
+ :`<p style="margin-top:8px">Which way sounds most like you?</p>${U.map((g,i)=>`<button class="way" aria-pressed="${i===way}" onclick="way=${i};draw(1)">${g[0]}</button>`).join('')}<p class="find" style="margin-top:12px">${U[way][1]}</p>${U[way][2].map(u=>card(u[0],u[1],`<p>${u[2]}</p>${u[3]?`<p>Half of the students there scored ${u[3]} on the SAT.</p>`:''}${more(u[4],'See the program')}`)).join('')}`}`}
+function update(){if(now===PRE)return `Hi Mom! My SAT plan starts ${date(0)}.`;if(now===NEXT)return 'Hi Mom! The SAT is done.';
+ const w=now/7|0,done=Object.entries(ticks).filter(([k])=>{const i=parseInt(k)-start/864e5;return i>=0&&(i/7|0)===w}).reduce((a,[,v])=>a+v.filter(Boolean).length,0);
  return `Hi Mom! Week ${w+1} of 10. ${done?`I checked off ${done} ${done===1?'step':'steps'} this week. `:''}${weak.length?`I’m working on ${weak.join(', ').toLowerCase()}. `:''}I’m doing okay.`}
-function stick(){return `<h1 class="title">${nick?safe(nick)+(/s$/i.test(nick)?'’':'’s'):'Your'} laptop lid</h1><p style="margin-top:8px">Tap what you’ve done. Then drag the sticker where you want it.</p>
+function stick(){return `<h1 class="title">${nick?safe(nick)+(/s$/i.test(nick)?'’':'’s'):'Your'} laptop lid</h1><p class="find" style="margin-top:4px">Tap what you’ve done, then drag the sticker around.</p>
  <div class="lid" id="lid">${Object.entries(got).map(([i,p])=>`<div class="st ${+i===fresh?'new':''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;rotate:${p[2]}deg">${svg(i)}</div>`).join('')||'<p class="empty">Your lid is empty. Tap a sticker below to put it here.</p>'}</div><div class="base"></div>
  <div class="pile">${S.map((s,i)=>`<button aria-pressed="${!!got[i]}" onclick="slap(${i})">${svg(i)}<span>${s[0]}</span></button>`).join('')}</div>
- <h2>Tell Mom how it’s going</h2><p class="find" style="margin:0 0 10px">Only if you want to. You can change the text first.</p><textarea id="mom" class="in" rows="4" aria-label="Message to Mom">${update()}</textarea><button class="cta" style="text-align:center" onclick="send(document.getElementById('mom').value)">Send to Mom</button><p class="note" role="status"></p>
- <h2>Colors</h2><div class="looks">${[['cherry','Cherry'],['matcha','Matcha'],['night','Night']].map(l=>`<button aria-pressed="${(document.documentElement.dataset.look||'cherry')===l[0]}" onclick="document.documentElement.dataset.look='${l[0]}';draw(1)">${l[1]}</button>`).join('')}</div>`}
+ ${fold('mom','Tell Mom how it’s going','Only if you want to')}${edit==='mom'?`<textarea id="mom" class="in" style="margin-top:8px" rows="4" aria-label="Message to Mom">${update()}</textarea><button class="cta" onclick="send(document.getElementById('mom').value)">Send to Mom</button><p class="note" role="status"></p>`:''}`}
+const gear=`<button class="gear" aria-label="Settings" onclick="wipe=false;go('Settings')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.4"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>`;
+function settings(){return `<div class="top"><h1 class="title">Settings</h1><button class="help" onclick="go('Today')">Done</button></div>
+ <p class="set">Name</p><input class="in" style="margin:0;padding:8px 14px;font-size:17px" maxlength="14" aria-label="Name" value="${safe(nick)}" onchange="nick=this.value.trim();save()">
+ <p class="set">My SAT date</p><div class="seg" style="margin:0">${Object.keys(SATS).map(v=>`<button aria-pressed="${v===sat}" onclick="setSat('${v}');toToday();draw(1)">${SATS[v][0]}</button>`).join('')}</div><p class="find" style="margin-top:4px">Ten-week plan from ${date(0,{month:'long',day:'numeric'})}.</p>
+ <p class="set">Theme</p><div class="themes">${Object.entries(LOOKS).map(([k,l])=>`<button style="background:${l[1]};color:${l[2]}" aria-pressed="${k===look}" onclick="look='${k}';draw(1)">${l[0]}</button>`).join('')}</div>
+ <button class="sw" role="switch" aria-checked="${auto}" onclick="auto=!auto;draw(1)"><span>Use Night when my phone is dark</span><i></i></button>
+ <p class="set" style="margin-top:4px">Laptop lid</p><div class="lids">${LIDS.map((l,i)=>`<button style="background:${l[1]}" aria-label="${l[0]}" aria-pressed="${i===lidc}" onclick="lidc=${i};draw(1)"></button>`).join('')}</div>
+ <p class="set">New phone?</p><div class="seg" style="margin:0"><button onclick="backup()">Save a backup</button><button onclick="document.getElementById('bf').click()">Load a backup</button></div><input id="bf" type="file" accept=".json,application/json" hidden onchange="restore(this.files[0])"><p class="note" role="status" style="margin-top:6px"></p>
+ ${wipe?`<p class="set">Delete your name, checkmarks and stickers? You can’t undo this.</p><div class="seg" style="margin:0"><button onclick="wipe=false;draw(1)">Keep everything</button><button style="background:var(--pop);color:var(--onpop);border-color:var(--pop)" onclick="load({xmas});wipe=false;tab='Today';draw()">Delete everything</button></div>`:`<button class="link" onclick="wipe=true;draw(1);m.scrollTop=m.scrollHeight">Start over</button>`}`}
+const tell=t=>{const e=m.querySelector('.note');if(e)e.textContent=t};
+async function backup(){const f=new File([JSON.stringify({app:'satguide',phone,...data()})],'sat-guide-backup.json',{type:'application/json'});
+ if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+ const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(f),download:f.name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);tell('Backup saved to your downloads.')}
+async function restore(f){try{const o=JSON.parse(await f.text());if(o.app!=='satguide')throw 0;load(o);if(!phone&&/^[1-9]\d{7,14}$/.test(o.phone)){phone=o.phone;try{localStorage[K+'-wa']=phone}catch(e){}}draw(1);tell('Backup loaded.')}catch(e){tell('That file isn’t a SAT guide backup. Pick the file called sat-guide-backup.json.')}}
 function slap(i){if(got[i])delete got[i];else{got[i]=[...spots[i],(i*37%25)-12];fresh=i}draw(1);fresh=-1}
 m.addEventListener('pointerdown',e=>{const s=e.target.closest('.st');if(!s)return;e.preventDefault();const r=document.getElementById('lid').getBoundingClientRect(),p=got[s.dataset.i],x=e.clientX,y=e.clientY,a=p[0],b=p[1];s.setPointerCapture(e.pointerId);
- s.onpointermove=v=>{p[0]=Math.min(78,Math.max(-3,a+(v.clientX-x)/r.width*100));p[1]=Math.min(68,Math.max(-4,b+(v.clientY-y)/r.height*100));s.style.left=p[0]+'%';s.style.top=p[1]+'%'};
+ s.onpointermove=v=>{p[0]=Math.min(78,Math.max(-3,a+(v.clientX-x)/r.width*100));p[1]=Math.min(66,Math.max(-4,b+(v.clientY-y)/r.height*100));s.style.left=p[0]+'%';s.style.top=p[1]+'%'};
  s.onpointerup=s.onpointercancel=()=>{s.onpointermove=null;save()}});
-function draw(keep){save();document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(!asked)return hello();const y=m.scrollTop,f=keep?[...m.querySelectorAll('button')].indexOf(document.activeElement):-1;m.innerHTML={Today:today,Plan:plan,Robots:robots,Stickers:stick}[tab]();m.scrollTop=keep?y:0;if(f>=0)m.querySelectorAll('button')[f]?.focus({preventScroll:true});
+function draw(keep){save();document.documentElement.dataset.look=auto&&dark.matches?'night':look;document.documentElement.style.setProperty('--lid',LIDS[lidc][1]);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(!asked)return hello();if(party||(start/864e5+real===Date.UTC(2026,11,25)/864e5&&!xmas))return gift();const y=m.scrollTop,f=keep?[...m.querySelectorAll('button')].indexOf(document.activeElement):-1;m.innerHTML={Today:today,Plan:plan,Robots:robots,Stickers:stick,Settings:settings}[tab]();m.scrollTop=keep?y:0;if(f>=0)m.querySelectorAll('button')[f]?.focus({preventScroll:true});
  n.innerHTML=['Today','Plan','Robots','Stickers'].map(t=>`<button ${t===tab?'aria-current="page"':''} onclick="go('${t}')">${t}</button>`).join('')}
-function go(t){tab=t;draw()}
+function go(t){if(t!=='Plan'||tab==='Plan')edit='';tab=t;draw()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden||realDay()===real)return;real=realDay();day=now=clamp(real);wk=Math.max(0,now)/7|0;busy=false;draw()});
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 draw();
