@@ -93,6 +93,21 @@ table+p,.chart+p,table~.small{margin-top:14px}
 .seven{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
 .seven button{height:46px;border:2px solid currentColor;border-radius:23px;text-align:center;font-size:14px;font-weight:600}
 
+.foot.one{grid-template-columns:1fr;min-height:58px;position:relative}
+.hint{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:700}
+.reads{cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vh:focus-visible{position:static;width:auto;height:44px;clip-path:none}
+.sp{background:var(--card);border-radius:14px;padding:14px 18px;margin-top:10px}.sp+p{margin-top:16px}
+.sp b,.sp em{display:block}.sp em{font-style:normal;color:var(--pop);font-size:42px;font-weight:800;font-stretch:75%;line-height:1;margin:2px 0 4px;text-wrap:balance}.sp span{font-size:16px}
+.scene .cap{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-top:14px}
+.scene .tl{padding:0;font-weight:700;font-size:19px}
+.tl li{list-style:none;display:grid;grid-template-columns:34px 1fr auto;align-items:center;min-height:66px;position:relative;margin:0;padding:0}
+.tl li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ink);z-index:1;margin-left:3px}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:10px;top:33px;height:66px;width:4px;background:var(--ink)}
+.tl .c::before{background:var(--pop);width:26px;height:26px;margin-left:-1px}
+.tl time{font-size:34px;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums}.tl .c time{color:var(--pop)}
+
 /* Episodes */
 .title{color:var(--ink);font-size:40px;margin-top:4px}
 .seg{display:flex;gap:6px;margin:8px 0}
@@ -109,10 +124,14 @@ table+p,.chart+p,table~.small{margin-top:14px}
 .ok{width:24px;height:24px;border-radius:50%;background:var(--pop);color:var(--onpop);display:grid;place-items:center}.ok svg{width:15px;height:15px;stroke-width:4}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .two .pill{height:44px;justify-content:center}
-.tile{min-height:192px;border-radius:14px;padding:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.tile{min-height:160px;border-radius:14px;padding:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .tile b{font-size:26px;font-weight:800;font-stretch:75%;line-height:.95;position:relative}
 .tile small{font-size:14px;font-weight:600;line-height:1.2;margin-top:4px;position:relative}
-.tile svg.a{position:absolute;right:-10px;top:-10px;width:104px;height:104px}
+.tile svg.a{position:absolute;right:-8px;top:-10px;width:74px;height:74px}
+.wide{display:grid;grid-template-columns:1fr 24px;align-items:center;width:100%;min-height:76px;border-radius:14px;padding:12px 16px;margin-top:10px;background:var(--pop);color:var(--onpop)}
+.wide b{display:block;font-size:26px;font-weight:800;font-stretch:75%;line-height:1}.wide small{font-size:14px;font-weight:600}
+.res{display:grid;grid-template-columns:1fr 22px;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:11px 16px;margin-top:8px;line-height:1.25;text-decoration:none}
+.res b{font-size:18px}.res small{display:block;font-size:15px}.res .tag{font-weight:700;color:var(--pop)}
 details{background:var(--sheet);border-radius:14px;margin-top:8px}
 summary{display:grid;grid-template-columns:1fr 22px;gap:12px;align-items:center;padding:9px 16px;font-weight:700;font-size:18px;line-height:1.25;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -259,33 +278,36 @@ const PL=(h,l,x='')=>({h,b:`<ol>${l.map(i=>`<li>${i}</li>`).join('')}</ol>${x}`}
 const PT=(h,rows,x='')=>({h,b:`<table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table>${x?`<p>${x}</p>`:''}`});
 const chart=(r,x)=>`<div class="chart">${r.map(x=>`<div><b><span>${x[0]}</span><span>${x[1]} to ${x[2]}</span></b><i style="width:${(x[1]+x[2])/2/15*100}%"></i></div>`).join('')}</div><p>${x}</p>`;
 const where=t=>`<dl class="where">${['Test','Domain','Skill'].map((l,i)=>`<dt>${l}</dt><dd>${T[t][3][i]}</dd>`).join('')}<dt>Level</dt><dd>${LV[lvl(t)]}</dd></dl>${ext(BANK,'Open the question bank','ghost')}`;
-const PACE=PT('Your speed',[['Test','Per question'],['Reading and Writing','71 seconds'],['Math','95 seconds']],'That’s the average. Easy ones take half of it, so save the rest for the hard ones.');
-const CLASSDAYS=()=>({h:'When do you have class?',b:`<p>Those days stay free. Class is enough.</p><div class="seven">${D.map((d,i)=>`<button aria-pressed="${classes.includes(i)}" onclick="flip(classes,${i})">${d}</button>`).join('')}</div>`});
-const WEAK=()=>({h:'What’s hard for you right now?',k:'long',b:`<p>Pick two or three. Don’t know yet? Come back after your next practice test.</p><div class="chips">${Object.keys(T).map(t=>`<button aria-pressed="${weak.includes(t)}" onclick="flip(weak,'${t}')">${t}</button>`).join('')}</div>`});
+// Slightly faster than the official 71 and 95 seconds, so the numbers are easy to remember and 2 minutes are left to check
+const FAST={h:'How fast?',b:`<div class="sp"><b>Reading and Writing</b><em>9 questions in 10 minutes</em><span>A little over 1 minute each</span></div><div class="sp"><b>Math</b><em>2 questions in 3 minutes</em><span>A minute and a half each</span></div><p>Go this fast and you have 2 minutes left at the end to check.</p>`};
+const line4=(h,p,rows)=>({h,b:`<p>${p}</p><p class="cap"><span>When you finish</span><span>The clock should say</span></p><ol class="tl">${rows.map((r,i)=>`<li class="${i%3?'c':''}">${r[0]}<time>${r[1]}</time></li>`).join('')}</ol><p class="small">Behind? Speed up on the next easy one.</p>`});
+const READCLOCK=line4('Reading clock','There are two reading modules. Each one has 27 questions and 32 minutes. Only look twice.',[['Start','32:00'],['Question 9','22:00'],['Question 18','12:00'],['Question 27','2:00']]);
+const MATHCLOCK=line4('Math clock','There are two math modules. Each one has 22 questions and 35 minutes. Only look twice.',[['Start','35:00'],['Question 8','23:00'],['Question 16','11:00'],['Question 22','2:00']]);
+const CLASSDAYS=()=>({h:'When do you have class?',act:'Next',pick:1,b:`<p>Those days stay free. Class is enough.</p><div class="seven">${D.map((d,i)=>`<button aria-pressed="${classes.includes(i)}" onclick="flip(classes,${i})">${d}</button>`).join('')}</div>`});
+const WEAK=()=>({h:'What’s hard for you right now?',act:'Next',pick:1,k:'long',b:`<p>Pick two or three. Don’t know yet? Come back after your next practice test.</p><div class="chips">${Object.keys(T).map(t=>`<button aria-pressed="${weak.includes(t)}" onclick="flip(weak,'${t}')">${t}</button>`).join('')}</div>`});
 const PACK=['MacBook, charged, and the charger','Photo ID and admission ticket','A snack and water'];
 function scenes(id){
  if(T[id]){const s=run?.short,q=s?5:10,min=isMath(id)?(s?8:16):(s?6:12);
   return[P1(T[id][1],T[id][2]),PL('How to do it',HOW[id]),
-   ...(s?[]:[{h:'Five, no clock',b:`<p>Try to get every one right. Check the answer after each question.</p>${where(id)}`}]),
+   ...(s?[]:[{h:'Five, no clock',act:'I did all five',b:`<p>Try to get every one right. Check the answer after each question.</p>${where(id)}`}]),
    {timer:[q,min],pre:s?where(id):''},{h:'How many right?',count:q},{result:q}]}
  return({
  'Mix':[P1('Two tests in one','10 math questions, then 10 reading questions. All topics, Medium.','On test day you switch from reading to math after a 10-minute break. This is practice for that.'),{timer:[20,28],pre:ext(BANK,'Open the question bank','ghost')},{h:'How many right?',count:20},{result:20}],
  'Full test':[PL('Before you start',['MacBook charged, Bluebook open.','Phone in another room.','Do it in the morning, like the real one.']),
-  PT('Reading and Writing',[['After question','Time left'],['9','21 min'],['18','11 min'],['27','0 min']],'Two modules, 27 questions and 32 minutes each. Only look at the clock at 9 and 18.'),
-  PT('Math',[['After question','Time left'],['7','24 min'],['14','13 min'],['22','0 min']],'Two modules, 22 questions and 35 minutes each. You can use Desmos the whole time.'),
-  P1('Stuck? Move.','After about 90 seconds: guess, mark it for review, go on.','Never leave one empty. A guess is better than nothing.'),
-  {h:'Go',b:`<p>2 hours and 14 minutes, with a 10-minute break in the middle.</p><p>After it, write down the two topics that felt worst.</p>${ext(BLUE,'Open Bluebook','ghost')}`},
+  READCLOCK,MATHCLOCK,
+  P1('Stuck? Move.','After about 90 seconds: guess, mark it for review, go on.','Never leave one empty. And in math, you can use Desmos the whole time.'),
+  {h:'Go',act:'I finished the test',b:`<p>2 hours and 14 minutes, with a 10-minute break in the middle.</p><p>After it, write down the two topics that felt worst.</p>${ext(BLUE,'Open Bluebook','ghost')}`},
   P1('That was the big one','Close the laptop. The answers can wait until tomorrow.')],
- 'Bloopers':[P1('Pick 10 you got wrong','From this week, or from your last full test. More than 10 is too many for one day.'),
-  P1('Do them again','Don’t look at the answer. Right this time? It was just a mistake. Wrong again? You need to learn that one.'),
-  {h:'Why did it happen?',b:`<p>Write one of these next to each question.</p><ul class="dot" style="margin-top:12px">${Object.keys(SLIP).map(x=>`<li>${x}</li>`).join('')}</ul>`},
-  P1('Write one rule','For each one you need to learn, write one sentence. Like “Two full sentences need a semicolon.”','Keep them all on one page. You’ll read it the night before the test.'),
+ 'Bloopers':[{...P1('Pick 10 you got wrong','From this week, or from your last full test. More than 10 is too many for one day.'),act:'I have my 10'},
+  {...P1('Do them again','Don’t look at the answer. Right this time? It was just a mistake. Wrong again? You need to learn that one.'),act:'I did them again'},
+  {h:'Why did it happen?',act:'I labeled them',b:`<p>Write one of these next to each question.</p><ul class="dot" style="margin-top:12px">${Object.keys(SLIP).map(x=>`<li>${x}</li>`).join('')}</ul>`},
+  {...P1('Write one rule','For each one you need to learn, write one sentence. Like “Two full sentences need a semicolon.”','Keep them all on one page. You’ll read it the night before the test.'),act:'I wrote them down'},
   {h:'Which one came up most?',slip:1},{result:0}],
- 'Night before':[P1('Read one page','The rules you wrote down on Sundays. Then stop.'),PL('Pack it now',PACK),P1('Go to bed','Set two alarms. You’re done studying.')],
+ 'Night before':[P1('Read one page','The rules you wrote down on Sundays. Then stop.'),{...PL('Pack it now',PACK),act:'All packed'},P1('Go to bed','Set two alarms. You’re done studying.')],
  'Finale':[P1('Eat something','Even if you don’t feel like it.'),P1('Module 1 matters most','It decides how hard module 2 gets. Go for careful, then fast.'),P1('Easy ones first','Skip the hard ones and mark them for review. Come back with the time you saved.'),P1('Two minutes left?','Fill in every empty answer.'),P1('Go get it','After this, it’s robots.')],
  'Trailer':[P1('Ten weeks. One test.',`The SAT is on ${SATS[sat][0]}. After that, it’s robots.`),
   PT('A normal week',[['When','What'],['Class days','Class, that’s it'],['Free days','40 minutes'],['Friday','Off'],['Saturday','Full test or a mix'],['Sunday','Bloopers, 45 minutes']]),
-  PACE,CLASSDAYS(),WEAK(),
+  FAST,CLASSDAYS(),WEAK(),
   P1('One thing to sort out',`Get registered for ${SATS[sat][0]} this week. Places near you can run out, and the last day is ${date((SATS[sat][2]-start)/DAY,{month:'long',day:'numeric'})}.`),
   P1('You’re set',`Episode one is on ${date(0)}.`)],
  // playbook
@@ -297,8 +319,7 @@ function scenes(id){
   P1('Math or reading?','Look at your last test. Give the lower score two of every three free days.','Same score? Take turns.'),
   P1('How many full tests?','Four or five before the real one.','In a College Board study, students who did three or more scored about 60 points higher than similar students who did none.'),
   P1('Save one','Keep one Bluebook test you’ve never seen for the last two weeks. It’s your best preview.')],
- 'fast':[PACE,PL('Go through it twice',['First time: do everything that looks easy.','Stuck for 90 seconds? Guess, mark it for review, move on.','Second time: go back to the ones you marked.']),
-  PT('Check the clock twice',[['After question','Time left'],['Reading 9','21 min'],['Reading 18','11 min'],['Math 7','24 min'],['Math 14','13 min']],'Behind? Speed up on the next easy one.'),
+ 'fast':[FAST,READCLOCK,MATHCLOCK,PL('Go through it twice',['First time: do everything that looks easy.','Stuck for 90 seconds? Guess, mark it for review, move on.','Second time: go back to the ones you marked.']),
   P1('Let Desmos do it','Crossing lines, zeros, highest points: type it in and tap the graph. Practice until it’s faster than doing it by hand.')],
  'right':[P1('Right first, then fast','No clock until you get 4 of 5 right. Speed comes from doing it the same way every time.'),
   PL('In math',['Say what the question wants.','Write every step down.','Put your answer back in.']),
@@ -307,19 +328,21 @@ function scenes(id){
  'books':[P1('No more new books','You’ve got enough. From now on, do questions.'),P1('Use them like a dictionary','Got one wrong? Look up that one rule, then close the book.'),P1('The best questions','The ones in Bluebook and the question bank come from the people who make the test. Use those when the clock is on.')],
  'day':[PL('The night before',PACK),P1('Module 1 matters most','It decides how hard module 2 gets. Go for careful, then fast.'),P1('Never leave one empty','Two minutes left? Fill in every blank.'),P1('Didn’t go well?','You can take it again.')],
  'class':[CLASSDAYS()],'weak':[WEAK()]})[id]}
-const BOOK=[['counts','What counts most','Which topics to do first','Evidence','pale'],['time','How much to do','Your week, and when a topic is done','Percents','card'],['fast','Get faster','And keep an eye on the clock','Systems','pop'],['right','Stop silly mistakes','And get more right','Punctuation','ink'],['books','Use your books','And which questions are best','Words','card'],['day','Test day','What to pack, what to do','Finale','pale']];
+const BOOK=[['counts','What counts most','Which topics to do first','Evidence','ink'],['time','How much to do','Your week, and when a topic is done','Percents','card'],['fast','Get faster','And keep an eye on the clock','Systems','pale'],['right','Stop silly mistakes','And get more right','Punctuation','card'],['books','Use your books','And which questions are best','Words','pale'],['day','Test day','What to pack, what to do','Finale','ink']];
 const NAMES={'Trailer':'Start here','Mix':'Math + reading'};
 const MIN=t=>T[t]?40:{'Mix':40,'Full test':134,'Bloopers':45,'Night before':5,'Finale':2,'Trailer':3}[t];
 const SAY={'Class':'You have class. That’s enough SAT for one day.','Full test':'All 98 questions, with the clock running.','Bloopers':'Redo what you got wrong this week.','Mix':'10 math questions, then 10 reading questions.','Off':'No episode today.','Night before':'Five minutes. Then bed.','Finale':'It’s SAT day.','Trailer':'Ten weeks, one test, then robots.','Robots':'The SAT is over. Now build something.'};
+// Free practice sites, and when to use each
+const SITES=[['Question bank','One topic at a time','Official, free account',BANK],['Khan Academy','You don’t get it yet. Videos and hints','Official, free account','https://www.khanacademy.org/test-prep/digital-sat'],['Bluebook','A full test, like the real one','Official, free account',BLUE],['Question of the Day','You have one minute','Official','https://qotd.collegeboard.org/'],['ModuleDrill','Timed sets, no account','Not official, real questions','https://moduledrill.com'],['Desmos','The calculator from the test','Try it before test day','https://www.desmos.com/testing/collegeboard/graphing']];
 // ---------- state, saved on the phone
-let nick,asked,classes,weak,got,done,res,xmas,lidc,look,auto,run,keep,real,now,day;
+let nick,asked,classes,weak,got,done,res,xmas,lidc,look,auto,run,keep,taps,real,now,day;
 const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener('change',()=>{if(auto)draw()});
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},arr=a=>Array.isArray(a)?a:[];
-function load(o){o=obj(o);nick=String(o.nick||'').slice(0,14);asked=!!o.asked;xmas=!!o.xmas;lidc=LIDS[o.lidc]?+o.lidc:0;look=LOOKS[o.look]?o.look:'cherry';auto=!!o.auto;run=o.run||null;keep=o.keep||null;
+function load(o){o=obj(o);nick=String(o.nick||'').slice(0,14);asked=!!o.asked;xmas=!!o.xmas;lidc=LIDS[o.lidc]?+o.lidc:0;look=LOOKS[o.look]?o.look:'cherry';auto=!!o.auto;run=o.run||null;keep=o.keep||null;taps=!!o.taps;
  classes=arr(o.classes).filter(i=>D[i]).map(Number);weak=arr(o.weak).filter(t=>T[t]);done=obj(o.done);res={};for(const[t,x]of Object.entries(obj(o.res)))if(T[t]&&LV[x?.l])res[t]={l:x.l,s:x.s?1:0};
  got={};for(const[i,p]of Object.entries(obj(o.got)))if(S[i]&&Array.isArray(p))got[+i]=[0,1,2].map(n=>Number(p[n])||0);setSat(o.sat);today()}
 function today(){real=realDay();day=now=clamp(real);week=Math.min(9,Math.max(0,now)/7|0)}
-const data=()=>({nick,asked,classes,weak,got,done,res,xmas,lidc,look,auto,sat,run,keep}),save=()=>{try{localStorage[K]=JSON.stringify(data())}catch(e){}};
+const data=()=>({nick,asked,classes,weak,got,done,res,xmas,lidc,look,auto,sat,run,keep,taps}),save=()=>{try{localStorage[K]=JSON.stringify(data())}catch(e){}};
 // Finished days are stored by calendar date, so they stay right when the SAT date changes
 const dk=i=>start/DAY+i;
 // The WhatsApp number comes from the private link (#wa=...), never from this file. It stays on her phone.
@@ -348,6 +371,8 @@ function lvl(t){return res[t]?.l??1}
 function play(id,short){run={id,i:0,on:real,short:!!short,t0:0,pause:0,ok:null,slip:''};if(tab==='Now'&&id===topic(day)){run.day=dk(day);if(keep?.day===run.day)keep=null}draw()}
 function resume(){run=keep;run.on=real;keep=null;draw()}
 function stop(){if(run.i===scenes(run.id).length-1)return turn(1);park();draw()}
+// A tap or swipe: which way it goes, and whether this card allows it
+function slide(d,swipe){const s=scenes(run.id),c=s[run.i];if(d<0){if(run.i&&!(c.timer&&run.t0))turn(-1);return}if(reads(s,run.i)){taps=true;turn(1)}}
 function turn(d){const s=scenes(run.id);run.i+=d;if(run.i>=s.length){if(run.day!==undefined)done[run.day]=1;run=null}else if(run.i<0)run=null;draw()}
 function pause(){run.pause=Date.now();draw()}
 function unpause(){run.t0+=Date.now()-run.pause;run.pause=0;draw()}
@@ -361,17 +386,19 @@ function verdict(q){if(run.said!==undefined&&run.saidFor===run.ok)return run.sai
   if(r>=.9){if(++x.s>1){x.s=0;if(x.l<2)o=`Two in a row. Next time you play ${LV[++x.l]}.`;else o=`You’re done with ${t.toLowerCase()}. Pick a new weak spot.`}else o=`One more like that and you ${x.l<2?'move up to '+LV[x.l+1]:'can move on to a new topic'}.`}
   else{x.s=0;if(r>=.6)o=`Stay on ${was}. Redo the ones you missed on Sunday.`;else if(x.l)o=`That was a tough one. Next time: ${LV[--x.l]}, and take it slower.`;else o='Slow down next time. Read the tip first and don’t use the clock.'}res[t]=x}
  return run.said=o}
+// Cards she only reads have no button: tap right for the next one, left to go back
+const reads=(s,i)=>{const c=s[i];return !c.timer&&!c.count&&!c.slip&&!c.act&&i<s.length-1};
 const slips=t=>`<p style="margin-top:14px">${t}</p><div class="chips">${Object.keys(SLIP).map(x=>`<button aria-pressed="${run.slip===x}" onclick="run.slip='${x}';draw()">${x}</button>`).join('')}</div>`;
-function scene(){const s=scenes(run.id),c=s[run.i];let b=c.b||'',h=c.h||'',next='Next',on='turn(1)';
+function scene(){const s=scenes(run.id),c=s[run.i];let b=c.b||'',h=c.h||'',next=c.act||'Next',on='turn(1)';const rd=reads(s,run.i);
  if(c.timer){const[q,min]=c.timer;if(run.t0){h='';b='<div class="clock" id="k" role="timer"></div><p id="pace" style="margin-top:16px"></p><p class="small" id="stay"></p>';next=run.pause?'Continue':'I’m done';if(run.pause)on='unpause()'}
   else{h=`${q} questions, ${min} minutes`;b=`<p>Questions on your MacBook, clock on your phone. Stuck? Guess and move on.</p>${c.pre}`;next='Start the clock';on='run.t0=Date.now();run.pause=0;draw()'}}
  if(c.count){const q=c.count,v=run.ok;b=`<div class="nums">${[...Array(Math.min(10,q))].map((_,i)=>`<button aria-pressed="${v===i+1}" onclick="score(${i+1},${q})">${i+1}</button>`).join('')}</div><div class="pm"><button aria-label="One less" onclick="score((run.ok??1)-1,${q})">${ic('M5 12h14')}</button><p aria-live="polite">${v===null?'':`<b>${v}</b>`}out of ${q}</p><button aria-label="One more" onclick="score((run.ok??0)+1,${q})">${ic('M5 12h14M12 5v14')}</button></div>${v!==null&&v<q?slips('What went wrong most?'):''}`}
  if(c.slip)b=slips('Pick the one you wrote down the most.');
  if(c.result!==undefined){const o=verdict(c.result);h=c.result&&run.ok/c.result>=.9?'Nice.':'That’s it.';b=(o?`<p>${o}</p>`:'')+(run.slip&&(!c.result||run.ok<c.result)?`<p><b>${run.slip}?</b> ${SLIP[run.slip]}</p>`:'')+'<p>You’re done for today.</p>'}
  if(run.i===s.length-1)next='Close';
- return `<div class="scene"><div class="bars">${s.map((_,i)=>`<i class="${i<=run.i?'on':''}"></i>`).join('')}</div><div class="top"><span></span><span><button class="sq" aria-label="Close" onclick="stop()">${ic('M5 5l14 14M19 5L5 19')}</button></span></div>
+ return `<div class="scene ${rd?'reads':''}"><div class="bars">${s.map((_,i)=>`<i class="${i<=run.i?'on':''}"></i>`).join('')}</div><div class="top"><span></span><span><button class="sq" aria-label="Close" onclick="stop()">${ic('M5 5l14 14M19 5L5 19')}</button></span></div>
  <div class="body">${h?`<h1 class="${c.k||''}">${h}</h1>`:''}${b}</div>
- <div class="foot">${c.timer&&run.t0&&!run.pause?`<button class="sq" aria-label="Pause" onclick="pause()">${ic('M8 5v14M16 5v14')}</button>`:`<button class="sq" aria-label="Back" onclick="turn(-1)">${ic(LEFT)}</button>`}<button class="play" ${c.count&&run.ok===null?'disabled':''} onclick="${on}">${next}</button></div></div>`}
+ ${rd?`<div class="foot one"><button class="vh" onclick="turn(1)">Next card</button>${run.i?'<button class="vh" onclick="turn(-1)">Card before</button>':''}${taps?'':`<span class="hint" aria-hidden="true">Tap to go on ${ic(RIGHT)}</span>`}</div>`:c.timer&&run.t0&&!run.pause?`<div class="foot"><button class="sq" aria-label="Pause" onclick="pause()">${ic('M8 5v14M16 5v14')}</button><button class="play" onclick="${on}">${next}</button></div>`:`<div class="foot one">${run.i?'<button class="vh" onclick="turn(-1)">Card before</button>':''}<button class="play" ${c.count&&run.ok===null?'disabled':''} onclick="${on}">${next}</button></div>`}</div>`}
 // Keeps the iPhone from going dark while the clock runs
 async function awake(on){if(!on){lock?.release();lock=null;return}if(lock||asking||!navigator.wakeLock)return;asking=true;try{const l=await navigator.wakeLock.request('screen');l.addEventListener('release',()=>{if(lock===l)lock=null});lock=l}catch(e){}asking=false}
 function clock(){const k=document.getElementById('k');if(!k||!run?.t0)return awake(false);const[q,min]=scenes(run.id)[run.i].timer,gone=((run.pause||Date.now())-run.t0)/1000,left=Math.ceil(min*60-gone),pace=document.getElementById('pace');awake(left>0&&!run.pause&&!document.hidden);
@@ -398,7 +425,8 @@ const robots=()=>`<h1 class="title">Robots</h1><div class="seg">${['Join','Build
  :robo==='Build'?P.map(p=>card(p[0],p[1]+'. '+p[2]+'.',`<p><b>Start:</b> ${p[3]}</p><p><b>Then:</b> ${p[4]}</p>`)).join('')
  :`${U.map((g,i)=>`<button class="way" aria-pressed="${i===way}" onclick="way=${i};draw()">${g[0]}</button>`).join('')}<p class="small" style="margin-top:12px">${U[way][1]}</p>${U[way][2].map(u=>card(u[0],u[1],`<p>${u[2]}</p>${u[3]?`<p>Half of the students there scored ${u[3]} on the SAT.</p>`:''}${ext(u[4],'See the program','link')}`)).join('')}`}`;
 const episodes=()=>`<h1 class="title">Ten weeks to ${SATS[sat][0]}</h1>${weekView()}`;
-const book=()=>`<h1 class="title">Tips</h1><p class="small" style="margin-top:6px">Read one when you’re stuck. Each takes a minute.</p><div class="two">${BOOK.map(b=>`<button class="tile k-${b[4]}" onclick="play('${b[0]}')">${art(b[3])}<b>${b[1]}</b><small>${b[2]}</small></button>`).join('')}</div>`;
+const book=()=>`<h1 class="title">Tips</h1><p class="small" style="margin-top:6px">Read one when you’re stuck. Each takes a minute.</p><button class="wide" onclick="go('Practice')"><span><b>Practice for free</b><small>Six good sites, and when to use each</small></span>${ic(RIGHT)}</button><div class="two">${BOOK.map(b=>`<button class="tile k-${b[4]}" onclick="play('${b[0]}')">${art(b[3])}<b>${b[1]}</b><small>${b[2]}</small></button>`).join('')}</div>`;
+const practice=()=>`<div class="top"><h1 class="title">Practice for free</h1><span><button class="pill" onclick="go('Playbook')">Done</button></span></div>${SITES.map(x=>`<a class="res" href="${x[3]}" target="_blank" rel="noopener"><span><b>${x[0]}</b><small>${x[1]}</small><small class="tag">${x[2]}</small></span>${ic('M8 6h10v10M18 6L6 18')}</a>`).join('')}`;
 const svg=i=>`<svg class="sticker" viewBox="-6 -6 112 112" aria-hidden="true"><g stroke="#fff" stroke-width="11" stroke-linejoin="round" paint-order="stroke">${S[i][2]}</g>${S[i][2]}</svg>`,spots=[[2,7],[27,4],[52,8],[76,5],[4,54],[29,57],[53,53],[75,56]];
 function update(){if(now===PRE)return`My SAT plan starts on ${date(0,{month:'long',day:'numeric'})}.`;if(now===NEXT)return'The SAT is done.';const w=now/7|0,c=Object.keys(done).filter(k=>Math.floor((k-dk(0))/7)===w).length;return`Week ${w+1} of 10. ${c?`${c} ${c===1?'episode':'episodes'} done this week. `:''}I’m doing okay.`}
 const you=()=>`<div class="top"><h1 class="title">${nick?safe(nick)+(/s$/i.test(nick)?'’':'’s'):'Your'} laptop</h1><span><button class="pill" onclick="tab='Settings';draw()">Settings</button></span></div><p class="small" style="margin-top:6px">Did one of these? Tap it, then drag the sticker anywhere.</p><div class="lid" id="lid" style="background:${LIDS[lidc][1]}">${Object.entries(got).map(([i,p])=>`<div class="st ${+i===fresh?'new':''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;rotate:${p[2]}deg">${svg(i)}</div>`).join('')||'<p class="empty">Nothing here yet. Tap a sticker.</p>'}</div><div class="base"></div><div class="pile">${S.map((s,i)=>`<button aria-pressed="${!!got[i]}" onclick="slap(${i})">${svg(i)}<span>${s[0]}</span></button>`).join('')}</div>${mom?`<textarea id="mom" class="in" rows="2" aria-label="Message to Mom">${update()}</textarea><button class="ghost" onclick="send(document.getElementById('mom').value)">Send</button><p class="status" role="status"></p>`:`<button class="link" style="margin-top:14px" onclick="mom=true;draw();m.scrollTop=9999">Text Mom an update</button>`}`;
@@ -435,19 +463,22 @@ const TABS={Now:['Today','M7 4l12 8-12 8z'],Episodes:['Episodes','M4 6h2M4 12h2M
 function draw(){const f=[...m.querySelectorAll('button')].indexOf(document.activeElement),y=m.scrollTop,g=asked&&(party||(dk(real)===Date.UTC(2026,11,25)/DAY&&!xmas));let h,bar=false;
  if(!asked||g)h=asked?gift():hello();
  else if(run)h=scene();
- else{bar=true;h={Now:nowTab,Episodes:episodes,Robots:robots,Playbook:book,You:you,Settings:settings}[tab]()}
+ else{bar=true;h={Now:nowTab,Episodes:episodes,Robots:robots,Playbook:book,Practice:practice,You:you,Settings:settings}[tab]()}
  const root=document.documentElement;root.dataset.look=auto&&dark.matches?'night':look;document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
- m.innerHTML=h;n.innerHTML=bar?Object.entries(TABS).map(([t,[l,d]])=>`<button ${t===(tab==='Settings'?'You':tab)?'aria-current="page"':''} onclick="go('${t}')">${ic(d)}${l}</button>`).join(''):'';
+ m.innerHTML=h;n.innerHTML=bar?Object.entries(TABS).map(([t,[l,d]])=>`<button ${t===({Settings:'You',Practice:'Playbook'}[tab]||tab)?'aria-current="page"':''} onclick="go('${t}')">${ic(d)}${l}</button>`).join(''):'';
  const sig=[asked,g,tab,robo,week,run?.id,run?.i].join(),same=sig===draw.sig;draw.sig=sig;m.scrollTop=same?y:0;if(same&&f>=0)m.querySelectorAll('button')[f]?.focus({preventScroll:true});
  save();clock();if(g&&!document.getElementById('c'))confetti()}
 function go(t){tab=t;mom=false;draw()}
 m.addEventListener('pointerdown',e=>{const s=e.target.closest('.st');if(!s)return;e.preventDefault();const r=document.getElementById('lid').getBoundingClientRect(),p=got[s.dataset.i],x=e.clientX,y=e.clientY,a=p[0],b=p[1];s.setPointerCapture(e.pointerId);
  s.onpointermove=v=>{p[0]=Math.min(78,Math.max(-3,a+(v.clientX-x)/r.width*100));p[1]=Math.min(68,Math.max(-4,b+(v.clientY-y)/r.height*100));s.style.left=p[0]+'%';s.style.top=p[1]+'%'};
  s.onpointerup=s.onpointercancel=()=>{s.onpointermove=null;save()}});
+m.addEventListener('click',e=>{if(!run||e.target.closest('button,a,.top,.chips,.nums,.pm'))return;const c=scenes(run.id)[run.i];if(c.count||c.slip||c.pick)return;const b=m.getBoundingClientRect();slide((e.clientX-b.left)/b.width<.3?-1:1)});
 let sx=0,sy=0;
 m.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-m.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(!asked||party||Math.abs(d)<60||Math.abs(e.changedTouches[0].clientY-sy)>50)return;if(run){const s=scenes(run.id);if(!s[run.i].timer&&(d>0?run.i>0:run.i<s.length-1&&!(s[run.i].count&&run.ok===null)))turn(d<0?1:-1)}else if(tab==='Now')move(d<0?1:-1)},{passive:true});
+m.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(!asked||party||Math.abs(d)<60||Math.abs(e.changedTouches[0].clientY-sy)>50)return;if(run)slide(d<0?1:-1);else if(tab==='Now')move(d<0?1:-1)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(realDay()!==real){park();today();draw()}else clock()});
-if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
+// Looks for a new version when the app starts, when she comes back to it, and every 10 minutes. sw.js then reloads the page.
+if('serviceWorker'in navigator&&location.protocol!=='file:'){let sw;const look4=()=>sw?.update().catch(()=>{});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>sw=r);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)look4()});setInterval(look4,6e5)}
 draw();
 </script></body></html>

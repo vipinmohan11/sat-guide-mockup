@@ -1,7 +1,12 @@
 // Keeps a copy of the app so it opens without internet. Online, it always tries the newest version first.
-const NAME='satguide-1',FILES=['./','icon-180.png'];
+// Raise the number with every release: phones that still show an older version then reload by themselves.
+const NAME='satguide-2',FILES=['./','icon-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('satguide-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  const old=(await caches.keys()).filter(n=>n.startsWith('satguide-')&&n!==NAME);
+  await Promise.all(old.map(n=>caches.delete(n)));await self.clients.claim();
+  if(old.length)for(const c of await self.clients.matchAll({type:'window'}))if(c.url.startsWith(self.registration.scope))c.navigate?.(c.url).catch(()=>{});
+})()));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
   const key=e.request.mode==='navigate'?'./':e.request;
