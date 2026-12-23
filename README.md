@@ -9,10 +9,11 @@ A ten-week SAT study plan with optional practice, a 3D robotics lab and a family
 - **Today** shows the date, next study session and missed work. A normal session takes about 40 minutes. If you only have 10, there's a short version.
 - **Plan** shows every week. Some Saturdays are a full practice test. Sundays are for reviewing mistakes.
 - **Robots** has three 3D experiments (arm calibration, rover travel and battery budgeting), side quests, things to build and teams to join. Save universities in Unis and tick off ideas for grades 10–12 in Roadmap. These choices stay on your device and travel with your backup.
-- **Practice** includes Study library, Bluebook, My Practice, vocabulary, the question bank and lessons. Study tips are at the top. On sat-mode.pages.dev, open Study Library and sign in with Google or a verified email to open worksheet PDFs.
-- **You** has stickers, themes and For Mom. Worksheet sign-in is separate from family pairing and device-local study settings.
+- **Practice** includes Study library, Bluebook, My Practice, vocabulary, the question bank and lessons. Study tips are at the top. On sat-mode.pages.dev, sign in with Google or confirm your email before using SAT Mode.
+- **You** has stickers, themes and For Mom. Study settings and progress are stored per account in the current browser. On a browser with earlier SAT Mode progress, use **Use my existing study progress** once to bring it into your account. Mom can still use the separate read-only pairing dashboard.
 
 The private R2 worksheet service is in `backend/library/`. Only authenticated requests reach R2. Downloads are limited to 30 per account per UTC day and 1,500 across the app per UTC day. The local preview can still use SAT_help on disk.
+The locally bundled Firebase Auth SDK (v11.10.0) is licensed under Apache 2.0. Its license and bundled dependency notices are included alongside the bundle.
 
 ## Family progress
 Mom opens [SAT Mode for Mom](https://sat-mode.pages.dev/?mom) on her phone and requests a pairing code. On the student’s phone, go to **You → For Mom** and approve sharing with that code. Keep using the same browser on each phone. Progress refreshes while the dashboard is open. The app does not send notifications or messages.

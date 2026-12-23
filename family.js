@@ -3,8 +3,10 @@ const familySync=(()=>{
  const params=new URLSearchParams(location.search);
  const demo=params.has('demo')&&['localhost','127.0.0.1'].includes(location.hostname);
  const prefix=demo?(params.get('demo')==='practice'?'practice-family:':'sample-family:'):'sat-mode-family:';
- const get=k=>{try{return localStorage.getItem(prefix+k)||''}catch{return ''}};
- const set=(k,v)=>{if(v)localStorage.setItem(prefix+k,v);else localStorage.removeItem(prefix+k)};
+ let accountScope='';
+ const accountKey=k=>prefix+(accountScope&&k==='writer'?accountScope+':':'')+k;
+ const get=k=>{try{return localStorage.getItem(accountKey(k))||''}catch{return ''}};
+ const set=(k,v)=>{if(v)localStorage.setItem(accountKey(k),v);else localStorage.removeItem(accountKey(k))};
  const cloud=location.origin==='https://sat-mode.pages.dev'||location.origin==='https://vipinmohan11.github.io'&&location.pathname.startsWith('/sat-mode/');
  const endpoint=cloud?'https://sat-mode-family.ews--aper.workers.dev/family/':'./family/';
  const available=cloud||(location.protocol!=='file:'&&!location.hostname.endsWith('.github.io'));
@@ -113,7 +115,7 @@ const familySync=(()=>{
  }
  async function poll(force=false){
   const token=get(key);
-  if(!available||!token||document.hidden)return;
+  if(!available||!token||document.hidden||(!viewer&&libraryAccess.enabled&&!accountScope))return;
   if(busy){queued=true;return}
   const data=viewer?null:snapshot(),payload=JSON.stringify(data);
   if(!viewer&&!force&&lastSent===payload&&!error)return;
@@ -152,5 +154,19 @@ const familySync=(()=>{
   document.addEventListener('visibilitychange',()=>poll(true));
   window.addEventListener('online',()=>poll(true))
  }
- return {available,viewer,demo,panel,start,poll,invite:()=>link('invite'),pair:code=>link('pair',code),disconnect,sharing:()=>!!get('writer')}
+ function useAccount(account){
+  if(viewer||accountScope===account)return;
+  accountScope=account;
+  request++;
+  lastSent='';updated=0;error='';
+  if(account)poll(true)
+ }
+ function importLocalPairing(){
+  if(!accountScope||get('writer'))return;
+  try{
+   const token=localStorage.getItem(prefix+'writer');
+   if(token){set('writer',token);localStorage.removeItem(prefix+'writer')}
+  }catch{}
+ }
+ return {available,viewer,demo,panel,start,poll,useAccount,importLocalPairing,invite:()=>link('invite'),pair:code=>link('pair',code),disconnect,sharing:()=>!!get('writer')}
 })();

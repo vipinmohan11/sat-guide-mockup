@@ -13,7 +13,8 @@ import mimetypes
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {'index.html','sw.js','icon-180.png','studio.min.js','robot-studio.js',
-          'family.js','library-access.js','lab-0.webp','lab-1.webp','lab-2.webp','THREE-LICENSE.txt'}
+          'family.js','library-access.js','firebase-auth-sdk.js',
+          'lab-0.webp','lab-1.webp','lab-2.webp','THREE-LICENSE.txt'}
 TTL = 600
 LIFETIME = 180 * 86400
 

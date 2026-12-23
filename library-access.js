@@ -2,20 +2,21 @@
 const libraryAccess = (() => {
  const config = document.querySelector('meta[name="library-endpoint"]')?.content;
  const firebaseConfig = document.querySelector('meta[name="firebase-library"]')?.content;
- const enabled = !!config && !!firebaseConfig;
- let state, user;
+ const enabled = !!config && !!firebaseConfig && location.origin==='https://sat-mode.pages.dev';
+ const continueURL = {url:'https://sat-mode.pages.dev/'};
+ let state, user, ready=false, message='', mode='signup', pendingGoogle;
  function render() {
-  if (typeof tab !== 'undefined' && tab === 'Library') draw();
+  if (typeof tab !== 'undefined') draw();
  }
  async function auth() {
-  const [app, sdk] = await Promise.all([
-   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')
-  ]);
-  const instance = sdk.getAuth(app.initializeApp(JSON.parse(firebaseConfig), 'sat-mode'));
+  const sdk = await import('./firebase-auth-sdk.js');
+  const instance = sdk.getAuth(sdk.initializeApp(JSON.parse(firebaseConfig), 'sat-mode'));
   await instance.authStateReady();
   user = instance.currentUser;
+  if (user && !user.emailVerified && navigator.onLine) await user.reload().catch(()=>{});
+  ready = true;
   sdk.onAuthStateChanged(instance, account => { user = account; render(); });
+  render();
   return {sdk, instance};
  }
  function start() {
@@ -23,31 +24,44 @@ const libraryAccess = (() => {
   return state;
  }
  function status(message) {
+  libraryMessage(message);
   const note = document.getElementById('libraryStatus');
   if (note) note.textContent = message;
+ }
+ function libraryMessage(text){message=text}
+ const note=()=>`<p role="status" id="libraryStatus" class="small">${message}</p>`;
+ function gate(){
+  const intro = !ready ? '<p>Checking your account…</p>' :
+   user ? '<p>Open the confirmation link we sent you. Then come back here and confirm below.</p>' :
+   '<p>Create an account with your email, or continue with Google.</p>';
+  return `<div class="top"><h1 class="title">SAT Mode</h1></div>
+   <div class="idea"><h2>${user?'Check your inbox':'Get ready to study'}</h2>${intro}</div>
+   ${ready?panel():`<button class="ghost" onclick="libraryAccess.retry()">Retry connection</button>${note()}`}
+   <a class="link" href="?mom">For Mom · paired dashboard</a>`;
  }
  function panel() {
   if (user?.emailVerified) return `
    <button class="play" onclick="libraryAccess.open(false)">Open questions</button>
    <button class="ghost" onclick="libraryAccess.open(true)">Check answers</button>
-   <button class="link" onclick="libraryAccess.signOut()">Sign out of worksheets</button>
-   <p role="status" id="libraryStatus" class="small"></p>`;
+   ${note()}`;
   if (user) return `
-   <p class="explanation">Verify your email to open the worksheets.</p>
+   <p class="explanation">Verify your email to start using SAT Mode.</p>
    <button class="ghost" onclick="libraryAccess.refresh()">I’ve verified my email</button>
    <button class="link" onclick="libraryAccess.resend()">Resend verification</button>
-   <button class="link" onclick="libraryAccess.signOut()">Sign out of worksheets</button>
-   <p role="status" id="libraryStatus" class="small"></p>`;
-  return `<button class="play" onclick="libraryAccess.signInWithGoogle(this)">Continue with Google</button>
+   <button class="link" onclick="libraryAccess.signOut()">Use another email</button>
+   ${note()}`;
+  return `<div class="seg" aria-label="Account action">
+   <button aria-pressed="${mode==='signup'}" onclick="libraryAccess.setMode('signup')">Create account</button>
+   <button aria-pressed="${mode==='login'}" onclick="libraryAccess.setMode('login')">Sign in</button></div>
+  <button class="ghost" onclick="libraryAccess.signInWithGoogle(this)">Continue with Google</button>
   <form onsubmit="event.preventDefault();libraryAccess.submit(this,event.submitter?.value||'login')">
    <label class="set" for="libraryEmail">Email</label>
    <input id="libraryEmail" name="email" type="email" class="in" autocomplete="username" required>
    <label class="set" for="libraryPassword">Password</label>
-   <input id="libraryPassword" name="password" type="password" class="in" autocomplete="current-password" required>
-   <button class="ghost" value="login">Sign in with email</button>
-   <button class="ghost" value="register">Create account</button>
-   <button class="link" value="reset" formnovalidate>Forgot password?</button>
-   <p role="status" id="libraryStatus" class="small"></p>
+   <input id="libraryPassword" name="password" type="password" class="in" autocomplete="${mode==='signup'?'new-password':'current-password'}" minlength="6" required>
+   <button class="play" value="${mode==='signup'?'register':'login'}">${mode==='signup'?'Send confirmation link':'Sign in with email'}</button>
+   ${mode==='login'?'<button class="link" value="reset" formnovalidate>Forgot password?</button>':''}
+   ${note()}
   </form>`;
  }
  async function signInWithGoogle(button) {
@@ -57,12 +71,22 @@ const libraryAccess = (() => {
   try {
    const {sdk,instance} = await start();
    await sdk.signInWithPopup(instance,new sdk.GoogleAuthProvider());
+   libraryMessage('');
   } catch (error) {
+   if(error.code==='auth/account-exists-with-different-credential' && error.customData?.email){
+    const {sdk}=await start();
+    const credential=sdk.GoogleAuthProvider.credentialFromError(error);
+    if(credential)pendingGoogle={credential,email:error.customData.email.toLowerCase()};
+    mode='login';
+    libraryMessage('Sign in with your password to link Google to this account.');
+    render();
+    return
+   }
    const message = {
     'auth/popup-blocked':'Allow the Google pop-up, or sign in with email below.',
     'auth/popup-closed-by-user':'Google sign-in was closed. You can try again.',
     'auth/unauthorized-domain':'Google sign-in isn’t available on this address.',
-    'auth/account-exists-with-different-credential':'Sign in using the method you used to create your account.'
+    'auth/account-exists-with-different-credential':'Sign in with your existing email and password.'
    }[error.code];
    status(message || 'Couldn’t sign in with Google. Try again or use email.');
   } finally { button.disabled = false; }
@@ -74,14 +98,20 @@ const libraryAccess = (() => {
   try {
    const {sdk,instance} = await start();
    if (action === 'reset') {
-    await sdk.sendPasswordResetEmail(instance,email);
+    await sdk.sendPasswordResetEmail(instance,email,continueURL);
     status('If this email has an account, you’ll receive a reset link.');
    } else if (action === 'register') {
     const {user: account} = await sdk.createUserWithEmailAndPassword(instance,email,password);
-    await sdk.sendEmailVerification(account);
+    await sdk.sendEmailVerification(account,continueURL);
     status('Check your inbox for the verification link.');
    } else {
-    await sdk.signInWithEmailAndPassword(instance,email,password);
+    const {user:account}=await sdk.signInWithEmailAndPassword(instance,email,password);
+    if(pendingGoogle && account.emailVerified && account.email?.toLowerCase()===pendingGoogle.email){
+     const {credential}=pendingGoogle;
+     pendingGoogle=null;
+     await sdk.linkWithCredential(account,credential).catch(()=>{});
+    }
+    libraryMessage('');
    }
   } catch (error) {
    if (action === 'reset' && error.code === 'auth/user-not-found') {
@@ -103,13 +133,16 @@ const libraryAccess = (() => {
  async function resend() {
   try {
    const {sdk} = await start();
-   await sdk.sendEmailVerification(user);
+   await sdk.sendEmailVerification(user,continueURL);
    status('Check your inbox for the verification link.');
   } catch { status('Couldn’t send a verification link. Try again later.'); }
  }
  async function signOut() {
   try {
    const {sdk,instance} = await start();
+   libraryMessage('');
+   mode='login';
+   pendingGoogle=null;
    await sdk.signOut(instance);
   } catch { status('Couldn’t sign out. Try again.'); }
  }
@@ -138,6 +171,10 @@ const libraryAccess = (() => {
    status(error.message || 'Couldn’t open this worksheet. Try again.');
   }
  }
- if (enabled) window.addEventListener('load',()=>start().catch(()=>{state=null;}),{once:true});
- return {enabled,panel,submit,refresh,resend,signOut,signInWithGoogle,open};
+ function retry(){
+  start().catch(()=>{state=null;status('Can’t reach sign-in. Check your connection and retry.')});
+ }
+ if (enabled) window.addEventListener('load',retry,{once:true});
+ return {enabled,panel,gate,retry,account:()=>user?.emailVerified?user.uid:'',setMode:v=>{mode=v;libraryMessage('');render()},
+  submit,refresh,resend,signOut,signInWithGoogle,open};
 })();
