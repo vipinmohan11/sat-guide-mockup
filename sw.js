@@ -1,6 +1,6 @@
 // Keeps a copy of the app so it opens without internet. Online, it always tries the newest version first.
-// Raise the number with every release: phones that still show an older version then reload by themselves.
-const NAME='satguide-5',FILES=['./','icon-180.png','studio.min.js','robot-studio.js','lab-0.webp','lab-1.webp','lab-2.webp'];
+// Bump with the app-version meta tag and its data-updated date in index.html.
+const NAME='satguide-8',FILES=['./','icon-180.png','family.js','studio.min.js','robot-studio.js','lab-0.webp','lab-1.webp','lab-2.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   const old=(await caches.keys()).filter(n=>n.startsWith('satguide-')&&n!==NAME);
@@ -9,6 +9,8 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
+  const url=new URL(e.request.url);
+  if(url.pathname.includes('/worksheet/')||url.pathname.endsWith('/preview')||url.searchParams.has('demo')||url.searchParams.has('check-update'))return;
   const key=e.request.mode==='navigate'?'./':e.request;
   const net=fetch(e.request,{cache:'no-cache'}).then(async r=>{if(r.ok){const c=await caches.open(NAME);await c.put(key,r.clone())}return r});
   const slow=new Promise(ok=>setTimeout(ok,3000)).then(()=>caches.match(key));

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT Guide · Private desktop preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#20283d;font:15px system-ui}main{max-width:1450px;margin:auto;padding:16px 2vw}
+header,section>div{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:23px;margin:0}header span{font-size:14px;color:#565e71}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw}section>div{margin:12px 4px 10px;font-weight:650}a{font-size:14px;color:#385292;text-underline-offset:3px}
+iframe{display:block;width:100%;height:calc(100dvh - 156px);min-height:540px;border:0;border-radius:20px;background:#b9dcff;box-shadow:0 6px 20px #17305610}
+p{margin:8px 0;color:#46526b}button{border:0;border-radius:15px;background:#273957;color:#fff;padding:6px 14px;cursor:pointer;font:600 14px system-ui}button:disabled{opacity:.5}
+@media(max-width:1030px){.screens{grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}}
+</style>
+<main><header><h1>SAT Guide · Desktop preview</h1><span>Sample week · January 5, 2027 · Local only</span></header>
+<p id="help">Choose <b>Get pairing code</b> on the right. Enter it in the middle and select <b>Start sharing</b>. Then try completing a sample session.</p>
+<div class="screens">
+<section><div>Practice <a href="./?demo=practice" target="_blank">Open separately</a></div><iframe src="./?demo=practice" title="Practice"></iframe></section>
+<section><div>Student · You → For Mom <button id="finish">Finish sample session</button></div><iframe src="./?demo=pair" title="Student" id="student"></iframe></section>
+<section><div>Mom · Read only <a href="./?demo&mom" target="_blank">Open separately</a></div><iframe src="./?demo&mom" title="Mom" id="parentPanel"></iframe></section>
+</div></main>
+<script>
+document.getElementById('finish').onclick=()=>{
+ const app=document.getElementById('student').contentWindow;
+ if(app.finishSample?.()){
+  document.getElementById('help').textContent='Sample session complete. Mom’s paired dashboard refreshes in a few seconds.'
+ }else document.getElementById('help').textContent='All sample sessions are complete.'
+}
+</script></html>

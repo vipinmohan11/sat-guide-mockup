@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAT guide</title>
+<meta name="app-version" content="8" data-updated="2026-12-23">
 <meta name="theme-color" content="#b9dcff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SAT guide">
@@ -150,6 +151,11 @@ summary .ic{transition:transform .18s ease-out}[open]>summary .ic{transform:rota
 .sw i{width:50px;height:30px;border-radius:15px;border:2px solid var(--ink);position:relative}.sw i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--ink);left:3px;top:3px;transition:transform .18s ease-out}
 .sw[aria-checked=true] i{background:var(--pop)}.sw[aria-checked=true] i::after{transform:translateX(20px);background:var(--onpop)}
 .set{display:block;font-size:16px;font-weight:700;margin:9px 0 4px}
+.release{background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0}
+.release p{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:5px}
+.release .ghost{margin-top:12px;gap:8px;min-height:44px}
+.release .ghost:disabled{opacity:.65}
+.release [role=status]:not(:empty){display:block;font-size:15px;margin-top:8px}
 
 .lid{position:relative;aspect-ratio:1.5;background:#d6d9df;border-radius:18px 18px 8px 8px;margin:10px 0 0;border:2px solid #aeb4be;touch-action:pan-y}
 .base{height:11px;background:#aeb4be;border-radius:0 0 14px 14px;margin:0 -8px 14px}
@@ -202,9 +208,35 @@ summary .ic{transition:transform .18s ease-out}[open]>summary .ic{transform:rota
 .uniActions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .uniActions [aria-pressed=true]{background:var(--ink);color:var(--card)}
 
+.idea,.lookup{border-radius:16px;padding:16px;margin:12px 0;background:var(--pale)}
+.idea h2{font-size:24px;line-height:1.1;margin:4px 0 8px;letter-spacing:-.6px}
+.idea small{font-weight:700}
+.lookup{background:var(--card)}
+.filename{font-size:18px;font-weight:700;user-select:text;-webkit-user-select:text;margin:12px 0;overflow-wrap:anywhere}
+#topicPick,#mom{font-size:16px;margin:6px 0;padding:10px 12px}
+#topicPick{max-width:100%;text-overflow:ellipsis}
+button.res{width:100%}
+.warmup{margin:auto 0;padding:6px 0 24px}.warmup .idea{margin:8px 0}.planline{position:relative;align-self:flex-start;border-radius:13px;background:var(--card);padding:10px 13px;font-size:15px;margin-top:8px}
+.planline b{font-size:18px}
+.poster .art{top:128px;width:min(64vw,245px);height:min(64vw,245px);right:-5px}
+.poster .fill{min-height:clamp(128px,25vh,245px)}
+.poster .catchup{position:relative;margin:12px 0 6px}
+.catchup button{width:100%;display:grid;align-items:center;text-align:left;gap:8px;grid-template-columns:1fr 1.2fr 20px;min-height:48px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.catchup button span{font-size:14px}
+.catchup[open] .in2{max-height:38vh;overflow:auto}
+.lookup h2{font-size:22px;line-height:1.13;margin:6px 0}
+.lookup .small{margin-top:5px}
+#topicPick{margin-top:4px}
+.lead{margin:8px 0 12px;font-size:16px}.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.mini .tile{min-height:130px;text-decoration:none}.mini .tile svg.a{width:62px;height:62px;top:3px;right:5px}.mockday{margin:18px 0 24px}.mockday h1{font-size:clamp(43px,14vw,62px);margin:8px 0}.mockday svg.a{width:80px;height:80px;float:right;margin:4px 0 10px 4px}.mockday .play{clear:both}.history{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #0002}.track{display:flex;justify-content:space-between;margin:16px 0;text-align:center}.track small{display:block;font-size:12px;margin:4px 0}.dotday{display:grid;place-items:center;width:clamp(25px,8vw,32px);aspect-ratio:1;border-radius:50%;font-size:18px}.okday{background:#164f42;color:white}.late{background:white;color:var(--ink)}.rest{background:#0001}.wide small{display:block;margin-top:3px}.lookup .ghost{margin-top:8px}.res small{margin-top:2px}.idea h2{font-size:26px}
+.paircode{letter-spacing:.06em;font-variant-numeric:tabular-nums;font-size:clamp(23px,7vw,32px)!important}
+.explanation{margin:12px 0}
+#pairCode{margin-top:5px;font-variant-numeric:tabular-nums}
+.track small{font-size:12px}
+.folderPick{display:block;font:inherit;width:100%;margin:12px 0}
 </style>
 </head>
 <body><div class="app"><main id="m"></main><nav id="n" aria-label="Main"></nav></div>
+<script src="family.js"></script>
 <script src="studio.min.js"></script>
 <script src="robot-studio.js"></script>
 <script>
@@ -255,7 +287,7 @@ const P=[['Robot arm on your screen','One weekend','A laptop','Draw two lines jo
 const G=[['Your school’s robotics team','New season starts January 9','You don’t need experience. Find the teacher who runs it and ask if you can come and watch once.','https://www.firstinspires.org/robotics/frc','See how the competition works'],
 ['MIT Beaver Works','Free online, opens February 1','Free online engineering courses from MIT. Start after your SAT. You can also apply for the summer program until March 31.','https://bwsi.mit.edu/apply/','See how to join'],
 ['Robotics week at Stony Brook','July 18 to 23, on Long Island','Build and program a robot with Arduino on a university campus. It costs money, so ask at home first. Sign-up opens January 4.','https://www.stonybrook.edu/precollege-summer/courses/robotics-engineering.html','See the course']];
-const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],K='satguide',PRE=-1,NEXT=69,DAY=864e5;
+const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],K=familySync.demo?'sample-plan'+(location.search.includes('practice')?'-practice':''):'satguide',PRE=-1,NEXT=69,DAY=864e5;
 // Name, SAT day, last day to register. Day 0 is always the Monday ten weeks before the SAT.
 const SATS={mar:['March 6',Date.UTC(2027,2,6),Date.UTC(2027,1,19)],may:['May 1',Date.UTC(2027,4,1),Date.UTC(2027,3,16)],jun:['June 5',Date.UTC(2027,5,5),Date.UTC(2027,4,21)]};
 const LIDS=[['Silver','#d6d9df'],['Pink','#ffc2dc'],['Yellow','#ffe27a'],['Mint','#b8ecd2'],['Sky','#bfe0ff']];
@@ -349,7 +381,7 @@ function scenes(id){
   PT('A normal week',[['When','What'],['Class days','Class, that’s it'],['Free days','40 minutes'],['Friday','Off'],['Saturday','Full test or a mix'],['Sunday','Bloopers, 45 minutes']]),
   FAST,CLASSDAYS(),WEAK(),
   P1('One thing to sort out',`Get registered for ${SATS[sat][0]} this week. Places near you can run out, and the last day is ${date((SATS[sat][2]-start)/DAY,{month:'long',day:'numeric'})}.`),
-  P1('You’re set',`Episode one is on ${date(0)}.`)],
+  P1('You’re set',`Your first study day is ${date(0)}.`)],
  // playbook
  'counts':[{h:'Reading and Writing',k:'long',b:chart([['Words and structure',13,15],['Main idea and evidence',12,14],['Grammar and punctuation',11,15],['Transitions and notes',8,12]],'54 questions. No part is small enough to skip.')},
   {h:'Math',k:'long',b:chart([['Algebra',13,15],['Quadratics and functions',13,15],['Percents and data',5,7],['Geometry and triangles',5,7]],'44 questions. The first two are about two thirds of it.')},
@@ -369,11 +401,11 @@ function scenes(id){
  'day':[PL('The night before',PACK),P1('Module 1 matters most','It decides how hard module 2 gets. Go for careful, then fast.'),P1('Never leave one empty','Two minutes left? Fill in every blank.'),P1('Didn’t go well?','You can take it again.')],
  'class':[CLASSDAYS()],'weak':[WEAK()]})[id]}
 const BOOK=[['counts','What counts most','Which topics to do first','Evidence','ink'],['time','How much to do','Your week, and when a topic is done','Percents','card'],['fast','Get faster','And keep an eye on the clock','Systems','pale'],['right','Stop silly mistakes','And get more right','Punctuation','card'],['books','Use your books','And which questions are best','Words','pale'],['day','Test day','What to pack, what to do','Finale','ink']];
-const NAMES={'Trailer':'Start here','Mix':'Math + reading'};
+const NAMES={'Trailer':'Your plan','Mix':'Math + reading','Finale':'Ready?','Bloopers':'Review'};
 const MIN=t=>T[t]?40:{'Mix':40,'Full test':134,'Bloopers':45,'Night before':5,'Finale':2,'Trailer':3}[t];
-const SAY={'Class':'You have class. That’s enough SAT for one day.','Full test':'All 98 questions, with the clock running.','Bloopers':'Redo what you got wrong this week.','Mix':'10 math questions, then 10 reading questions.','Off':'No episode today.','Night before':'Five minutes. Then bed.','Finale':'It’s SAT day.','Trailer':'Ten weeks, one test, then robots.','Robots':'The SAT is over. Now build something.'};
+const SAY={'Class':'You have class. That’s enough SAT for one day.','Full test':'All 98 questions, with the clock running.','Bloopers':'Redo what you got wrong this week.','Mix':'10 math questions, then 10 reading questions.','Off':'Rest day.','Night before':'Five minutes. Then bed.','Finale':'Check what to bring before you leave.','Trailer':'Choose your class days and the skills you’d like to work on.','Robots':'The SAT is over. Now build something.'};
 // Free practice sites, and when to use each
-const SITES=[['Question bank','One topic at a time','Official, free account',BANK],['Khan Academy','You don’t get it yet. Videos and hints','Official, free account','https://www.khanacademy.org/test-prep/digital-sat'],['Bluebook','A full test, like the real one','Official, free account',BLUE],['Question of the Day','You have one minute','Official','https://qotd.collegeboard.org/'],['ModuleDrill','Timed sets, no account','Not official, real questions','https://moduledrill.com'],['Desmos','The calculator from the test','Try it before test day','https://www.desmos.com/testing/collegeboard/graphing']];
+const SITES=[['Question bank','Drill one skill','Official, free account',BANK],['Khan Academy','Learn a topic with videos and hints','Official, free account','https://www.khanacademy.org/test-prep/digital-sat'],['Bluebook','Rehearse a full digital test','Official, free account',BLUE],['Question of the Day','Try one quick question','Official','https://qotd.collegeboard.org/'],['ModuleDrill','Try a timed set without signing in','Not official, real questions','https://moduledrill.com'],['Desmos','Practice graphing and checking equations','Try it before test day','https://www.desmos.com/testing/collegeboard/graphing']];
 // ---------- state, saved on the phone
 let nick,asked,classes,weak,got,done,res,xmas,lidc,look,auto,run,keep,taps,real,now,day;
 const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener('change',()=>{if(auto)draw()});
@@ -387,12 +419,25 @@ const data=()=>({robotMarks:[...robotMarks],nick,asked,classes,weak,got,done,res
 const dk=i=>start/DAY+i;
 // The WhatsApp number comes from the private link (#wa=...), never from this file. It stays on her phone.
 let phone=(()=>{const ok=v=>/^[1-9]\d{7,14}$/.test(v)?v:'';let v=ok(decodeURI(location.hash.match(/wa=([^&]*)/)?.[1]||'').replace(/\D/g,'').replace(/^00/,''));try{if(v)localStorage[K+'-wa']=v;else v=ok(localStorage[K+'-wa']||'')}catch(e){}return v})();
-function realDay(){const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-start)/DAY)}
+function realDay(){if(familySync.demo)return (Date.UTC(2027,0,5)-start)/DAY;const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-start)/DAY)}
 function clamp(i){return Math.min(NEXT,Math.max(PRE,i))}
-let tab='Now',week=0,lock=null,asking=false,robo='Lab',way=0,fresh=-1,mom=false,wipe=false,here=false,party=/xmas/.test(location.hash),saved={};
+let tab='Now',week=0,lock=null,asking=false,robo='Lab',way=0,fresh=-1,wipe=false,here=false,party=/xmas/.test(location.hash),saved={};
 try{saved=JSON.parse(localStorage[K]||'{}')}catch(e){}
 let robotMarks,grade=0,mission=0;
 load(saved);
+if(familySync.demo&&!familySync.viewer){
+ if(!saved.asked){
+  asked=xmas=true;
+  for(const i of [0,1,2,5,6])done[dk(i)]=topic(i)
+ }
+ tab=location.search.includes('pair')?'Family':location.search.includes('settings')?'Settings':'Practice';
+ window.finishSample=()=>{
+  const i=[real,...missedDays()].find(d=>!done[dk(d)]&&MIN(topic(d)));
+  if(i===undefined)return false;
+  done[dk(i)]=topic(i);tab='Family';run=null;draw();return true
+ };
+ run=null
+}
 // The screens of any saved episode, or nothing if it no longer exists
 function screens(x){const o=run;try{run=x;const s=x&&scenes(x.id);return Array.isArray(s)&&s[x.i]?s:null}catch(e){return null}finally{run=o}}
 function park(){if(run?.day!==undefined&&run.i<screens(run)?.length-1){if(run.t0&&!run.pause)run.pause=Date.now();keep=run}run=null}
@@ -413,7 +458,7 @@ function resume(){run=keep;run.on=real;keep=null;draw()}
 function stop(){if(run.i===scenes(run.id).length-1)return turn(1);park();draw()}
 // A tap or swipe: which way it goes, and whether this card allows it
 function slide(d,swipe){const s=scenes(run.id),c=s[run.i];if(d<0){if(run.i&&!(c.timer&&run.t0))turn(-1);return}if(reads(s,run.i)){taps=true;turn(1)}}
-function turn(d){const s=scenes(run.id);run.i+=d;if(run.i>=s.length){if(run.day!==undefined)done[run.day]=1;run=null}else if(run.i<0)run=null;draw()}
+function turn(d){const s=scenes(run.id);run.i+=d;if(run.i>=s.length){if(run.day!==undefined)done[run.day]=run.id;run=null}else if(run.i<0)run=null;draw()}
 function pause(){run.pause=Date.now();draw()}
 function unpause(){run.t0+=Date.now()-run.pause;run.pause=0;draw()}
 function score(v,max){run.ok=Math.max(0,Math.min(max,v));draw()}
@@ -449,18 +494,44 @@ setInterval(clock,500);
 
 // ---------- tabs
 const SHORT={weekday:'short',month:'short',day:'numeric'};
+const shortDate=i=>date(i,{month:'short',day:'numeric'});
+const planDate=i=>date(i,{month:'long',day:'numeric',year:'numeric'});
+function missedDays(){
+ const days=[];
+ for(let i=0;i<Math.min(real,67);i++){
+  if(MIN(topic(i))&&!done[dk(i)])days.push(i)
+ }
+ return days.reverse()
+}
+function catchUp(){
+ const days=missedDays();
+ if(!days.length)return '';
+ return `<details class="catchup"><summary><span>${days.length} past ${days.length===1?'session':'sessions'} to review<small>${shortDate(days[0])} · ${NAMES[topic(days[0])]||topic(days[0])}</small></span>${down}</summary>
+ <div class="in2"><p>Pick one when you have time. Your plan stays on schedule.</p>
+ ${days.map(i=>`<button onclick="showDay(${i})"><span>${date(i,SHORT)}</span><b>${NAMES[topic(i)]||topic(i)}</b>${ic(RIGHT)}</button>`).join('')}</div></details>`
+}
+function showDay(i){day=i;tab='Now';draw();m.scrollTop=0}
+function planBanner(){
+ const countdown=68-real;
+ const line=real<0?`Starts ${date(0,SHORT)}`:real===68?'Today’s the day':real>68?'Plan complete':`Week ${1+Math.floor(real/7)} of 10`;
+ return `<div class="planline"><b>SAT · ${planDate(68)}</b><p>${line}${countdown>0?' · '+countdown+(countdown===1?' day':' days')+' to SAT':''}</p></div>`
+}
 function nowTab(){const t=topic(day),k=T[t],ev=Object.keys(events).map(Number).sort((a,b)=>a-b).find(e=>e>=shown()),dist=ev-shown(),min=MIN(t),name=NAMES[t]||t,hi=day>=0&&day%7===4&&t!=='Night before',half=keep&&keep.day===dk(day)&&keep.id===t?keep:null;
- const go=t==='Robots'?`<button class="play" onclick="robo='Build';go('Robots')">Pick something to build</button>`:half?`<button class="play" onclick="resume()">${tri}Keep going</button>`:min?`<button class="play" onclick="play('${t}')">${tri}${done[dk(day)]?'Play again':'Play'}</button>`:'';
- return `<div class="poster">${art(t,'art')}<div class="top">${day===now?`<span>${date(shown(),SHORT)}</span>`:`<button class="back" onclick="day=now;draw()"><b>${date(day,SHORT)}</b><span>Back to today</span></button>`}<span>${phone?`<a class="pill" href="${wa('Can you help me with something?')}" target="_blank" rel="noopener" aria-label="Ask for help on WhatsApp">Help</a>`:''}<button class="sq" aria-label="Day before" onclick="move(-1)">${ic(LEFT)}</button><button class="sq" aria-label="Next day" onclick="move(1)">${ic(RIGHT)}</button></span></div>
- <div class="fill"></div><h1 style="font-size:min(96px,${(182/Math.max(name.length,3)).toFixed(1)}vw)">${name}</h1><p class="say">${k?k[0]:SAY[t]}</p>
+ const go=t==='Robots'?`<button class="play" onclick="robo='Build';go('Robots')">Pick something to build</button>`:half?`<button class="play" onclick="resume()">${tri}Keep going</button>`:min?`<button class="play" onclick="play('${t}')">${tri}${done[dk(day)]?'Review again':t==='Trailer'?'Set up my plan':t==='Finale'||t==='Night before'?'Open checklist':'Start practice'}</button>`:'';
+ return `<div class="poster">${t==='Trailer'?'':art(t,'art')}<div class="top">${day===now?`<span>Today · ${date(real,SHORT)}</span>`:`<button class="back" onclick="showDay(now)"><b>${date(day,SHORT)}</b><span>Back to today</span></button>`}<span>${phone?`<a class="pill" href="${wa('Can you help me with something?')}" target="_blank" rel="noopener" aria-label="Ask for help on WhatsApp">Help</a>`:''}<button class="sq" ${day===PRE?'disabled style="opacity:.35"':''} aria-label="Day before"  onclick="move(-1)">${ic(LEFT)}</button><button class="sq" ${day===NEXT?'disabled style="opacity:.35"':''} aria-label="Next day"  onclick="move(1)">${ic(RIGHT)}</button></span></div>
+ ${day===now?planBanner():''}
+ ${t==='Trailer'?`<div class="warmup">${dailyIdea()}<button class="res" onclick="openShelf(topic(0))"><span><b>Try five questions today</b><small>Optional warm-up · Study library</small></span>${ic(RIGHT)}</button></div>`:'<div class="fill"></div>'}<h1 style="font-size:min(96px,${(182/Math.max(name.length,3)).toFixed(1)}vw)">${name}</h1><p class="say">${k?k[0]:SAY[t]}</p>
  ${half?`<p class="meta">You stopped at screen ${half.i+1} of ${screens(half).length}.</p>`:k?`<p class="meta">${min} minutes. ${LV[lvl(t)]} level. ${BIG.includes(k[3][1])?'This comes up a lot.':'This comes up a few times.'}</p>`:min>5?`<p class="meta">${min===134?'2 hours 14 minutes':min+' minutes'}</p>`:''}
  ${go}${half?`<button class="ghost" onclick="play('${t}',${half.short})">Start over</button>`:k?`<button class="ghost" onclick="play('${t}',1)">Short version, 10 minutes</button>`:''}
+ ${day===now&&real<67?catchUp():''}
+ ${day===now&&dk(real)===Date.UTC(2026,11,25)/DAY&&!xmas?`<button class="link" onclick="party=true;draw()">Open your Christmas message</button>`:''}
+ ${lessonSkills[t]?`<button class="link" onclick="openShelf('${t}')">Find a matching worksheet</button>`:''}
  ${hi?`<p class="note">Hallo${nick?' '+safe(nick):''}! Is everything good?</p><div class="chips">${[['All good','All good here!'],['I need help','Can you help me with something?'],['Call me','Can you call me this week?']].map(c=>phone?`<a href="${wa(c[1])}" target="_blank" rel="noopener">${c[0]}</a>`:`<button onclick="send('${c[1]}')">${c[0]}</button>`).join('')}</div><p class="status" role="status"></p>`:''}
- ${ev!==undefined?`<p class="next"><b>${dist===0?'Today':dist===1?'Tomorrow':'In '+dist+' days'}:</b> ${events[ev]}</p>`:''}</div>`}
-function move(d){day=clamp(day+d);draw()}
+ ${ev!==undefined&&t!=='Trailer'&&t!=='Finale'?`<p class="next"><b>${dist===0?'Today':dist===1?'Tomorrow':'In '+dist+' days'}:</b> ${events[ev]}</p>`:''}</div>`}
+function move(d){showDay(clamp(day+d))}
 const card=(x,b,c,o)=>`<details name="r" ${o?'open':''}><summary><span>${x}<small>${b}</small></span>${down}</summary><div class="in2">${c}</div></details>`;
 const weekView=()=>`<div class="weeks" role="group" aria-label="Week">${[...Array(10)].map((_,i)=>`<button aria-label="Week ${i+1}" aria-pressed="${i===week}" onclick="week=${i};draw()"><span>${i+1}</span></button>`).join('')}</div><p class="small wk"><b>Week ${week+1}</b>, ${date(week*7,{month:'long',day:'numeric'})} to ${date(week*7+6,{month:'long',day:'numeric'})}</p>
- ${D.map((d,k)=>{const i=week*7+k,t=topic(i),min=MIN(t);return`<button class="ep ${i===now?'now':''}" onclick="day=${i};go('Now')"><span class="cell k-${KIND[t]||'card'}">${art(t)}</span><span><b>${NAMES[t]||t}</b><small>${i===now?'Today':d}${min>5?`, ${min===134?'2 h 14 min':min+' min'}`:''}</small></span>${done[dk(i)]?`<span class="ok" aria-label="Done">${ic('M4 13l5 5L20 6')}</span>`:'<i></i>'}</button>`}).join('')}<div class="two"><button class="pill" onclick="play('class')">Class days</button><button class="pill" onclick="play('weak')">Weak spots</button></div>`;
+ ${D.map((d,k)=>{const i=week*7+k,t=topic(i),min=MIN(t);return`<button class="ep ${i===now?'now':''}" onclick="showDay(${i})"><span class="cell k-${KIND[t]||'card'}">${art(t)}</span><span><b>${NAMES[t]||t}</b><small>${i===now?'Today':date(i,SHORT)}${min>5?`, ${min===134?'2 h 14 min':min+' min'}`:''}</small></span>${done[dk(i)]?`<span class="ok" aria-label="Done">${ic('M4 13l5 5L20 6')}</span>`:'<i></i>'}</button>`}).join('')}<div class="two"><button class="pill" onclick="play('class')">Class days</button><button class="pill" onclick="play('weak')">Weak spots</button></div>`;
 const quests=[
  ['Paper claw','10 min','Fold a strip of paper into a claw. Can you pick up a pencil without touching it? Try a different fold.'],
  ['Robot vs. socks','5 min','Tell someone how to sort socks like a robot. They have to follow your exact words. Where did your instructions break?'],
@@ -560,25 +631,148 @@ const robots=()=>`<h1 class="title">Robots</h1><div class="seg robotTabs">${['La
  :robo==='Build'?P.map(p=>card(p[0],p[1]+'. '+p[2]+'.',`<p><b>Start:</b> ${p[3]}</p><p><b>Then:</b> ${p[4]}</p>`)).join('')
  :robo==='Quests'?sideQuests():robo==='Roadmap'?roadmap():robo==='Unis'?universities():lab()}`;
 
-const episodes=()=>`<h1 class="title">Ten weeks to ${SATS[sat][0]}</h1>${weekView()}`;
-const book=()=>`<h1 class="title">Tips</h1><p class="small" style="margin-top:6px">Read one when you’re stuck. Each takes a minute.</p><button class="wide" onclick="go('Practice')"><span><b>Practice for free</b><small>Six good sites, and when to use each</small></span>${ic(RIGHT)}</button><div class="two">${BOOK.map(b=>`<button class="tile k-${b[4]}" onclick="play('${b[0]}')">${art(b[3])}<b>${b[1]}</b><small>${b[2]}</small></button>`).join('')}</div>`;
-const practice=()=>`<div class="top"><h1 class="title">Practice for free</h1><span><button class="pill" onclick="go('Playbook')">Done</button></span></div>${SITES.map(x=>`<a class="res" href="${x[3]}" target="_blank" rel="noopener"><span><b>${x[0]}</b><small>${x[1]}</small><small class="tag">${x[2]}</small></span>${ic('M8 6h10v10M18 6L6 18')}</a>`).join('')}`;
+const episodes=()=>`<h1 class="title">Ten weeks to ${SATS[sat][0]}</h1>${real>=67?catchUp():''}${weekView()}`;
+// The index contains topic names and counts only. No private Drive URLs or test content.
+const shelf=[["Math","Geometry and Trigonometry","Area and Volume",[13,17,13]],["Reading and Writing","Standard English Conventions","Boundaries",[16,21,24]],["Reading and Writing","Information and Ideas","Central Ideas and Details",[16,15,17]],["Math","Geometry and Trigonometry","Circles",[3,11,16]],["Reading and Writing","Information and Ideas","Command of Evidence",[36,32,36]],["Reading and Writing","Craft and Structure","Cross-Text Connections",[15,9,10]],["Math","Advanced Math","Equivalent Expressions",[21,23,20]],["Math","Problem-Solving and Data Analysis","Evaluating Statistical Claims",[2,3,6]],["Reading and Writing","Standard English Conventions","Form, Structure, and Sense",[17,19,23]],["Reading and Writing","Information and Ideas","Inferences",[13,13,26]],["Math","Algebra","Linear Equations in One Variable",[18,18,14]],["Math","Algebra","Linear Equations in Two Variables",[21,17,17]],["Math","Algebra","Linear Functions",[23,22,18]],["Math","Algebra","Linear Inequalities",[11,14,11]],["Math","Geometry and Trigonometry","Lines, Angles, and Triangles",[17,11,12]],["Math","Advanced Math","Nonlinear Equations and Systems",[15,30,24]],["Math","Advanced Math","Nonlinear Functions",[17,34,38]],["Math","Problem-Solving and Data Analysis","One-Variable Data",[16,13,12]],["Math","Problem-Solving and Data Analysis","Percentages",[15,10,11]],["Math","Problem-Solving and Data Analysis","Probability",[12,11,9]],["Math","Problem-Solving and Data Analysis","Ratios, Rates, Proportions, and Units",[14,15,9]],["Reading and Writing","Expression of Ideas","Rhetorical Synthesis",[18,27,21]],["Math","Geometry and Trigonometry","Right Triangles and Trigonometry",[4,8,17]],["Math","Problem-Solving and Data Analysis","Sample Statistics and Margin of Error",[6,7,4]],["Math","Algebra","Systems of Linear Equations",[15,17,14]],["Reading and Writing","Craft and Structure","Text Structure and Purpose",[17,17,14]],["Reading and Writing","Expression of Ideas","Transitions",[20,14,15]],["Math","Problem-Solving and Data Analysis","Two-Variable Data",[13,11,8]],["Reading and Writing","Craft and Structure","Words in Context",[24,23,21]]];
+const quizIds=[816238800,817362237,817515240,819150350,819409585,815630552];
+const dailyIdeas=[
+ ['Test an answer','If the choices are numbers, try one in the original equation. Does it make both sides equal?'],
+ ['Find the turn','Cover the transition. Does the next sentence agree, give an example or change direction? Pick a word after you decide.'],
+ ['Check the units','A rover travels 90 meters in 3 minutes. That’s 30 meters per minute, or 0.5 meters per second. Which unit did the question ask for?'],
+ ['Try a question twice','Save one missed question ID. Tomorrow, solve it on blank paper before opening the explanation.'],
+ ['Read for evidence','Before choosing an inference, point to the exact words that support it. If you need a new fact, try a narrower answer.'],
+ ['Check the starting value','For a robot with 80% charge that uses 3 percentage points per minute, write 80 − 3t. At t = 0, do you get 80?'],
+ ['Test the tempting choice','Find one word that makes a wrong answer wrong. Words like “every” can turn a reasonable claim into an unsupported one.'],
+ ['Turn a miss into a rule','After a practice test, pick one mistake. Finish this sentence in your own words. “Next time I see this, I’ll …”'],
+ ['Count the changes','A 20% increase followed by a 20% cut turns 100 into 120, then 96. Each percentage uses a different starting value.'],
+ ['Try the tools','Open the Bluebook preview. Practice marking a question for review and finding it again before trying a timed module.'],
+ ['Learn five words','Choose five flashcards. Use each word in a sentence about a robot, then check whether the meaning still fits.'],
+ ['Look for a second answer','If x² = 49, both 7 and −7 work. Check whether the question limits x to a positive number.'],
+ ['Find the real subject','In “The box of sensors is heavy,” the box is heavy. Cross out “of sensors” to check the verb.'],
+ ['Check your graph','If two lines seem parallel, zoom out. A crossing point can be outside the window. Check it in both equations.']
+];
+function dailyIdea(){
+ const [title,body]=dailyIdeas[dk(real)%dailyIdeas.length];
+ return `<div class="idea"><small>Today’s tip · ${date(real,{month:'short',day:'numeric'})}</small><h2>${title}</h2><p>${body}</p></div>`
+}
+let skillIndex=0,worksheet=0;
+const lessonSkills={'Equations':'Linear Equations in One Variable','Transitions':'Transitions','Systems':'Systems of Linear Equations','Punctuation':'Boundaries','Quadratics':'Nonlinear Functions','Verbs':'Form, Structure, and Sense','Words':'Words in Context','Percents':'Percentages','Evidence':'Command of Evidence','Triangles':'Right Triangles and Trigonometry','Main idea':'Central Ideas and Details'};
+function openShelf(t){
+ const i=shelf.findIndex(x=>x[2]===lessonSkills[t]);
+ if(i>=0){skillIndex=i;worksheet=0}
+ go('Library')
+}
+function sheetName(answer=false){
+ return shelf[skillIndex][2]+' - Set 0'+(worksheet+1)+(answer?' - 2 Answers.pdf':' - 1 Questions.pdf')
+}
+const launch=(title,desc,url)=>`<a class="res" href="${url}" rel="noopener" target="_blank"><span><b>${title}</b><small>${desc}</small></span>${ic('M8 6h10v10M18 6L6 18')}</a>`;
+const route=(title,desc,dest,cls='res')=>`<button class="${cls}" onclick="go('${dest}')"><span><b>${title}</b><small>${desc}</small></span>${ic(RIGHT)}</button>`;
+function practiceHome(){
+ return `<div class="top"><h1 class="title">Practice</h1><button class="pill" onclick="go('Playbook')">Study tips</button></div>
+ <p class="lead">What do you want to work on?</p>
+ ${route('Study library','Choose a skill and open a worksheet','Library','wide')}
+ <div class="mini">
+ ${[['Full test','Bluebook','Full test',BLUE],['Review scores','My Practice','Evidence','https://mypractice.collegeboard.org/']].map(([title,label,pic,url],i)=>`<a class="tile k-${i?'card':'pale'}" href="${url}" target="_blank" rel="noopener">${art(pic)}<b>${title}</b><small>${label} ↗</small></a>`).join('')}
+ </div>
+ ${route('Vocabulary','Six flashcard sets on Quizlet','Vocab')}
+ ${launch('Practice one skill','College Board Question Bank',BANK)}
+ ${launch('Learn a concept','Lessons and hints on Khan Academy',SITES[1][3])}
+ ${card('More free tools','Quick drills and calculator practice',[3,5,4].map(i=>launch(SITES[i][0],SITES[i][1],SITES[i][3])).join(''))}`
+}
+function vocabHome(){
+ return `<div class="top"><h1 class="title">Vocabulary</h1><button class="pill" onclick="go('Practice')">Back</button></div><p class="lead">Pick one set. Try five words, then say each one in a sentence.</p>${quizIds.map((id,i)=>launch('Vocabulary set '+(i+1),'Open on Quizlet','https://quizlet.com/'+id+'/dsat-vocabulary-set-'+(i+1)+'-flash-cards/')).join('')}`
+}
+function directLibrary(){
+ const [subject,domain,skill,counts]=shelf[skillIndex];
+ const path='worksheet/'+skillIndex+'/'+(worksheet+1)+'/';
+ const local=document.querySelector('meta[name="local-sheets"]');
+ const questions=local?path+'q.pdf':sheetURL(false),answers=local?path+'a.pdf':sheetURL(true);
+ return `<div class="top"><h1 class="title">Study library</h1><button class="pill" onclick="go('Practice')">Back</button></div>
+ <p class="lead">Choose a skill and open a practice set.</p>
+ <label class="set" for="topicPick">Skill</label><select class="in" id="topicPick" onchange="skillIndex=+this.value;worksheet=0;draw()">
+ ${['Math','Reading and Writing'].map(s=>`<optgroup label="${s}">${shelf.map(([kind,,name],i)=>kind===s?`<option value="${i}" ${skillIndex===i?'selected':''}>${name}</option>`:'').join('')}</optgroup>`).join('')}</select>
+ ${chooseRobot(['Set 1','Set 2','Set 3'],worksheet,'worksheet')}
+ <div class="lookup"><small>${subject} · ${domain}</small><h2>${skill}</h2><p>Set ${worksheet+1} · ${counts[worksheet]} questions</p>
+ ${questions&&answers?`<a class="play" href="${questions}" target="_blank" rel="noopener">Open questions ↗</a>
+ <a class="ghost" href="${answers}" target="_blank" rel="noopener">Check answers ↗</a>
+ <p class="small" style="margin-top:12px">PDFs from SAT_help on this computer.</p>`: `<p class="explanation">Select the SAT_help folder on this device to open your worksheets. Files stay on this device.</p>
+ <label class="pill">Choose SAT_help<input type="file" webkitdirectory multiple hidden onchange="pickSheets(this.files)"></label>
+ <p class="small" role="status">${sheetMessage}</p>`}</div>
+ <div class="idea"><small>Try this first</small><h2>Start with five</h2><p>Mark anything you guessed. Check those answers first, even if you got them right.</p></div>`
+}
+
+let folderFiles=new Map(),sheetMessage='';
+const sheetURLs=[];
+function sheetURL(answer){
+ const file=folderFiles.get(sheetName(answer));
+ if(!file)return '';
+ const url=URL.createObjectURL(file);sheetURLs.push(url);return url
+}
+function pickSheets(files){
+ folderFiles=new Map([...files].filter(f=>f.name.endsWith('.pdf')).map(f=>[f.name,f]));
+ sheetMessage='Couldn’t find this set. Choose the folder containing 01 Daily practice.';
+ draw()
+}
+const book=()=>`<div class="top"><h1 class="title">Study tips</h1><button class="pill" onclick="go('Practice')">Practice</button></div>${dailyIdea()}<div class="two">${BOOK.map(b=>`<button class="tile k-${b[4]}" onclick="play('${b[0]}')">${art(b[3])}<b>${b[1]}</b><small>${b[2]}</small></button>`).join('')}</div>`;
 const svg=i=>`<svg class="sticker" viewBox="-6 -6 112 112" aria-hidden="true"><g stroke="#fff" stroke-width="11" stroke-linejoin="round" paint-order="stroke">${S[i][2]}</g>${S[i][2]}</svg>`,spots=[[2,7],[27,4],[52,8],[76,5],[4,54],[29,57],[53,53],[75,56]];
-function update(){if(now===PRE)return`My SAT plan starts on ${date(0,{month:'long',day:'numeric'})}.`;if(now===NEXT)return'The SAT is done.';const w=now/7|0,c=Object.keys(done).filter(k=>Math.floor((k-dk(0))/7)===w).length;return`Week ${w+1} of 10. ${c?`${c} ${c===1?'episode':'episodes'} done this week. `:''}I’m doing okay.`}
-const you=()=>`<div class="top"><h1 class="title">${nick?safe(nick)+(/s$/i.test(nick)?'’':'’s'):'Your'} laptop</h1><span><button class="pill" onclick="tab='Settings';draw()">Settings</button></span></div><p class="small" style="margin-top:6px">Did one of these? Tap it, then drag the sticker anywhere.</p><div class="lid" id="lid" style="background:${LIDS[lidc][1]}">${Object.entries(got).map(([i,p])=>`<div class="st ${+i===fresh?'new':''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;rotate:${p[2]}deg">${svg(i)}</div>`).join('')||'<p class="empty">Nothing here yet. Tap a sticker.</p>'}</div><div class="base"></div><div class="pile">${S.map((s,i)=>`<button aria-pressed="${!!got[i]}" onclick="slap(${i})">${svg(i)}<span>${s[0]}</span></button>`).join('')}</div>${mom?`<textarea id="mom" class="in" rows="2" aria-label="Message to Mom">${update()}</textarea><button class="ghost" onclick="send(document.getElementById('mom').value)">Send</button><p class="status" role="status"></p>`:`<button class="link" style="margin-top:14px" onclick="mom=true;draw();m.scrollTop=9999">Text Mom an update</button>`}`;
+const you=()=>`<div class="top"><h1 class="title">${nick?safe(nick)+(/s$/i.test(nick)?'’':'’s'):'Your'} laptop</h1><span><button class="pill" onclick="tab='Settings';draw()">Settings</button></span></div><p class="small" style="margin-top:6px">Did one of these? Tap it, then drag the sticker anywhere.</p><button class="res" onclick="go('Family')"><span><b>For Mom</b><small>${familySync.sharing()?'Sharing on · View or disconnect':familySync.available?'Progress dashboard and one-time pairing':'View study progress on this device'}</small></span>${ic(RIGHT)}</button><div class="lid" id="lid"  style="background:${LIDS[lidc][1]}">${Object.entries(got).map(([i,p])=>`<div class="st ${+i===fresh?'new':''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;rotate:${p[2]}deg">${svg(i)}</div>`).join('')||'<p class="empty">Nothing here yet. Tap a sticker.</p>'}</div><div class="base"></div><div class="pile">${S.map((s,i)=>`<button aria-pressed="${!!got[i]}" onclick="slap(${i})">${svg(i)}<span>${s[0]}</span></button>`).join('')}</div>`;
+const release=document.querySelector('meta[name="app-version"]');
+const releaseDate=new Date(release.dataset.updated+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+let checking=false,updateText='',nextVersion=0;
+function showUpdateState(){
+ const button=document.getElementById('checkUpdate');
+ if(!button)return;
+ button.disabled=checking;
+ button.querySelector('span').textContent=checking?'Checking…':nextVersion?'Update to version '+nextVersion:'Check for updates';
+ document.getElementById('updateNote').textContent=updateText
+}
+async function checkUpdate(){
+ if(checking)return;
+ checking=true;updateText='';showUpdateState();
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+ try{
+  if(location.protocol==='file:'){updateText='Open the hosted app to check for updates.';return}
+  if(!navigator.onLine)throw Error();
+  // Use the published page, never the service worker’s offline fallback.
+  const response=await fetch('./index.html?check-update='+Date.now(),{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error();
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+  const latest=Number(doc.querySelector('meta[name="app-version"]')?.content);
+  if(!Number.isSafeInteger(latest)||latest<1)throw Error();
+  if(latest<=Number(release.content)){
+   nextVersion=0;updateText=latest===Number(release.content)?'You’re up to date.':'This version is newer than the published app.';
+  }else if(nextVersion!==latest){
+   nextVersion=latest;updateText='Update available. The app will reopen with your progress saved.';
+  }else if(tab==='Settings'){
+   save();
+   if(!familySync.demo&&'serviceWorker' in navigator){
+    const registration=await navigator.serviceWorker.getRegistration();
+    if(registration)await registration.update()
+   }
+   if(tab==='Settings')location.reload()
+  }
+ }catch{
+  updateText=navigator.onLine?'Couldn’t check for updates. Please try again.':'You’re offline. Reconnect and try again.'
+ }finally{clearTimeout(timeout);checking=false;showUpdateState()}
+}
 function settings(){return `<div class="top"><h1 class="title">Settings</h1><span><button class="pill" onclick="wipe=false;go('You')">Done</button></span></div>
+ <section class="release" aria-label="App updates">
+ <p>Current version <b>${release.content}${familySync.demo?' · Preview':''}</b></p>
+ <p>Last updated <b><time datetime="${release.dataset.updated}">${releaseDate}</time></b></p>
+ <button class="ghost" id="checkUpdate" onclick="checkUpdate()">${ic('M20 5v6h-6 M4 19v-6h6 M20 11a8 8 0 0 0-14-4 M4 13a8 8 0 0 0 14 4')}<span>Check for updates</span></button>
+ <span id="updateNote" role="status"></span></section>
  <label class="set" for="nm">Name</label><input class="in" id="nm" style="margin:0;padding:10px 14px;font-size:18px" maxlength="14" value="${safe(nick)}" onchange="nick=this.value.trim();save()">
- <p class="set">My SAT date</p><div class="seg" style="margin:0">${Object.keys(SATS).map(v=>`<button aria-pressed="${v===sat}" onclick="setSat('${v}');today();draw()">${SATS[v][0]}</button>`).join('')}</div><p class="small" style="margin-top:6px">Episode one is on ${date(0)}.</p>
+ <p class="set">My SAT date</p><div class="seg" style="margin:0">${Object.keys(SATS).map(v=>`<button aria-pressed="${v===sat}" onclick="setSat('${v}');today();draw()">${SATS[v][0]}</button>`).join('')}</div><p class="small" style="margin-top:6px">Your first study day is ${date(0)}.</p>
  <p class="set">Theme</p><div class="themes">${Object.entries(LOOKS).map(([k,l])=>`<button style="background:${l[1]};color:${l[2]}" aria-pressed="${k===look}" onclick="look='${k}';draw()">${l[0]}</button>`).join('')}</div>
  <button class="sw" role="switch" aria-checked="${auto}" onclick="auto=!auto;draw()"><span>Use Night when my phone is dark</span><i></i></button>
  <p class="set" style="margin-top:4px">Laptop color</p><div class="lids">${LIDS.map((l,i)=>`<button style="background:${l[1]}" aria-label="${l[0]}" aria-pressed="${i===lidc}" onclick="lidc=${i};draw()"></button>`).join('')}</div>
  <p class="set">New phone?</p><div class="seg" style="margin:0"><button onclick="backup()">Save a backup</button><button onclick="document.getElementById('bf').click()">Load a backup</button></div><input id="bf" type="file" accept=".json,application/json" hidden onchange="restore(this.files[0])"><p class="status" role="status"></p>
- ${wipe?`<p class="set">Delete your name, episodes, stickers and Robots progress? You can’t undo this.</p><div class="seg" style="margin:0"><button onclick="wipe=false;draw()">Keep it all</button><button onclick="load({xmas});wipe=false;tab='Now';draw()">Delete it all</button></div>`:`<button class="link" style="margin-top:14px" onclick="wipe=true;draw()">Start over</button>`}`}
+ ${wipe?`<p class="set">Delete your name, study history, stickers and Robots progress? You can’t undo this.</p><div class="seg" style="margin:0"><button onclick="wipe=false;draw()">Keep it all</button><button onclick="if(familySync.sharing()){go('Family');return}load({xmas});wipe=false;tab='Now';draw()">Delete it all</button></div>`:`<button class="link" style="margin-top:14px" onclick="wipe=true;draw()">Start over</button>`}`}
 const tell=t=>{const e=m.querySelector('.status');if(e)e.textContent=t};
 async function backup(){const f=new File([JSON.stringify({app:'satguide',phone,...data(),run:null,keep:null})],'sat-guide-backup.json',{type:'application/json'});
  if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(f),download:f.name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);tell('Backup saved to your downloads.')}
-async function restore(f){try{const o=JSON.parse(await f.text());if(o.app!=='satguide')throw 0;load({...o,run:null});if(!phone&&/^[1-9]\d{7,14}$/.test(o.phone)){phone=o.phone;try{localStorage[K+'-wa']=phone}catch(e){}}draw();tell('Backup loaded.')}catch(e){tell('That file isn’t a backup of this app. Pick sat-guide-backup.json.')}}
+async function restore(f){if(familySync.sharing()){tell('Stop sharing in For Mom before restoring a different plan.');return}try{const o=JSON.parse(await f.text());if(o.app!=='satguide')throw 0;load({...o,run:null});if(!phone&&/^[1-9]\d{7,14}$/.test(o.phone)){phone=o.phone;try{localStorage[K+'-wa']=phone}catch(e){}}draw();tell('Backup loaded.')}catch(e){tell('That file isn’t a backup of this app. Pick sat-guide-backup.json.')}}
 function slap(i){if(got[i])delete got[i];else{got[i]=[...spots[i],(i*37%25)-12];fresh=i}draw();fresh=-1}
 function flip(x,v){const i=x.indexOf(v);i<0?x.push(v):x.splice(i,1);draw()}
 async function send(t){if(navigator.share)try{await navigator.share({text:t})}catch(e){}else{let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){ok=0}m.querySelector('.status').textContent=ok?'Copied. Paste it into WhatsApp or Messages.':'This browser can’t share. Try it on your phone.'}}
@@ -586,25 +780,29 @@ async function send(t){if(navigator.share)try{await navigator.share({text:t})}ca
 // ---------- first start and Christmas
 const ios=/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const hello=()=>ios&&!navigator.standalone&&!here?`<div class="scene"><div class="body"><h1>Put this on your Home Screen</h1><ol><li>Tap the Share button in Safari. It can hide behind the three dots.</li><li>Choose “Add to Home Screen”.</li><li>Open it from there.</li></ol></div><button class="link" onclick="here=true;draw()">Use it in the browser</button></div>`
- :`<div class="scene"><div class="body"><h1>What’s your name?</h1><form onsubmit="event.preventDefault();nick=this.who.value.trim();asked=true;draw()"><input name="who" class="in" style="margin:0" maxlength="14" autocomplete="given-name" aria-label="Your name"><button class="play">Start</button></form><p class="small">It stays on this phone.</p></div></div>`;
+ :`<div class="scene"><div class="body"><h1>What’s your name?</h1><form onsubmit="event.preventDefault();nick=this.who.value.trim();asked=true;draw()"><input name="who" class="in" style="margin:0" maxlength="14" autocomplete="given-name" aria-label="Your name"><button class="play">Start</button></form><p class="small">It stays on this phone.</p>${familySync.available?'<a class="ghost" href="?mom">I’m Mom</a>':''}</div></div>`;
 // Once, on December 25, 2026. "xmas" in the link shows it early.
-function gift(){const w=nick?['Merry','Christmas,',nick+'!']:['Merry','Christmas!'];return `<div class="scene"><div class="body"><h1 style="font-size:min(96px,${(182/Math.max(...w.map(x=>x.length))).toFixed(1)}vw)">${w.map(safe).join('<br>')}</h1><p style="font-size:24px">I made this for you.</p></div><div class="foot" style="grid-template-columns:1fr"><button class="play" onclick="if(!party)xmas=true;party=false;document.getElementById('c')?.remove();draw()">Open it</button></div></div>`}
+function gift(){const w=nick?['Merry','Christmas,',nick+'!']:['Merry','Christmas!'];return `<div class="scene"><div class="body"><h1 style="font-size:min(96px,${(182/Math.max(...w.map(x=>x.length))).toFixed(1)}vw)">${w.map(safe).join('<br>')}</h1><p style="font-size:24px">I made this for you.</p></div><div class="foot" style="grid-template-columns:1fr"><button class="play" onclick="if(dk(real)===Date.UTC(2026,11,25)/DAY)xmas=true;party=false;document.getElementById('c')?.remove();draw()">Open it</button></div></div>`}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.getElementById('c')?.remove();
  const c=document.body.appendChild(Object.assign(document.createElement('canvas'),{id:'c'})),x=c.getContext('2d'),q=devicePixelRatio||1,W=innerWidth,H=innerHeight,col=['#cf0a31','#ffd21f','#ff8fc0','#1f5a33','#1696d2','#ff6a2b','#fff'];c.width=W*q;c.height=H*q;x.scale(q,q);
  const b=[...Array(170)].map((_,i)=>{const l=i%2;return{x:l?-10:W+10,y:H*.72,vx:(l?1:-1)*(1+Math.random()*7.5),vy:-(7+Math.random()*13),s:6+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,f:col[i%col.length],o:i%3===0}});let t0=performance.now(),last=t0;
  (function step(t){if(!c.isConnected)return;const d=Math.min(3,(t-last)/16.7);last=t;x.clearRect(0,0,W,H);for(const p of b){p.vy+=.22*d;p.vx*=1-.012*d;if(p.vy>3.4)p.vy=3.4;p.x+=p.vx*d;p.y+=p.vy*d;p.r+=p.vr*d;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.f;if(p.o){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*(1+Math.abs(Math.sin(p.r*2))));x.restore()}
  if(t-t0<7000&&b.some(p=>p.y<H+20))requestAnimationFrame(step);else c.remove()})(t0)}
 
-const TABS={Now:['Today','M7 4l12 8-12 8z'],Episodes:['Episodes','M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h10'],Robots:['Robots','M12 3v4M5 7h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 12v2M15 12v2'],Playbook:['Tips','M9 18h6M10 21h4M9.500 15c0-1.500-3-2.600-3-6a5.500 5.500 0 0 1 11 0c0 3.400-3 4.500-3 6z'],You:['You','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.6-4 4-6 8-6s7.400 2 8 6']};
-function draw(){const f=[...m.querySelectorAll('button')].indexOf(document.activeElement),y=m.scrollTop,g=asked&&(party||(dk(real)===Date.UTC(2026,11,25)/DAY&&!xmas));let h,bar=false;
+const TABS={Now:['Today','M7 4l12 8-12 8z'],Episodes:['Plan','M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h10'],Robots:['Robots','M12 3v4M5 7h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 12v2M15 12v2'],Practice:['Practice','M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'],You:['You','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.6-4 4-6 8-6s7.400 2 8 6']};
+function draw(){
+ if(familySync.viewer){m.innerHTML=familySync.panel();n.innerHTML='';return}
+ while(sheetURLs.length)URL.revokeObjectURL(sheetURLs.pop());
+ if(!run&&realDay()!==real)today();const f=[...m.querySelectorAll('button')].indexOf(document.activeElement),y=m.scrollTop,g=asked&&party;let h,bar=false;
  if(!asked||g)h=asked?gift():hello();
  else if(run)h=scene();
- else{bar=true;h={Now:nowTab,Episodes:episodes,Robots:robots,Playbook:book,Practice:practice,You:you,Settings:settings}[tab]()}
+ else{bar=true;h={Now:nowTab,Episodes:episodes,Robots:robots,Playbook:book,Practice:practiceHome,Library:directLibrary,Vocab:vocabHome,Family:familySync.panel,You:you,Settings:settings}[tab]()}
  const root=document.documentElement;root.dataset.look=auto&&dark.matches?'night':look;document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
- m.innerHTML=h;mountLab();n.innerHTML=bar?Object.entries(TABS).map(([t,[l,d]])=>`<button ${t===({Settings:'You',Practice:'Playbook'}[tab]||tab)?'aria-current="page"':''} onclick="go('${t}')">${ic(d)}${l}</button>`).join(''):'';
- const sig=[asked,g,tab,robo,week,run?.id,run?.i].join(),same=sig===draw.sig;draw.sig=sig;m.scrollTop=same?y:0;if(same&&f>=0)m.querySelectorAll('button')[f]?.focus({preventScroll:true});
- save();clock();if(g&&!document.getElementById('c'))confetti()}
-function go(t){tab=t;mom=false;draw()}
+ m.innerHTML=h;mountLab();n.innerHTML=bar?Object.entries(TABS).map(([t,[l,d]])=>`<button ${t===({Settings:'You',Family:'You',Library:'Practice',Playbook:'Practice',Vocab:'Practice'}[tab]||tab)?'aria-current="page"':''} onclick="go('${t}')">${ic(d)}${l}</button>`).join(''):'';
+ const sig=[asked,g,tab,robo,week,day,run?.id,run?.i].join(),same=sig===draw.sig;draw.sig=sig;m.scrollTop=same?y:0;if(same&&f>=0)m.querySelectorAll('button')[f]?.focus({preventScroll:true});
+ if(tab==='Settings')showUpdateState();
+ save();familySync.poll();clock();if(g&&!document.getElementById('c'))confetti()}
+function go(t){if(t==="Now")day=now;tab=t;draw();m.scrollTop=0}
 m.addEventListener('pointerdown',e=>{const s=e.target.closest('.st');if(!s)return;e.preventDefault();const r=document.getElementById('lid').getBoundingClientRect(),p=got[s.dataset.i],x=e.clientX,y=e.clientY,a=p[0],b=p[1];s.setPointerCapture(e.pointerId);
  s.onpointermove=v=>{p[0]=Math.min(78,Math.max(-3,a+(v.clientX-x)/r.width*100));p[1]=Math.min(68,Math.max(-4,b+(v.clientY-y)/r.height*100));s.style.left=p[0]+'%';s.style.top=p[1]+'%'};
  s.onpointerup=s.onpointercancel=()=>{s.onpointermove=null;save()}});
@@ -612,12 +810,15 @@ m.addEventListener('click',e=>{if(!run||e.target.closest('button,a,.top,.chips,.
 let sx=0,sy=0;
 m.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 m.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(!asked||party||Math.abs(d)<60||Math.abs(e.changedTouches[0].clientY-sy)>50)return;if(run)slide(d<0?1:-1);else if(tab==='Now')move(d<0?1:-1)},{passive:true});
+setInterval(()=>{if(!document.hidden&&!run&&tab==='Now'&&realDay()!==real){today();draw()}},30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(realDay()!==real){park();today();draw()}else clock()});
 // Looks for a new version when the app starts, when she comes back to it, and every 10 minutes. sw.js then reloads the page.
-if('serviceWorker'in navigator&&location.protocol!=='file:'){let sw;const look4=()=>sw?.update().catch(()=>{});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>sw=r);
+if(!familySync.demo&&'serviceWorker'in navigator&&location.protocol!=='file:'){let sw;const look4=()=>sw?.update().catch(()=>{});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>sw=r);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)look4()});setInterval(look4,6e5)}
 // Go back to where she was. This has to stay at the very end: the screens need everything above.
 if(!screens(run))run=null;if(!screens(keep))keep=null;if(run&&run.on!==real)park();
 // Never leave her with an empty page: if a saved screen can't be shown, forget only that screen
+if(familySync.viewer){run=keep=null;party=false}
+familySync.start();
 try{draw()}catch(e){run=keep=null;tab='Now';draw()}
 </script></body></html>

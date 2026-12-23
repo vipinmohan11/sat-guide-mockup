@@ -1,16 +1,28 @@
 # SAT guide
 
-A ten-week SAT plan that works like a series. You get one episode a day, and Fridays are usually off.
+A ten-week SAT study plan with optional practice, a 3D robotics lab and a family progress view.
 
 **Open it: https://vipinmohan11.github.io/sat-guide-mockup/**
 
 ## What's in it
 
-- **Today** has a Play button. A normal episode is one tip, five questions without a clock, then ten with it. It takes about 40 minutes. If you only have 10, there's a short version.
-- **Episodes** shows every week. Some Saturdays are a full practice test. Sundays are Bloopers, where you redo what you got wrong.
+- **Today** shows the date, next study session and missed work. A normal session takes about 40 minutes. If you only have 10, there's a short version.
+- **Plan** shows every week. Some Saturdays are a full practice test. Sundays are for reviewing mistakes.
 - **Robots** has three 3D experiments (arm calibration, rover travel and battery budgeting), side quests, things to build and teams to join. Save universities in Unis and tick off ideas for grades 10–12 in Roadmap. These choices stay on your device and travel with your backup.
-- **Tips** are for when you're stuck, too slow or making silly mistakes. There's also a list of six free practice sites.
-- **You** is a laptop you can cover in stickers. The six color themes are in Settings.
+- **Practice** includes Study library, Bluebook, My Practice, vocabulary, the question bank and lessons. Study tips are at the top. Selecting SAT_help in the folder picker only reads files on this device. The folder must be selected again after reopening the page.
+- **You** has stickers, themes and For Mom. Uploading SAT_help to Drive is separate from linking the app. No Drive credentials or PDFs belong in the repository.
+
+## Family preview
+
+Run `python server.py --preview --library "D:/claude/My_Apps/SAT_help"` with Python 3.12. Open http://127.0.0.1:8756/preview in a desktop browser. The demo uses an isolated sample week. The local server only exposes the catalogued practice PDFs on loopback. Keep the preview on your own computer.
+
+1. On Mom's screen, choose **Get pairing code**.
+2. On the student screen, go to **You → For Mom**. Enter the ten-digit code and choose **Start sharing**. Codes expire in ten minutes or on use.
+3. Finish a session. The parent's view refreshes while open. Either side can disconnect online. Disconnect before clearing browser data or switching users.
+
+Only the selected SAT date, current plan day, topic codes and completion flags are shared. The dashboard groups sessions by scheduled day. It excludes unscheduled activities, external scores and time spent in other apps. Changes made offline sync when the student's app is back online. Device tokens are stored outside study backups. The service stores token hashes and the latest snapshot in SQLite under the server user's .sat-guide directory. Inactive links expire after 180 days. Expired records are removed on the next service request.
+
+GitHub Pages alone cannot run the pairing service. For separate phones, serve the app and /family/ together behind HTTPS with persistent private storage. Run the loopback service with --origin followed by the HTTPS origin, without --preview or --library. Preserve the Host and Origin headers, limit requests at the proxy and do not cache /family/ responses. Use the same browser on each device between visits.
 
 ## Put it on your iPhone
 
