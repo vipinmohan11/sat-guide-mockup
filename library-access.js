@@ -32,7 +32,7 @@ const libraryAccess = (() => {
  const note=()=>`<p role="status" id="libraryStatus" class="small">${message}</p>`;
  function gate(){
   const intro = !ready ? '<p>Checking your account…</p>' :
-   user ? '<p>Open the confirmation link we sent you. Then come back here and confirm below.</p>' :
+   user ? '<p>Open your confirmation email, then return here. Check Spam or Junk if it hasn’t arrived.</p>' :
    '<p>Create an account with your email, or continue with Google.</p>';
   return `<div class="top"><h1 class="title">SAT Mode</h1></div>
    <div class="idea"><h2>${user?'Check your inbox':'Get ready to study'}</h2>${intro}</div>
@@ -54,6 +54,7 @@ const libraryAccess = (() => {
    <button aria-pressed="${mode==='signup'}" onclick="libraryAccess.setMode('signup')">Create account</button>
    <button aria-pressed="${mode==='login'}" onclick="libraryAccess.setMode('login')">Sign in</button></div>
   <button class="ghost" onclick="libraryAccess.signInWithGoogle(this)">Continue with Google</button>
+  <p class="small explanation">If Google sign-in fails in an in-app browser, open SAT Mode directly in Safari or Chrome. You can also use email below.</p>
   <form onsubmit="event.preventDefault();libraryAccess.submit(this,event.submitter?.value||'login')">
    <label class="set" for="libraryEmail">Email</label>
    <input id="libraryEmail" name="email" type="email" class="in" autocomplete="username" required>
@@ -85,6 +86,7 @@ const libraryAccess = (() => {
    const message = {
     'auth/popup-blocked':'Allow the Google pop-up, or sign in with email below.',
     'auth/popup-closed-by-user':'Google sign-in was closed. You can try again.',
+    'auth/web-storage-unsupported':'Open SAT Mode in Safari or Chrome, or choose email sign-in below.',
     'auth/unauthorized-domain':'Google sign-in isn’t available on this address.',
     'auth/account-exists-with-different-credential':'Sign in with your existing email and password.'
    }[error.code];
@@ -103,7 +105,7 @@ const libraryAccess = (() => {
    } else if (action === 'register') {
     const {user: account} = await sdk.createUserWithEmailAndPassword(instance,email,password);
     await sdk.sendEmailVerification(account,continueURL);
-    status('Check your inbox for the verification link.');
+    status('Check your inbox and Spam or Junk for the verification link.');
    } else {
     const {user:account}=await sdk.signInWithEmailAndPassword(instance,email,password);
     if(pendingGoogle && account.emailVerified && account.email?.toLowerCase()===pendingGoogle.email){
@@ -127,14 +129,14 @@ const libraryAccess = (() => {
    await user.reload();
    await user.getIdToken(true);
    render();
-   if (!user.emailVerified) status('Check your inbox and open the verification link first.');
+   if (!user.emailVerified) status('Open the verification email first. Check Spam or Junk if you can’t find it.');
   } catch { status('Couldn’t verify right now. Try again.'); }
  }
  async function resend() {
   try {
    const {sdk} = await start();
    await sdk.sendEmailVerification(user,continueURL);
-   status('Check your inbox for the verification link.');
+   status('Check your inbox and Spam or Junk for the verification link.');
   } catch { status('Couldn’t send a verification link. Try again later.'); }
  }
  async function signOut() {

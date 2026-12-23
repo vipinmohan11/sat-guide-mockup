@@ -15,6 +15,8 @@ A ten-week SAT study plan with optional practice, a 3D robotics lab and a family
 The private R2 worksheet service is in `backend/library/`. Only authenticated requests reach R2. Downloads are limited to 30 per account per UTC day and 1,500 across the app per UTC day. The local preview can still use SAT_help on disk.
 The locally bundled Firebase Auth SDK (v11.10.0) is licensed under Apache 2.0. Its license and bundled dependency notices are included alongside the bundle.
 
+The Cloudflare Pages deployment includes `pages/_worker.js` as `_worker.js`. It injects the public client configuration from the Pages binding `FIREBASE_WEB_CONFIG` and proxies Firebase Auth helper requests. Enable `FIREBASE_SAME_ORIGIN=true` only after adding `https://sat-mode.pages.dev/__/auth/handler` to the Google OAuth web client's authorized redirect URIs.
+
 ## Family progress
 Mom opens [SAT Mode for Mom](https://sat-mode.pages.dev/?mom) on her phone and requests a pairing code. On the student’s phone, go to **You → For Mom** and approve sharing with that code. Keep using the same browser on each phone. Progress refreshes while the dashboard is open. The app does not send notifications or messages.
 
