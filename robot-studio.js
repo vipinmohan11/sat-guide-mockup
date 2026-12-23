@@ -1,7 +1,7 @@
 // On-demand WebGL. One shared renderer, with no background animation loop.
 window.robotStudio=(()=>{
  const T=Studio,pi=Math.PI,rad=pi/180;
- let renderer,environment,scene,camera,update,canvas,angle,frame;
+ let renderer,environment,scene,camera,update,canvas,angle,frame,stageObserver;
  const material=(color,metalness=.1,roughness=.45)=>new T.MeshStandardMaterial({color,metalness,roughness});
  const ink=material(0x171d24,.48),steel=material(0xb7c1cc,.93,.27),orange=material(0xff5905,.3,.28),
  white=material(0xe4e9ec,.35),rubber=material(0x13161b,0,.84),gold=material(0xd8932c,.8,.34),
@@ -213,6 +213,8 @@ window.robotStudio=(()=>{
   }
  }
  function release(){
+  stageObserver?.disconnect();
+  stageObserver=null;
   if(!scene)return;
   const materials=new Set();
   scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();materials.add(o.material)}});
@@ -233,6 +235,17 @@ window.robotStudio=(()=>{
   scene=new T.Scene();scene.environment=environment;scene.environmentIntensity=.56;
   scene.background=new T.Color(index===1?0xf3cb9c:0xb6c4d2);
   camera=new T.PerspectiveCamera(33,420/312,.1,80);
+  if(typeof ResizeObserver==='function'){
+   stageObserver=new ResizeObserver(([entry])=>{
+    const width=Math.round(entry.contentRect.width),height=Math.round(entry.contentRect.height);
+    if(!scene||!canvas.isConnected||!width||!height)return;
+    renderer.setSize(width,height,false);
+    camera.aspect=width/height;
+    camera.updateProjectionMatrix();
+    if(view)paint()
+   });
+   stageObserver.observe(node)
+  }
   const sun=add(scene,new T.DirectionalLight(0xfff4e3,1.8),5,9,4);
   sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
   Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:23});

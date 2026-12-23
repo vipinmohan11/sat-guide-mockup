@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAT Mode</title>
-<meta name="app-version" content="15" data-updated="2026-12-23">
+<meta name="app-version" content="16" data-updated="2026-12-23">
 <meta name="library-endpoint" content="https://sat-mode-library.ews--aper.workers.dev">
 <meta name="firebase-library" content="">
 <meta name="theme-color" content="#b9dcff">
@@ -32,9 +32,9 @@ button,a{font:inherit;color:inherit}button{cursor:pointer;background:none;border
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 ::selection{background:var(--pop);color:var(--onpop)}
 input,textarea{caret-color:var(--pop)}
-.app{max-width:430px;height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;position:relative}
-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 20px 12px;overscroll-behavior:none;touch-action:pan-y;scrollbar-width:none;position:relative}
-nav{display:flex;padding:4px 8px max(6px,calc(env(safe-area-inset-bottom) - 10px));border-top:2px solid color-mix(in srgb,var(--ink) 14%,transparent);position:relative}
+.app{max-width:430px;height:100vh;height:100svh;height:100dvh;margin:auto;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;position:relative}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:max(8px,env(safe-area-inset-top)) 20px 12px;overscroll-behavior:none;touch-action:pan-y;scrollbar-width:none;position:relative;container-type:size}
+nav{display:flex;flex:none;padding:3px 8px max(4px,env(safe-area-inset-bottom));border-top:2px solid color-mix(in srgb,var(--ink) 14%,transparent);position:relative}
 nav:empty{display:none}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:52px;font-weight:700;font-size:12px}
 nav .ic{width:25px;height:25px;stroke-width:2.4}
@@ -175,7 +175,7 @@ summary .ic{transition:transform .18s ease-out}[open]>summary .ic{transform:rota
 .seg.robotTabs{gap:0;justify-content:space-between;margin:9px -4px 12px}
 .robotTabs button{flex:0 1 auto;padding:0 6px;font-size:15px;border:0}
 @media(max-width:380px){.robotTabs button{font-size:14px;padding:0 4px}}
-@media(max-width:345px){.seg.robotTabs{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media(max-width:310px){.seg.robotTabs{display:grid;grid-template-columns:repeat(3,1fr)}}
 .lab{background:var(--card);border-radius:22px;padding:12px;--accent:var(--ink)}
 .lab h2,.rhead{font-size:25px;letter-spacing:-.7px;line-height:1.1;margin:14px 0 5px}
 .lab h2{margin:0;font-size:clamp(20px,5.6vw,27px);text-wrap:balance}
@@ -222,6 +222,54 @@ button.res{width:100%}
 .planline b{font-size:18px}
 .poster .art{top:128px;width:min(64vw,245px);height:min(64vw,245px);right:-5px}
 .poster .fill{min-height:clamp(128px,25vh,245px)}
+.poster h1{font-size:min(96px,var(--poster-title-size))}
+.profile-title{min-width:0;overflow-wrap:anywhere}
+.profile-title .pill{flex:none}
+.lid{container-type:size}
+.st{width:min(80px,23cqw,26cqh);height:auto;aspect-ratio:1}
+.stage{max-height:max(128px,calc(100cqh - 425px))}
+@container (max-height: 650px){
+ .title{font-size:clamp(30px,10.5cqw,36px);margin-top:0}
+ .poster .art{top:105px;width:min(42cqw,32cqh);height:min(42cqw,32cqh);right:0}
+ .poster .fill{min-height:clamp(72px,24cqh,144px)}
+ .poster:has(.catchup) .fill{min-height:32px}
+ .poster:has(.catchup) .art{display:none}
+ .poster .note{padding:10px 14px;margin-top:8px}
+ .poster h1{font-size:min(70px,var(--poster-title-size))}
+ .poster .say{font-size:17px}
+ .poster .play{min-height:52px;margin-top:8px}
+ .poster .ghost{min-height:44px;margin-top:6px}
+ .poster .meta,.poster .next{margin-top:6px}
+ .warmup{margin:8px 0 12px;padding:0}
+ .warmup .idea{padding:10px 12px;margin:0 0 6px}
+ .warmup .idea h2{font-size:20px;margin:3px 0 5px}
+ .warmup .idea p{font-size:15px}
+ .warmup .res,.profile-link{padding:8px 12px;margin-top:6px}
+ .planline{padding:8px 10px;margin-top:5px}
+ .weeks{gap:4px;margin:6px 0}
+ .ep{grid-template-columns:38px minmax(0,1fr) 22px;gap:8px;min-height:44px;margin-top:0;padding:2px 3px}
+ .ep small{font-size:14px}
+ .cell{width:38px;height:38px}
+ .cell svg.a{width:28px;height:28px}
+ .weeks~.two{margin-top:5px}
+ .profile-title .title{font-size:clamp(27px,9cqw,34px)}
+ .lid{max-height:max(116px,calc(100cqh - 350px))}
+ .base{height:8px;margin-bottom:8px}
+ .pile{gap:7px 4px}
+ .pile button{min-height:44px}
+ .pile .sticker{width:44px;height:44px}
+ .seg.robotTabs{margin-top:4px;margin-bottom:6px}
+ .lab{padding:9px}
+ .lab .seg{margin-bottom:3px}
+ .stage{margin:7px 0 4px;max-height:max(120px,calc(100cqh - 395px))}
+ .lab label{min-height:44px}
+ .lab summary{padding:7px 9px;min-height:44px}
+ main[data-screen="Practice"] .wide{min-height:60px;margin-top:6px;padding:8px 12px}
+ main[data-screen="Practice"] .mini .tile{min-height:98px;padding:10px}
+ main[data-screen="Practice"] .mini .tile svg.a{width:42px;height:42px}
+ main[data-screen="Practice"] .lead{margin:5px 0}
+ main[data-screen="Practice"] .res{padding:7px 11px;margin-top:5px;min-height:44px}
+}
 .poster .catchup{position:relative;margin:12px 0 6px}
 .catchup button{width:100%;display:grid;align-items:center;text-align:left;gap:8px;grid-template-columns:1fr 1.2fr 20px;min-height:48px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 .catchup button span{font-size:14px}
@@ -524,7 +572,7 @@ function nowTab(){const t=topic(day),k=T[t],ev=Object.keys(events).map(Number).s
  const go=t==='Robots'?`<button class="play" onclick="robo='Build';go('Robots')">Pick something to build</button>`:half?`<button class="play" onclick="resume()">${tri}Keep going</button>`:min?`<button class="play" onclick="play('${t}')">${tri}${done[dk(day)]?'Review again':t==='Trailer'?'Set up my plan':t==='Finale'||t==='Night before'?'Open checklist':'Start practice'}</button>`:'';
  return `<div class="poster">${t==='Trailer'?'':art(t,'art')}<div class="top">${day===now?`<span>Today · ${date(real,SHORT)}</span>`:`<button class="back" onclick="showDay(now)"><b>${date(day,SHORT)}</b><span>Back to today</span></button>`}<span>${phone?`<a class="pill" href="${wa('Can you help me with something?')}" target="_blank" rel="noopener" aria-label="Ask for help on WhatsApp">Help</a>`:''}<button class="sq" ${day===PRE?'disabled style="opacity:.35"':''} aria-label="Day before"  onclick="move(-1)">${ic(LEFT)}</button><button class="sq" ${day===NEXT?'disabled style="opacity:.35"':''} aria-label="Next day"  onclick="move(1)">${ic(RIGHT)}</button></span></div>
  ${day===now?planBanner():''}
- ${t==='Trailer'?`<div class="warmup">${dailyIdea()}<button class="res" onclick="openShelf(topic(0))"><span><b>Try five questions today</b><small>Optional warm-up · Study library</small></span>${ic(RIGHT)}</button></div>`:'<div class="fill"></div>'}<h1 style="font-size:min(96px,${(182/Math.max(name.length,3)).toFixed(1)}vw)">${name}</h1><p class="say">${k?k[0]:SAY[t]}</p>
+ ${t==='Trailer'?`<div class="warmup">${dailyIdea()}<button class="res" onclick="openShelf(topic(0))"><span><b>Try five questions today</b><small>Optional warm-up · Study library</small></span>${ic(RIGHT)}</button></div>`:'<div class="fill"></div>'}<h1 style="--poster-title-size:${(182/Math.max(name.length,3)).toFixed(1)}vw">${name}</h1><p class="say">${k?k[0]:SAY[t]}</p>
  ${half?`<p class="meta">You stopped at screen ${half.i+1} of ${screens(half).length}.</p>`:k?`<p class="meta">${min} minutes. ${LV[lvl(t)]} level. ${BIG.includes(k[3][1])?'This comes up a lot.':'This comes up a few times.'}</p>`:min>5?`<p class="meta">${min===134?'2 hours 14 minutes':min+' minutes'}</p>`:''}
  ${go}${half?`<button class="ghost" onclick="play('${t}',${half.short})">Start over</button>`:k?`<button class="ghost" onclick="play('${t}',1)">Short version, 10 minutes</button>`:''}
  ${day===now&&real<67?catchUp():''}
@@ -721,7 +769,7 @@ function pickSheets(files){
 }
 const book=()=>`<div class="top"><h1 class="title">Study tips</h1><button class="pill" onclick="go('Practice')">Practice</button></div>${dailyIdea()}<div class="two">${BOOK.map(b=>`<button class="tile k-${b[4]}" onclick="play('${b[0]}')">${art(b[3])}<b>${b[1]}</b><small>${b[2]}</small></button>`).join('')}</div>`;
 const svg=i=>`<svg class="sticker" viewBox="-6 -6 112 112" aria-hidden="true"><g stroke="#fff" stroke-width="11" stroke-linejoin="round" paint-order="stroke">${S[i][2]}</g>${S[i][2]}</svg>`,spots=[[2,7],[27,4],[52,8],[76,5],[4,54],[29,57],[53,53],[75,56]];
-const you=()=>`<div class="top"><h1 class="title">${nick?safe(nick)+(/s$/i.test(nick)?'’':'’s'):'Your'} laptop</h1><span><button class="pill" onclick="tab='Settings';draw()">Settings</button></span></div><p class="small" style="margin-top:6px">Did one of these? Tap it, then drag the sticker anywhere.</p><button class="res" onclick="go('Family')"><span><b>For Mom</b><small>${familySync.sharing()?'Sharing on · View or disconnect':familySync.available?'Progress dashboard and one-time pairing':'View study progress on this device'}</small></span>${ic(RIGHT)}</button><div class="lid" id="lid"  style="background:${LIDS[lidc][1]}">${Object.entries(got).map(([i,p])=>`<div class="st ${+i===fresh?'new':''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;rotate:${p[2]}deg">${svg(i)}</div>`).join('')||'<p class="empty">Nothing here yet. Tap a sticker.</p>'}</div><div class="base"></div><div class="pile">${S.map((s,i)=>`<button aria-pressed="${!!got[i]}" onclick="slap(${i})">${svg(i)}<span>${s[0]}</span></button>`).join('')}</div>`;
+const you=()=>`<div class="top profile-title"><h1 class="title">${nick?safe(nick)+(/s$/i.test(nick)?'’':'’s'):'Your'} laptop</h1><span><button class="pill" onclick="tab='Settings';draw()">Settings</button></span></div><p class="small" style="margin-top:6px">Did one of these? Tap it, then drag the sticker anywhere.</p><button class="res profile-link" onclick="go('Family')"><span><b>For Mom</b><small>${familySync.sharing()?'Sharing on · View or disconnect':familySync.available?'Study progress and pairing':'View study progress on this device'}</small></span>${ic(RIGHT)}</button><div class="lid" id="lid"  style="background:${LIDS[lidc][1]}">${Object.entries(got).map(([i,p])=>`<div class="st ${+i===fresh?'new':''}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;rotate:${p[2]}deg">${svg(i)}</div>`).join('')||'<p class="empty">Nothing here yet. Tap a sticker.</p>'}</div><div class="base"></div><div class="pile">${S.map((s,i)=>`<button aria-pressed="${!!got[i]}" onclick="slap(${i})">${svg(i)}<span>${s[0]}</span></button>`).join('')}</div>`;
 const release=document.querySelector('meta[name="app-version"]');
 const releaseDate=new Date(release.dataset.updated+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 let checking=false,updateText='',nextVersion=0;
@@ -835,7 +883,7 @@ function draw(){
  else if(run)h=scene();
  else{bar=true;h={Now:nowTab,Episodes:episodes,Robots:robots,Playbook:book,Practice:practiceHome,Library:directLibrary,Vocab:vocabHome,Family:familySync.panel,You:you,Settings:settings}[tab]()}
  const root=document.documentElement;root.dataset.look=auto&&dark.matches?'night':look;document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
- m.innerHTML=h;mountLab();n.innerHTML=bar?Object.entries(TABS).map(([t,[l,d]])=>`<button ${t===({Settings:'You',Family:'You',Library:'Practice',Playbook:'Practice',Vocab:'Practice'}[tab]||tab)?'aria-current="page"':''} onclick="go('${t}')">${ic(d)}${l}</button>`).join(''):'';
+ m.dataset.screen=bar?tab:"";m.innerHTML=h;mountLab();n.innerHTML=bar?Object.entries(TABS).map(([t,[l,d]])=>`<button ${t===({Settings:'You',Family:'You',Library:'Practice',Playbook:'Practice',Vocab:'Practice'}[tab]||tab)?'aria-current="page"':''} onclick="go('${t}')">${ic(d)}${l}</button>`).join(''):'';
  const sig=[asked,g,tab,robo,week,day,run?.id,run?.i].join(),same=sig===draw.sig;draw.sig=sig;m.scrollTop=same?y:0;if(same&&f>=0)m.querySelectorAll('button')[f]?.focus({preventScroll:true});
  if(tab==='Settings')showUpdateState();
  save();familySync.poll();clock();if(g&&!document.getElementById('c'))confetti()}
