@@ -1,6 +1,6 @@
 // Keeps a copy of the app so it opens without internet. Online, it always tries the newest version first.
 // Raise the number with every release: phones that still show an older version then reload by themselves.
-const NAME='satguide-4',FILES=['./','icon-180.png'];
+const NAME='satguide-5',FILES=['./','icon-180.png','studio.min.js','robot-studio.js','lab-0.webp','lab-1.webp','lab-2.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   const old=(await caches.keys()).filter(n=>n.startsWith('satguide-')&&n!==NAME);

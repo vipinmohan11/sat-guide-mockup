@@ -8,7 +8,7 @@ A ten-week SAT plan that works like a series. You get one episode a day, and Fri
 
 - **Today** has a Play button. A normal episode is one tip, five questions without a clock, then ten with it. It takes about 40 minutes. If you only have 10, there's a short version.
 - **Episodes** shows every week. Some Saturdays are a full practice test. Sundays are Bloopers, where you redo what you got wrong.
-- **Robots** has three interactive labs, side quests, things to build and teams to join. Save universities in Unis and tick off ideas for grades 10–12 in Roadmap. These choices stay on your device and travel with your backup.
+- **Robots** has three 3D experiments (arm calibration, rover travel and battery budgeting), side quests, things to build and teams to join. Save universities in Unis and tick off ideas for grades 10–12 in Roadmap. These choices stay on your device and travel with your backup.
 - **Tips** are for when you're stuck, too slow or making silly mistakes. There's also a list of six free practice sites.
 - **You** is a laptop you can cover in stickers. The six color themes are in Settings.
 
@@ -29,6 +29,8 @@ It opens without internet after the first time. The practice questions do need i
 
 ## Want to see how it's made?
 
-The whole app is in one file, `index.html`. Download it, change a color, and open it in your browser. You can't break the real one.
+Open `index.html` for the study plan and lab controls. Drag horizontally on each 3D scene to inspect the hardware. Tap the equation below the sliders to see how it works. The models are simplified for learning. If WebGL 2 is unavailable, the calculations still work alongside a reference image.
+
+`robot-studio.js` builds the models locally. `studio.min.js` bundles Three.js r172 and its RoomEnvironment and RoundedBoxGeometry modules under the MIT license in THREE-LICENSE.txt. The app caches these files and the three reference views for offline use.
 
 SAT is a trademark of the College Board, which didn't make this app and isn't connected to it.
