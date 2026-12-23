@@ -1,5 +1,10 @@
 // The parent's code is a temporary invitation. Reader and writer tokens are independent.
 const lifetime = 180 * 86400;
+const backupRetention = 30 * 86400;
+const newYorkTime = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/New_York', year: 'numeric', month: '2-digit',
+  day: '2-digit', hour: '2-digit', hourCycle: 'h23'
+});
 const seconds = () => Math.floor(Date.now()/1000);
 const hex = bytes => Array.from(bytes, b=>b.toString(16).padStart(2,'0')).join('');
 const token = () => hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -75,12 +80,31 @@ async function serve(request,env) {
   await db.prepare('DELETE FROM links WHERE reader=? OR writer=?').bind(key,key).run();
   return reply(200);
 }
+async function backup(env, scheduledTime) {
+  const date = Object.fromEntries(newYorkTime.formatToParts(scheduledTime)
+    .map(({type,value})=>[type,value]));
+  if(date.hour!=='03')return;
+  const now=seconds();
+  const key=[date.year,date.month,date.day].join('-');
+  // Keep the saved progress and an internal record reference. Writer tokens,
+  // unused invitations and rate limit rows are intentionally excluded.
+  const {results}=await env.DB.prepare(
+    'SELECT reader AS record_id, progress, updated FROM links WHERE expires>? AND progress IS NOT NULL'
+  ).bind(now).all();
+  await env.BACKUPS.batch([
+    env.BACKUPS.prepare('INSERT OR IGNORE INTO backup_runs VALUES (?,?,?)')
+      .bind(key,now,JSON.stringify(results)),
+    env.BACKUPS.prepare('DELETE FROM backup_runs WHERE captured_at<?')
+      .bind(now-backupRetention)
+  ]);
+}
 export default {
   async fetch(request,env){
     try{return await serve(request,env)}
     catch{return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}})}
   },
   async scheduled(event,env){
+    await backup(env,event.scheduledTime);
     const now=seconds();
     await env.DB.batch([
       env.DB.prepare('DELETE FROM links WHERE expires<=?').bind(now),

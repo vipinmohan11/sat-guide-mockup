@@ -15,5 +15,10 @@ binding = "DB"
 database_name = "sat-guide-family"
 database_id = "06802956-fd10-4bae-a8f8-8f5d1006a12a"
 
+[[d1_databases]]
+binding = "BACKUPS"
+database_name = "sat-mode-backups"
+database_id = "010f9607-96c5-4cbf-a561-9d660b5d49f7"
+
 [triggers]
-crons = ["17 3 * * *"]
+crons = ["0 7,8 * * *"]
