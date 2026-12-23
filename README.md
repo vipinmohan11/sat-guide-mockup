@@ -1,8 +1,8 @@
-# SAT guide
+# SAT Mode
 
 A ten-week SAT study plan with optional practice, a 3D robotics lab and a family progress view.
 
-**Open it: https://vipinmohan11.github.io/sat-guide-mockup/**
+**Open it: https://vipinmohan11.github.io/sat-mode/**
 
 ## What's in it
 
@@ -12,7 +12,14 @@ A ten-week SAT study plan with optional practice, a 3D robotics lab and a family
 - **Practice** includes Study library, Bluebook, My Practice, vocabulary, the question bank and lessons. Study tips are at the top. Selecting SAT_help in the folder picker only reads files on this device. The folder must be selected again after reopening the page.
 - **You** has stickers, themes and For Mom. Uploading SAT_help to Drive is separate from linking the app. No Drive credentials or PDFs belong in the repository.
 
-## Family preview
+## Family progress
+Mom opens [SAT Mode for Mom](https://vipinmohan11.github.io/sat-mode/?mom) on her phone and requests a pairing code. On the student’s phone, go to **You → For Mom** and approve sharing with that code. Keep using the same browser on each phone. Progress refreshes while the dashboard is open. The app does not send notifications or messages.
+
+The hosted app uses a Cloudflare Worker and D1. Sharing is optional. Only the plan, selected SAT date, current plan day and completion flags are sent. The service stores a single current snapshot per active pairing, with separate read and update credentials. Disconnect removes the active record. Inactive records expire after 180 days. A daily cleanup removes expired records. Worksheet files, practice scores and backups stay off the service.
+
+The Worker source and schema are in `backend/`. Deploy independently from GitHub Pages with Wrangler. For a separate instance, use your own database binding and origin and update the endpoint in `family.js`. Never commit credentials or local database files.
+
+## Local family preview
 
 Run `python server.py --preview --library "D:/claude/My_Apps/SAT_help"` with Python 3.12. Open http://127.0.0.1:8756/preview in a desktop browser. The demo uses an isolated sample week. The local server only exposes the catalogued practice PDFs on loopback. Keep the preview on your own computer.
 
@@ -22,7 +29,7 @@ Run `python server.py --preview --library "D:/claude/My_Apps/SAT_help"` with Pyt
 
 Only the selected SAT date, current plan day, topic codes and completion flags are shared. The dashboard groups sessions by scheduled day. It excludes unscheduled activities, external scores and time spent in other apps. Changes made offline sync when the student's app is back online. Device tokens are stored outside study backups. The service stores token hashes and the latest snapshot in SQLite under the server user's .sat-guide directory. Inactive links expire after 180 days. Expired records are removed on the next service request.
 
-GitHub Pages alone cannot run the pairing service. For separate phones, serve the app and /family/ together behind HTTPS with persistent private storage. Run the loopback service with --origin followed by the HTTPS origin, without --preview or --library. Preserve the Host and Origin headers, limit requests at the proxy and do not cache /family/ responses. Use the same browser on each device between visits.
+For an alternative self-hosted setup, serve the app and /family/ together behind HTTPS with persistent private storage. Run the loopback service with --origin followed by the HTTPS origin, without --preview or --library. Preserve the Host and Origin headers, limit requests at the proxy and do not cache /family/ responses. Use the same browser on each device between visits.
 
 ## Put it on your iPhone
 

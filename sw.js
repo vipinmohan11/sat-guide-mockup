@@ -1,6 +1,6 @@
 // Keeps a copy of the app so it opens without internet. Online, it always tries the newest version first.
 // Bump with the app-version meta tag and its data-updated date in index.html.
-const NAME='satguide-8',FILES=['./','icon-180.png','family.js','studio.min.js','robot-studio.js','lab-0.webp','lab-1.webp','lab-2.webp'];
+const NAME='satguide-9',FILES=['./','icon-180.png','family.js','studio.min.js','robot-studio.js','lab-0.webp','lab-1.webp','lab-2.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   const old=(await caches.keys()).filter(n=>n.startsWith('satguide-')&&n!==NAME);

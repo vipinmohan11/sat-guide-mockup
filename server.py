@@ -1,4 +1,4 @@
-"""Local SAT Guide server. Only listed assets are served, never the database."""
+"""Local SAT Mode server. Only listed assets are served, never the database."""
 import argparse
 import hashlib
 import json

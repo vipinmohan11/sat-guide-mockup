@@ -2,10 +2,12 @@
 const familySync=(()=>{
  const params=new URLSearchParams(location.search);
  const demo=params.has('demo')&&['localhost','127.0.0.1'].includes(location.hostname);
- const prefix=demo?(params.get('demo')==='practice'?'practice-family:':'sample-family:'):'sat-family:';
+ const prefix=demo?(params.get('demo')==='practice'?'practice-family:':'sample-family:'):'sat-mode-family:';
  const get=k=>{try{return localStorage.getItem(prefix+k)||''}catch{return ''}};
  const set=(k,v)=>{if(v)localStorage.setItem(prefix+k,v);else localStorage.removeItem(prefix+k)};
- const available=location.protocol!=='file:'&&!location.hostname.endsWith('.github.io');
+ const cloud=location.origin==='https://vipinmohan11.github.io'&&location.pathname.startsWith('/sat-mode/');
+ const endpoint=cloud?'https://sat-mode-family.ews--aper.workers.dev/family/':'./family/';
+ const available=cloud||(location.protocol!=='file:'&&!location.hostname.endsWith('.github.io'));
  const viewer=available&&(params.has('mom')||(!demo&&!!get('reader')&&!get('writer')));
  const topics=['Equations','Transitions','Systems','Punctuation','Quadratics','Verbs','Words','Percents','Evidence','Triangles','Main idea','Mix','Full test','Bloopers','Class','Off','Night before','Finale'];
  const key=viewer?'reader':'writer';
@@ -40,7 +42,7 @@ const familySync=(()=>{
    <div class="lookup"><small>Plan for ${dayName(last)}</small><h2>${label}</h2><p>${note}</p></div>
    ${recent.length?card('Recently completed','Latest sessions by scheduled date',list(recent.slice(0,7)),true):''}
    ${missed.length?card('Still to do',missed.slice(0,2).map(r=>r.title).join(' · '),list(missed)):''}
-   <p class="small explanation">Based on sessions marked complete in SAT Guide. External tests and PDF activity aren’t tracked.</p>`
+   <p class="small explanation">Based on sessions marked complete in SAT Mode. External tests and PDF activity aren’t tracked.</p>`
  }
  function panel(){
   const connected=get(key);
@@ -58,11 +60,11 @@ const familySync=(()=>{
    <p class="small explanation">Use the same browser each time. Clearing its storage requires a new pairing.</p><a class="link" href="./">Back to student app</a>`
   }
   const controls=connected?`<div class="lookup"><b>Sharing with Mom</b><p class="small">${time}</p>${message}${stop('Stop sharing')}</div>`:
-  `<div class="lookup"><b>Sharing is off</b><p class="small">On Mom’s device, open this app and choose <b>I’m Mom</b> to get a code. Pair only with someone you trust.</p>
+  `<div class="lookup"><b>Sharing is off</b><p class="small">On Mom’s phone, open SAT Mode and choose <b>I’m Mom → Get pairing code</b>. Enter her code here within 10 minutes.</p>
    <form onsubmit="event.preventDefault();familySync.pair(this.elements.code.value)">
    <label class="set" for="pairCode">Mom’s one-time code</label>
    <input id="pairCode" class="in" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="00000 00000" maxlength="11" required>
-   <p class="small explanation">Share only your SAT date, scheduled topics and completed sessions. Scores and answers stay private. Stop sharing anytime.</p>
+   <p class="small explanation">Share your SAT date, study plan and completed sessions with Mom. Scores and answers stay private. Stop sharing anytime to remove the shared copy.</p>
    <button class="play">Start sharing</button></form>${message}
    <a class="link" href="?mom${demo?'&demo':''}">I’m Mom · get a code</a></div>`;
   return title+controls+dashboard(snapshot())
@@ -70,7 +72,7 @@ const familySync=(()=>{
  async function api(action,body={},token=''){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
   try{
-   const response=await fetch('./family/'+action,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:controller.signal,cache:'no-store'});
+   const response=await fetch(endpoint+action,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
    if(!response.ok)throw {status:response.status};
    return await response.json()
   }finally{clearTimeout(timer)}
@@ -94,7 +96,7 @@ const familySync=(()=>{
    const data=viewer?null:snapshot();
    const result=await api(action,viewer?{}:{code:code.replace(/\s/g,''),progress:data});
    set(key,result[key]);error='';
-   if(viewer)invite=result;
+   if(viewer){invite=result;try{sessionStorage.setItem(prefix+'invite',JSON.stringify({code:result.code,expires:result.expires}))}catch{}}
    else{lastSent=JSON.stringify(data);updated=result.updated}
   }catch(e){error=problem(e)}
   finally{busy=false;refresh()}
@@ -123,7 +125,7 @@ const familySync=(()=>{
    const changed=error||updated!==result.updated||viewer&&JSON.stringify(result.progress)!==JSON.stringify(remote);
    if(viewer){
     remote=result.progress;
-    if(remote)invite=null;
+    if(remote){invite=null;try{sessionStorage.removeItem(prefix+'invite')}catch{}}
     else if(!invite){await api('disconnect',{},token);set(key,'');error='Request a fresh code.';refresh();return}
    }else lastSent=payload;
    error='';updated=result.updated;
@@ -139,8 +141,14 @@ const familySync=(()=>{
   }
  }
  function start(){
+  if(viewer&&get('reader')){
+   try{
+    const saved=JSON.parse(sessionStorage.getItem(prefix+'invite'));
+    if(saved&&/^[0-9]{10}$/.test(saved.code)&&saved.expires>Date.now()/1000)invite=saved
+   }catch{}
+  }
   poll(true);
-  setInterval(()=>poll(!viewer&&Date.now()/1000-updated>90),viewer?4000:15000);
+  setInterval(()=>poll(!viewer&&Date.now()/1000-updated>90),viewer?(cloud?8000:4000):15000);
   document.addEventListener('visibilitychange',()=>poll(true));
   window.addEventListener('online',()=>poll(true))
  }
