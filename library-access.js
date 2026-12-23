@@ -61,6 +61,7 @@ const libraryAccess = (() => {
    <button aria-pressed="${mode==='signup'}" onclick="libraryAccess.setMode('signup')">Create account</button>
    <button aria-pressed="${mode==='login'}" onclick="libraryAccess.setMode('login')">Sign in</button></div>
   <button class="ghost" onclick="libraryAccess.signInWithGoogle(this)">Continue with Google</button>
+  <p class="small explanation">The first time you sign in, Google may email you a summary of what you shared. If you recognize the sign-in, there’s nothing you need to do.</p>
   <p class="small explanation">If Google sign-in fails in an in-app browser, open SAT Mode directly in Safari or Chrome. You can also use email below.</p>
   <form onsubmit="event.preventDefault();libraryAccess.submit(this,event.submitter?.value||'login')">
    <label class="set" for="libraryEmail">Email</label>
