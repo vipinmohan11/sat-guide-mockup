@@ -14,6 +14,13 @@ const libraryAccess = (() => {
   await instance.authStateReady();
   user = instance.currentUser;
   if (user && !user.emailVerified && navigator.onLine) await user.reload().catch(()=>{});
+  if (navigator.onLine && instance.config.authDomain === location.hostname && takeGoogleRedirect()) {
+   try {
+    const result = await sdk.getRedirectResult(instance);
+    if(result)user=result.user;
+    else libraryMessage('Google sign-in did not finish. Try again or sign in with email.');
+   } catch (error) { explainGoogleError(sdk,error); }
+  }
   ready = true;
   sdk.onAuthStateChanged(instance, account => { user = account; render(); });
   render();
@@ -71,16 +78,35 @@ const libraryAccess = (() => {
   status('Opening Google sign-in…');
   try {
    const {sdk,instance} = await start();
-   await sdk.signInWithPopup(instance,new sdk.GoogleAuthProvider());
+   const provider=new sdk.GoogleAuthProvider();
+   if(instance.config.authDomain===location.hostname && matchMedia('(pointer:coarse)').matches){
+    sessionStorage.setItem('sat-mode-google-redirect','1');
+    await sdk.signInWithRedirect(instance,provider);
+    return
+   }
+   await sdk.signInWithPopup(instance,provider);
    libraryMessage('');
   } catch (error) {
-   if(error.code==='auth/account-exists-with-different-credential' && error.customData?.email){
-    const {sdk}=await start();
+   takeGoogleRedirect();
+   const sdk=await state?.then(result=>result.sdk,()=>null);
+   explainGoogleError(sdk,error);
+   if(pendingGoogle)render();
+   status(message);
+  } finally { button.disabled = false; }
+ }
+ function takeGoogleRedirect(){
+  try{
+   const pending=sessionStorage.getItem('sat-mode-google-redirect');
+   sessionStorage.removeItem('sat-mode-google-redirect');
+   return !!pending
+  }catch{return false}
+ }
+ function explainGoogleError(sdk,error) {
+   if(sdk && error.code==='auth/account-exists-with-different-credential' && error.customData?.email){
     const credential=sdk.GoogleAuthProvider.credentialFromError(error);
     if(credential)pendingGoogle={credential,email:error.customData.email.toLowerCase()};
     mode='login';
     libraryMessage('Sign in with your password to link Google to this account.');
-    render();
     return
    }
    const message = {
@@ -90,8 +116,7 @@ const libraryAccess = (() => {
     'auth/unauthorized-domain':'Google sign-in isn’t available on this address.',
     'auth/account-exists-with-different-credential':'Sign in with your existing email and password.'
    }[error.code];
-   status(message || 'Couldn’t sign in with Google. Try again or use email.');
-  } finally { button.disabled = false; }
+   libraryMessage(message || 'Couldn’t sign in with Google. Try again or use email.');
  }
  async function submit(form, action) {
   const email = form.elements.email.value.trim();
