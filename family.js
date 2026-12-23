@@ -5,7 +5,7 @@ const familySync=(()=>{
  const prefix=demo?(params.get('demo')==='practice'?'practice-family:':'sample-family:'):'sat-mode-family:';
  const get=k=>{try{return localStorage.getItem(prefix+k)||''}catch{return ''}};
  const set=(k,v)=>{if(v)localStorage.setItem(prefix+k,v);else localStorage.removeItem(prefix+k)};
- const cloud=location.origin==='https://vipinmohan11.github.io'&&location.pathname.startsWith('/sat-mode/');
+ const cloud=location.origin==='https://sat-mode.pages.dev'||location.origin==='https://vipinmohan11.github.io'&&location.pathname.startsWith('/sat-mode/');
  const endpoint=cloud?'https://sat-mode-family.ews--aper.workers.dev/family/':'./family/';
  const available=cloud||(location.protocol!=='file:'&&!location.hostname.endsWith('.github.io'));
  const viewer=available&&(params.has('mom')||(!demo&&!!get('reader')&&!get('writer')));

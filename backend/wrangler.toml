@@ -5,7 +5,7 @@ workers_dev = true
 preview_urls = false
 
 [vars]
-APP_ORIGIN = "https://vipinmohan11.github.io"
+APP_ORIGINS = "https://sat-mode.pages.dev,https://vipinmohan11.github.io"
 
 [observability]
 enabled = false

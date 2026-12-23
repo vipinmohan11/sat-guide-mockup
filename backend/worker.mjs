@@ -25,11 +25,13 @@ async function allow(db,ip,action,now) {
 }
 async function serve(request,env) {
   const db=env.DB;
-  const cors={'Access-Control-Allow-Origin':env.APP_ORIGIN,'Vary':'Origin',
+  const origin=request.headers.get('Origin');
+  const allowed=env.APP_ORIGINS.split(',').includes(origin);
+  const cors={'Access-Control-Allow-Origin':allowed?origin:'null','Vary':'Origin',
     'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Content-Type, Authorization',
     'Access-Control-Max-Age':'3600','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
   const reply=(status,data={})=>Response.json(data,{status,headers:cors});
-  if(request.headers.get('Origin')!==env.APP_ORIGIN)return reply(403);
+  if(!allowed)return reply(403);
   const match=/^\/family\/(invite|pair|read|sync|disconnect)$/.exec(new URL(request.url).pathname);
   if(!match)return reply(404);
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});

@@ -2,7 +2,7 @@
 
 A ten-week SAT study plan with optional practice, a 3D robotics lab and a family progress view.
 
-**Open it: https://vipinmohan11.github.io/sat-mode/**
+**Open it: https://sat-mode.pages.dev/**
 
 ## What's in it
 
@@ -13,7 +13,7 @@ A ten-week SAT study plan with optional practice, a 3D robotics lab and a family
 - **You** has stickers, themes and For Mom. Uploading SAT_help to Drive is separate from linking the app. No Drive credentials or PDFs belong in the repository.
 
 ## Family progress
-Mom opens [SAT Mode for Mom](https://vipinmohan11.github.io/sat-mode/?mom) on her phone and requests a pairing code. On the student’s phone, go to **You → For Mom** and approve sharing with that code. Keep using the same browser on each phone. Progress refreshes while the dashboard is open. The app does not send notifications or messages.
+Mom opens [SAT Mode for Mom](https://sat-mode.pages.dev/?mom) on her phone and requests a pairing code. On the student’s phone, go to **You → For Mom** and approve sharing with that code. Keep using the same browser on each phone. Progress refreshes while the dashboard is open. The app does not send notifications or messages.
 
 The hosted app uses a Cloudflare Worker and D1. Sharing is optional. Only the plan, selected SAT date, current plan day and completion flags are sent. The service stores a single current snapshot per active pairing, with separate read and update credentials. Disconnect removes the active record. Inactive records expire after 180 days. A daily cleanup removes expired records. Worksheet files, practice scores and backups stay off the service.
 
