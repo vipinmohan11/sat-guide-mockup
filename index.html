@@ -5,7 +5,9 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAT Mode</title>
-<meta name="app-version" content="10" data-updated="2026-12-23">
+<meta name="app-version" content="11" data-updated="2026-12-23">
+<meta name="library-endpoint" content="https://sat-mode-library.ews--aper.workers.dev">
+<meta name="firebase-library" content="{&quot;apiKey&quot;:&quot;AIzaSyCTixB_XHhB5Bf3zNQfWyi2dSCVWs4F3wk&quot;,&quot;authDomain&quot;:&quot;sat-mode.firebaseapp.com&quot;,&quot;projectId&quot;:&quot;sat-mode&quot;,&quot;appId&quot;:&quot;1:470569684981:web:015c350fbf98a804585abc&quot;}">
 <meta name="theme-color" content="#b9dcff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SAT Mode">
@@ -236,6 +238,7 @@ button.res{width:100%}
 </style>
 </head>
 <body><div class="app"><main id="m"></main><nav id="n" aria-label="Main"></nav></div>
+<script src="library-access.js"></script>
 <script src="family.js"></script>
 <script src="studio.min.js"></script>
 <script src="robot-studio.js"></script>
@@ -686,16 +689,18 @@ function directLibrary(){
  const [subject,domain,skill,counts]=shelf[skillIndex];
  const path='worksheet/'+skillIndex+'/'+(worksheet+1)+'/';
  const local=document.querySelector('meta[name="local-sheets"]');
- const questions=local?path+'q.pdf':sheetURL(false),answers=local?path+'a.pdf':sheetURL(true);
+ const questions=local?path+'q.pdf':sheetURL(false);
+ const answers=local?path+'a.pdf':sheetURL(true);
+ const hosted=!local&&libraryAccess.enabled;
  return `<div class="top"><h1 class="title">Study library</h1><button class="pill" onclick="go('Practice')">Back</button></div>
  <p class="lead">Choose a skill and open a practice set.</p>
  <label class="set" for="topicPick">Skill</label><select class="in" id="topicPick" onchange="skillIndex=+this.value;worksheet=0;draw()">
  ${['Math','Reading and Writing'].map(s=>`<optgroup label="${s}">${shelf.map(([kind,,name],i)=>kind===s?`<option value="${i}" ${skillIndex===i?'selected':''}>${name}</option>`:'').join('')}</optgroup>`).join('')}</select>
  ${chooseRobot(['Set 1','Set 2','Set 3'],worksheet,'worksheet')}
  <div class="lookup"><small>${subject} · ${domain}</small><h2>${skill}</h2><p>Set ${worksheet+1} · ${counts[worksheet]} questions</p>
- ${questions&&answers?`<a class="play" href="${questions}" target="_blank" rel="noopener">Open questions ↗</a>
+ ${hosted?libraryAccess.panel():questions&&answers?`<a class="play" href="${questions}" target="_blank" rel="noopener">Open questions ↗</a>
  <a class="ghost" href="${answers}" target="_blank" rel="noopener">Check answers ↗</a>
- <p class="small" style="margin-top:12px">PDFs from SAT_help on this computer.</p>`: `<p class="explanation">Select the SAT_help folder on this device to open your worksheets. Files stay on this device.</p>
+ <p class="small" style="margin-top:12px">Opens the PDF on this device.</p>`: `<p class="explanation">Select the SAT_help folder on this device to open your worksheets. Files stay on this device.</p>
  <label class="pill">Choose SAT_help<input type="file" webkitdirectory multiple hidden onchange="pickSheets(this.files)"></label>
  <p class="small" role="status">${sheetMessage}</p>`}</div>
  <div class="idea"><small>Try this first</small><h2>Start with five</h2><p>Mark anything you guessed. Check those answers first, even if you got them right.</p></div>`
