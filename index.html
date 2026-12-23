@@ -164,6 +164,36 @@ summary .ic{transition:transform .18s ease-out}[open]>summary .ic{transform:rota
 .in{width:100%;font:inherit;font-size:20px;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:14px 18px;margin-top:16px}
 #c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.seg.robotTabs{gap:0;justify-content:space-between;margin:9px -4px 12px}
+.robotTabs button{flex:0 1 auto;padding:0 6px;font-size:15px;border:0}
+@media(max-width:380px){.robotTabs button{font-size:14px;padding:0 4px}}
+@media(max-width:345px){.seg.robotTabs{display:grid;grid-template-columns:repeat(3,1fr)}}
+.lab{background:var(--card);border-radius:24px;padding:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 15%,transparent)}
+.lab h2,.rhead{font-size:26px;letter-spacing:-.7px;line-height:1.1;margin:14px 0 5px}
+.lab h2{margin:0;font-size:clamp(23px,6.6vw,32px)}
+.lab .seg{margin:0 0 12px;background:var(--bg);border-radius:26px;padding:3px;gap:0}
+.lab .seg button{border:0}
+.lab .seg [aria-pressed=true]{background:var(--pop);color:var(--onpop)}
+.lab svg{display:block;width:100%;border-radius:17px;margin:12px 0 0;background:#252353}
+.lab label{display:grid;grid-template-columns:80px minmax(0,1fr) 62px;align-items:center;font-size:16px;font-weight:700;gap:6px}
+.lab input{appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:44px;margin:0;touch-action:none;background:transparent;cursor:pointer}
+.lab input::-webkit-slider-runnable-track{height:9px;border-radius:6px;background:linear-gradient(to right,var(--pop) var(--pct),var(--bg) var(--pct))}
+.lab input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border:3px solid var(--ink);border-radius:50%;background:var(--pale);box-shadow:0 2px var(--ink)}
+.lab input::-moz-range-track{height:9px;border-radius:6px;background:var(--bg)}
+.lab input::-moz-range-progress{height:9px;background:var(--pop);border-radius:6px}
+.lab input::-moz-range-thumb{width:20px;height:20px;border:3px solid var(--ink);border-radius:50%;background:var(--pale)}
+.lab output{text-align:center;background:var(--bg);border-radius:10px;padding:5px 0;font-variant-numeric:tabular-nums}
+.lab strong{display:block;text-align:center;padding:10px 0 5px;color:var(--pop);font-size:16px}
+.lab .formula{background:var(--pale);padding:11px 13px;border-radius:14px;margin-top:10px;font-size:15px}
+.lab .top button{font-size:15px;font-weight:700;text-decoration:underline;min-height:44px;min-width:48px;text-align:right}
+.lab .top{padding:0 4px}
+.lab .brief{padding:0 4px;font-size:16px}
+.task{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 12px;width:100%;background:var(--card);margin-top:7px;border-radius:14px;font-weight:600}
+.task:before{content:'';flex:none;border:2px solid;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.task[aria-pressed=true]:before{content:'✓';background:var(--pop);color:var(--onpop);border-color:var(--pop)}
+.uniActions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.uniActions [aria-pressed=true]{background:var(--ink);color:var(--card)}
+
 </style>
 </head>
 <body><div class="app"><main id="m"></main><nav id="n" aria-label="Main"></nav></div>
@@ -338,19 +368,20 @@ const SITES=[['Question bank','One topic at a time','Official, free account',BAN
 let nick,asked,classes,weak,got,done,res,xmas,lidc,look,auto,run,keep,taps,real,now,day;
 const dark=matchMedia('(prefers-color-scheme:dark)');dark.addEventListener('change',()=>{if(auto)draw()});
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},arr=a=>Array.isArray(a)?a:[];
-function load(o){o=obj(o);nick=String(o.nick||'').slice(0,14);asked=!!o.asked;xmas=!!o.xmas;lidc=LIDS[o.lidc]?+o.lidc:0;look=LOOKS[o.look]?o.look:'cherry';auto=!!o.auto;run=o.run||null;keep=o.keep||null;taps=!!o.taps;
+function load(o){o=obj(o);robotMarks=new Set(arr(o.robotMarks).filter(k=>typeof k==="string"));nick=String(o.nick||'').slice(0,14);asked=!!o.asked;xmas=!!o.xmas;lidc=LIDS[o.lidc]?+o.lidc:0;look=LOOKS[o.look]?o.look:'cherry';auto=!!o.auto;run=o.run||null;keep=o.keep||null;taps=!!o.taps;
  classes=arr(o.classes).filter(i=>D[i]).map(Number);weak=arr(o.weak).filter(t=>T[t]);done=obj(o.done);res={};for(const[t,x]of Object.entries(obj(o.res)))if(T[t]&&LV[x?.l])res[t]={l:x.l,s:x.s?1:0};
  got={};for(const[i,p]of Object.entries(obj(o.got)))if(S[i]&&Array.isArray(p))got[+i]=[0,1,2].map(n=>Number(p[n])||0);setSat(o.sat);today()}
 function today(){real=realDay();day=now=clamp(real);week=Math.min(9,Math.max(0,now)/7|0)}
-const data=()=>({nick,asked,classes,weak,got,done,res,xmas,lidc,look,auto,sat,run,keep,taps}),save=()=>{try{localStorage[K]=JSON.stringify(data())}catch(e){}};
+const data=()=>({robotMarks:[...robotMarks],nick,asked,classes,weak,got,done,res,xmas,lidc,look,auto,sat,run,keep,taps}),save=()=>{try{localStorage[K]=JSON.stringify(data())}catch(e){}};
 // Finished days are stored by calendar date, so they stay right when the SAT date changes
 const dk=i=>start/DAY+i;
 // The WhatsApp number comes from the private link (#wa=...), never from this file. It stays on her phone.
 let phone=(()=>{const ok=v=>/^[1-9]\d{7,14}$/.test(v)?v:'';let v=ok(decodeURI(location.hash.match(/wa=([^&]*)/)?.[1]||'').replace(/\D/g,'').replace(/^00/,''));try{if(v)localStorage[K+'-wa']=v;else v=ok(localStorage[K+'-wa']||'')}catch(e){}return v})();
 function realDay(){const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-start)/DAY)}
 function clamp(i){return Math.min(NEXT,Math.max(PRE,i))}
-let tab='Now',week=0,lock=null,asking=false,robo='Join',way=0,fresh=-1,mom=false,wipe=false,here=false,party=/xmas/.test(location.hash),saved={};
+let tab='Now',week=0,lock=null,asking=false,robo='Lab',way=0,fresh=-1,mom=false,wipe=false,here=false,party=/xmas/.test(location.hash),saved={};
 try{saved=JSON.parse(localStorage[K]||'{}')}catch(e){}
+let robotMarks,grade=0,mission=0;
 load(saved);
 // The screens of any saved episode, or nothing if it no longer exists
 function screens(x){const o=run;try{run=x;const s=x&&scenes(x.id);return Array.isArray(s)&&s[x.i]?s:null}catch(e){return null}finally{run=o}}
@@ -420,9 +451,145 @@ function move(d){day=clamp(day+d);draw()}
 const card=(x,b,c,o)=>`<details name="r" ${o?'open':''}><summary><span>${x}<small>${b}</small></span>${down}</summary><div class="in2">${c}</div></details>`;
 const weekView=()=>`<div class="weeks" role="group" aria-label="Week">${[...Array(10)].map((_,i)=>`<button aria-label="Week ${i+1}" aria-pressed="${i===week}" onclick="week=${i};draw()"><span>${i+1}</span></button>`).join('')}</div><p class="small wk"><b>Week ${week+1}</b>, ${date(week*7,{month:'long',day:'numeric'})} to ${date(week*7+6,{month:'long',day:'numeric'})}</p>
  ${D.map((d,k)=>{const i=week*7+k,t=topic(i),min=MIN(t);return`<button class="ep ${i===now?'now':''}" onclick="day=${i};go('Now')"><span class="cell k-${KIND[t]||'card'}">${art(t)}</span><span><b>${NAMES[t]||t}</b><small>${i===now?'Today':d}${min>5?`, ${min===134?'2 h 14 min':min+' min'}`:''}</small></span>${done[dk(i)]?`<span class="ok" aria-label="Done">${ic('M4 13l5 5L20 6')}</span>`:'<i></i>'}</button>`}).join('')}<div class="two"><button class="pill" onclick="play('class')">Class days</button><button class="pill" onclick="play('weak')">Weak spots</button></div>`;
-const robots=()=>`<h1 class="title">Robots</h1><div class="seg">${['Join','Build','Study'].map(x=>`<button aria-pressed="${x===robo}" onclick="robo='${x}';draw()">${x}</button>`).join('')}</div>${robo==='Join'?G.map((g,i)=>card(g[0],g[1],`<p>${g[2]}</p>${ext(g[3],g[4],'link')}`,!i)).join('')
+const quests=[
+ ['Paper claw','10 min','Fold a strip of paper into a claw. Can you pick up a pencil without touching it? Try a different fold.'],
+ ['Robot vs. socks','5 min','Tell someone how to sort socks like a robot. They have to follow your exact words. Where did your instructions break?'],
+ ['Blind parking','10 min','Draw a parking spot on graph paper. Write a route in squares and turns. Let a friend test it with a coin.'],
+ ['The one-handed test','15 min','Design a pencil case you can open with one hand. Make a paper version and give it a try.'],
+ ['Sensor detective','10 min','Cover your phone’s camera halfway. What could a delivery robot miss? Sketch a backup sensor and where you’d put it.'],
+ ['Beat the wobble','20 min','Build a tower from scrap paper. Shake the table gently. Change one thing and test again.'],
+ ['Teach it a trick','30 min','Write a tiny Python loop that prints directions for a square. Change it to draw a triangle with turtle.'],
+ ['Meet the builders','This week','Ask a robotics team what broke before their last demo and how they fixed it. Try Join for ideas.']
+];
+const pathSteps=[
+ ['Try things',['Move the arm in Lab','Build something with paper or cardboard','Try a Python loop','Find a team you’d like to visit']],
+ ['Go deeper',['Pick a problem you care about','Test a prototype with a friend','Take a timed SAT practice test','Compare two robotics programs and their costs']],
+ ['Get ready to apply',['Check course and testing requirements for each uni','Put application and aid deadlines on your calendar','Ask teachers early about references','Explain a project you loved in your own words','Review and submit each application']]
+];
+
+function markRobot(key,button){
+ if(robotMarks.has(key))robotMarks.delete(key);else robotMarks.add(key);
+ button.setAttribute('aria-pressed',robotMarks.has(key));save()
+}
+const task=(key,title)=>`<button class="task" aria-pressed="${robotMarks.has(key)}" onclick="markRobot('${key}',this)">${title}</button>`;
+const chooseRobot=(items,index,field)=>`<div class="seg">${items.map((x,i)=>`<button aria-pressed="${i===index}" onclick="${field}=${i};draw()">${x}</button>`).join('')}</div>`;
+const roadmap=()=>`<h2 class="rhead">My roadmap</h2><p class="small">Go at your pace. Skip anything that doesn’t fit.</p>
+ ${chooseRobot(['Grade 10','Grade 11','Grade 12'],grade,'grade')}
+ <h2 class="rhead">${pathSteps[grade][0]}</h2>${pathSteps[grade][1].map((x,i)=>task('g'+grade+'-'+i,x)).join('')}
+ <button class="ghost" onclick="robo='${grade?'Unis':'Lab'}';draw()">${grade?'Explore universities':'Try the lab'}</button>`;
+const sideQuests=()=>`<h2 class="rhead">Side quests</h2><p class="small">Pick one for fun. No deadline.</p>${quests.map(([name,time,idea],i)=>card(name,time,`<p>${idea}</p>${task('q'+i,'Mission complete')}`,!i)).join('')}`;
+const schools=U.flatMap(group=>group[2]);
+function universities(){
+ const list=way===3?schools.filter(u=>robotMarks.has(u[0])):U[way][2];
+ return `<h2 class="rhead">University explorer</h2>
+ ${[...U.map(g=>g[0]),'My shortlist'].map((name,i)=>`<button class="way" aria-pressed="${i===way}" onclick="way=${i};draw()">${name}</button>`).join('')}
+ <p class="small" style="margin:12px 0">${way===3?(list.length?'Compare what you’d get to build. Check costs and aid on each school’s site.':'Open a university above and tap Save to add it here.'):U[way][1]}</p>
+ ${list.map(u=>card(u[0],u[1],`<p>${u[2]}</p>${u[3]?`<p>Previously listed SAT range: ${u[3]}. Check current admissions info before applying.</p>`:''}
+ <div class="uniActions">${ext(u[4],'See the program','link')}<button class="pill" aria-pressed="${robotMarks.has(u[0])}" onclick="saveSchool(${schools.indexOf(u)},this)">${robotMarks.has(u[0])?'Saved ✓':'Save'}</button></div>`)).join('')}`
+}
+function saveSchool(i,button){
+ const name=schools[i][0];markRobot(name,button);
+ if(way===3)draw();else button.textContent=robotMarks.has(name)?'Saved ✓':'Save'
+}
+// Each lab returns its drawing, feedback, and a short explanation for the current inputs.
+const sky=`<defs>
+ <linearGradient id="space" x2="0" y2="1"><stop stop-color="#211951"/><stop offset="1" stop-color="#7465cc"/></linearGradient>
+ <g id="spark" fill="#fff5ce" stroke="none"><path d="M0 -7Q1 -1 6 0Q1 1 0 7Q-1 1 -6 0Q-1 -1 0 -7"/></g>
+ </defs><rect width="320" height="204" fill="url(#space)" stroke="none"/>
+ <g stroke="none" fill="#ded9ff">${Array.from({length:43},(_,i)=>`<circle cx="${(i*131+11)%320}" cy="${(i*i*31+22)%150}" r="${i%3*.45+.45}"/>`).join('')}</g>
+ <use href="#spark" x="30" y="58"/><use href="#spark" x="193" y="26"/><use href="#spark" x="289" y="106"/>
+ <g transform="translate(259 46) rotate(-23)" stroke="none">
+ <circle r="26" fill="#ff977f"/><path d="M-25 -7Q1 -1 25 -7A26 26 0 0 0 -25 -7" fill="#ffd385"/>
+ <path d="M-22 14Q0 21 22 14A26 26 0 0 1 -22 14" fill="#f36474"/>
+ <path d="M-26 -5C-86 7 87 7 26 -5" fill="none" stroke="#ffe8aa" stroke-width="5"/></g>
+ <g stroke="none"><path d="M0 128Q45 100 105 145T217 133Q270 95 320 118V204H0" fill="#9184dd"/>
+ <path d="M0 111Q62 142 154 143T320 124V204H0" fill="#5953a4"/>
+ <path d="M0 158Q148 139 320 158V204H0" fill="#c6bcff"/>
+ <path d="M0 186Q112 174 320 185V204H0" fill="#a699ef"/>
+ <path d="M16 170h11m83 22h23m115-23h22m17 24h9m-84-5h7" stroke="#786bc7" stroke-width="4"/></g>`;
+const bot=(x,y)=>`<g transform="translate(${x} ${y})" stroke-width="3">
+ <ellipse cy="22" rx="33" ry="5" fill="#6554b0" stroke="none"/>
+ <path d="M0 -16v-10"/><circle cy="-27" r="4" fill="#ffca42"/>
+ <rect x="-28" y="-13" width="56" height="25" rx="8" fill="#ff615e"/>
+ <rect x="-23" y="-21" width="46" height="36" rx="12" fill="#fff7df"/>
+ <rect x="-17" y="-15" width="34" height="21" rx="9" fill="#252148"/>
+ <path d="M-7 -7v5M7 -7v5" stroke="#7cfaff" stroke-width="4"/>
+ <rect x="-26" y="10" width="52" height="13" rx="6" fill="#ff6258"/>
+ ${[-17,0,17].map(cx=>`<circle cx="${cx}" cy="17" r="7" fill="#968cdb"/>`).join('')}</g>`;
+function armLab(a,b){
+ const rad=Math.PI/180,x=65+80*Math.cos(a*rad),y=155-80*Math.sin(a*rad);
+ const tip=x+70*Math.cos((a-b)*rad),h=y-70*Math.sin((a-b)*rad);
+ const d=Math.hypot(tip-181,h-89),hit=d<=9;
+ const link=`M65 155L${x} ${y} ${x+49*Math.cos((a-b)*rad)} ${y-49*Math.sin((a-b)*rad)}`;
+ return [`<g transform="translate(0 13)">
+ <path d="${link}" stroke-width="20"/><path d="${link}" stroke="#ff615e" stroke-width="14"/>
+ <path d="${link}" stroke="#ffcf96" stroke-width="3" stroke-dasharray="6 7"/>
+ <circle cx="${x}" cy="${y}" r="14" fill="#fff7df" stroke-width="3"/>
+ <circle cx="${x}" cy="${y}" r="6" fill="#ff655c" stroke-width="3"/>
+ ${bot(65,151)}
+ <g transform="translate(181 89)">
+ <circle r="22" stroke="#fff9cd" stroke-width="2" stroke-dasharray="3 6"/>
+ <path d="M0 -15L5 -6 16 -4 8 4 10 15 0 10 -10 15 -8 4 -16 -4 -5 -6Z" fill="#ffda40" stroke-width="2"/>
+ <path d="M-3 -1v3m6 -3v3" stroke-width="2.5"/></g>
+ <circle cx="${tip}" cy="${h}" r="15" stroke-width="9"/>
+ <circle cx="${tip}" cy="${h}" r="15" stroke-width="5" stroke="${hit?'#8cffb6':'#72faff'}"/></g>`,
+ hit?'Star caught!':`Move the ring ${[Math.abs(tip-181)>5?(tip<181?'right':'left'):'',Math.abs(h-89)>5?(h<89?'down':'up'):''].filter(Boolean).join(' and ')}.`,
+ `The forearm angle is ${a}° − ${b}° = ${a-b}°. Match the two angles to make it horizontal.`]
+}
+function driveLab(speed,time){
+ const distance=speed*time;
+ return [`<path d="M20 166H300" stroke-width="4"/>
+ ${Array.from({length:13},(_,i)=>`<path d="M${40+i*20} 169v6" stroke-width="2"/>`).join('')}
+ <path d="M160 163V40" stroke-width="4"/><path d="M160 40h58l-9 16 9 16h-58Z" stroke-width="3" fill="#ffdc58"/>
+ <text x="185" y="61" fill="#211951" stroke="none" font-size="15" text-anchor="middle" font-weight="800">30 m</text>
+ <path d="M40 166H${40+distance*4}" stroke="#ff655c" stroke-width="4"/>${bot(40+distance*4,141)}`,
+ distance===30?'Parked! Try a different speed.':`${Math.abs(30-distance)} m ${distance<30?'short':'too far'}.`,
+ `Distance = speed × time. At ${speed} m/s for ${time} seconds, you travel ${distance} m.`]
+}
+function powerLab(motor,camera){
+ const left=100-motor-camera;
+ return [`<path d="M108 161H133Q146 161 146 148V120" stroke-width="6"/>
+ <rect x="235" y="79" width="22" height="32" rx="7" fill="#ffbe56" stroke-width="4"/>
+ <rect x="53" y="54" width="192" height="82" rx="17" fill="#fff7df" stroke-width="4"/>
+ <rect x="62" y="63" width="${left*1.74}" height="64" rx="9" fill="${left<25?'#ff8577':'#6ff3be'}" stroke="none"/>
+ <path d="M105.5 55v80" stroke-dasharray="4 5" stroke-width="2"/>
+ <text x="160" y="107" fill="#211951" stroke="none" font-size="35" font-weight="800" text-anchor="middle">${left}%</text>${bot(81,150)}`,
+ left===25?'Perfect. Enough power to get home.':left<25?'Use less power to make it home.':'You can spend more on exploring.',
+ `100% − ${motor}% − ${camera}% = ${left}%. Both controls use a share of the full charge.`]
+}
+const labs=[
+ ['Catch the star','Slide both joints to circle the star.',[['Shoulder',20,90,75,'°'],['Elbow',0,60,40,'°']],armLab,'Trigonometry'],
+ ['Park the rover','Stop the rover at the 30 m flag.',[['Speed',1,6,3,' m/s'],['Time',1,10,4,' s']],driveLab,'Linear equations'],
+ ['Get home','Save exactly 25% for the ride home.',[['Motor',10,60,40,'%'],['Camera',0,40,15,'%']],powerLab,'Percentages']
+];
+function renderExperiment(values){
+ const [picture,status,math]=labs[mission][3](...values);
+ return [`<svg viewBox="0 0 320 204" aria-hidden="true" fill="none" stroke="#1b163b" stroke-linejoin="round" stroke-linecap="round">${sky}${picture}</svg><strong>${status}</strong>`,
+ `<b>${labs[mission][4]}.</b> ${math}`]
+}
+const fillLab=(v,min,max)=>100*(v-min)/(max-min)+'%';
+function slideLab(){
+ const values=[...m.querySelectorAll('.lab input')].map((el,i)=>{
+  el.style.setProperty('--pct',fillLab(el.value,el.min,el.max));
+  el.nextElementSibling.value=el.value+labs[mission][2][i][4];return +el.value
+ });
+ const [scene,formula]=renderExperiment(values);
+ document.getElementById('experiment').innerHTML=scene;
+ m.querySelector('.formula').innerHTML=formula
+}
+function lab(){
+ const [title,intro,controls]=labs[mission];
+ const [scene,formula]=renderExperiment(controls.map(c=>c[3]));
+ return `<section class="lab">${chooseRobot(['Arm','Rover','Battery'],mission,'mission')}
+ <div class="top"><h2>${title}</h2><button onclick="draw()">Reset</button></div><p class="brief">${intro}</p>
+ <div id="experiment" aria-live="polite">${scene}</div>
+ ${controls.map(([label,min,max,v,unit])=>`<label>${label}<input type="range" min="${min}" max="${max}" value="${v}" style="--pct:${fillLab(v,min,max)}" aria-label="${label}" oninput="slideLab()"><output>${v}${unit}</output></label>`).join('')}
+ <p class="formula">${formula}</p></section>`
+}
+const robots=()=>`<h1 class="title">Robots</h1><div class="seg robotTabs">${['Lab','Build','Join','Quests','Unis','Roadmap'].map(x=>`<button aria-pressed="${x===robo}" onclick="robo='${x}';draw()">${x}</button>`).join('')}</div>${robo==='Join'?G.map((g,i)=>card(g[0],g[1],`<p>${g[2]}</p>${ext(g[3],g[4],'link')}`,!i)).join('')
  :robo==='Build'?P.map(p=>card(p[0],p[1]+'. '+p[2]+'.',`<p><b>Start:</b> ${p[3]}</p><p><b>Then:</b> ${p[4]}</p>`)).join('')
- :`${U.map((g,i)=>`<button class="way" aria-pressed="${i===way}" onclick="way=${i};draw()">${g[0]}</button>`).join('')}<p class="small" style="margin-top:12px">${U[way][1]}</p>${U[way][2].map(u=>card(u[0],u[1],`<p>${u[2]}</p>${u[3]?`<p>Half of the students there scored ${u[3]} on the SAT.</p>`:''}${ext(u[4],'See the program','link')}`)).join('')}`}`;
+ :robo==='Quests'?sideQuests():robo==='Roadmap'?roadmap():robo==='Unis'?universities():lab()}`;
+
 const episodes=()=>`<h1 class="title">Ten weeks to ${SATS[sat][0]}</h1>${weekView()}`;
 const book=()=>`<h1 class="title">Tips</h1><p class="small" style="margin-top:6px">Read one when you’re stuck. Each takes a minute.</p><button class="wide" onclick="go('Practice')"><span><b>Practice for free</b><small>Six good sites, and when to use each</small></span>${ic(RIGHT)}</button><div class="two">${BOOK.map(b=>`<button class="tile k-${b[4]}" onclick="play('${b[0]}')">${art(b[3])}<b>${b[1]}</b><small>${b[2]}</small></button>`).join('')}</div>`;
 const practice=()=>`<div class="top"><h1 class="title">Practice for free</h1><span><button class="pill" onclick="go('Playbook')">Done</button></span></div>${SITES.map(x=>`<a class="res" href="${x[3]}" target="_blank" rel="noopener"><span><b>${x[0]}</b><small>${x[1]}</small><small class="tag">${x[2]}</small></span>${ic('M8 6h10v10M18 6L6 18')}</a>`).join('')}`;
@@ -436,7 +603,7 @@ function settings(){return `<div class="top"><h1 class="title">Settings</h1><spa
  <button class="sw" role="switch" aria-checked="${auto}" onclick="auto=!auto;draw()"><span>Use Night when my phone is dark</span><i></i></button>
  <p class="set" style="margin-top:4px">Laptop color</p><div class="lids">${LIDS.map((l,i)=>`<button style="background:${l[1]}" aria-label="${l[0]}" aria-pressed="${i===lidc}" onclick="lidc=${i};draw()"></button>`).join('')}</div>
  <p class="set">New phone?</p><div class="seg" style="margin:0"><button onclick="backup()">Save a backup</button><button onclick="document.getElementById('bf').click()">Load a backup</button></div><input id="bf" type="file" accept=".json,application/json" hidden onchange="restore(this.files[0])"><p class="status" role="status"></p>
- ${wipe?`<p class="set">Delete your name, episodes and stickers? You can’t undo this.</p><div class="seg" style="margin:0"><button onclick="wipe=false;draw()">Keep it all</button><button onclick="load({xmas});wipe=false;tab='Now';draw()">Delete it all</button></div>`:`<button class="link" style="margin-top:14px" onclick="wipe=true;draw()">Start over</button>`}`}
+ ${wipe?`<p class="set">Delete your name, episodes, stickers and Robots progress? You can’t undo this.</p><div class="seg" style="margin:0"><button onclick="wipe=false;draw()">Keep it all</button><button onclick="load({xmas});wipe=false;tab='Now';draw()">Delete it all</button></div>`:`<button class="link" style="margin-top:14px" onclick="wipe=true;draw()">Start over</button>`}`}
 const tell=t=>{const e=m.querySelector('.status');if(e)e.textContent=t};
 async function backup(){const f=new File([JSON.stringify({app:'satguide',phone,...data(),run:null,keep:null})],'sat-guide-backup.json',{type:'application/json'});
  if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}

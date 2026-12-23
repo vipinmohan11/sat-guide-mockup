@@ -8,7 +8,7 @@ A ten-week SAT plan that works like a series. You get one episode a day, and Fri
 
 - **Today** has a Play button. A normal episode is one tip, five questions without a clock, then ten with it. It takes about 40 minutes. If you only have 10, there's a short version.
 - **Episodes** shows every week. Some Saturdays are a full practice test. Sundays are Bloopers, where you redo what you got wrong.
-- **Robots** has small things to build, teams to join and universities where you can study this stuff.
+- **Robots** has three interactive labs, side quests, things to build and teams to join. Save universities in Unis and tick off ideas for grades 10–12 in Roadmap. These choices stay on your device and travel with your backup.
 - **Tips** are for when you're stuck, too slow or making silly mistakes. There's also a list of six free practice sites.
 - **You** is a laptop you can cover in stickers. The six color themes are in Settings.
 
