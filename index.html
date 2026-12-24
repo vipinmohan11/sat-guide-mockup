@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAT Mode</title>
-<meta name="app-version" content="16" data-updated="2026-12-23">
+<meta name="app-version" content="17" data-updated="2026-12-23">
 <meta name="library-endpoint" content="https://sat-mode-library.ews--aper.workers.dev">
 <meta name="firebase-library" content="">
 <meta name="theme-color" content="#b9dcff">
@@ -277,6 +277,7 @@ button.res{width:100%}
 .lookup h2{font-size:22px;line-height:1.13;margin:6px 0}
 .lookup .small{margin-top:5px}
 #topicPick{margin-top:4px}
+.library-subjects button{min-width:0;height:auto;min-height:44px;padding:5px 8px;line-height:1.15}
 .lead{margin:8px 0 12px;font-size:16px}.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.mini .tile{min-height:130px;text-decoration:none}.mini .tile svg.a{width:62px;height:62px;top:3px;right:5px}.mockday{margin:18px 0 24px}.mockday h1{font-size:clamp(43px,14vw,62px);margin:8px 0}.mockday svg.a{width:80px;height:80px;float:right;margin:4px 0 10px 4px}.mockday .play{clear:both}.history{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #0002}.track{display:flex;justify-content:space-between;margin:16px 0;text-align:center}.track small{display:block;font-size:12px;margin:4px 0}.dotday{display:grid;place-items:center;width:clamp(25px,8vw,32px);aspect-ratio:1;border-radius:50%;font-size:18px}.okday{background:#164f42;color:white}.late{background:white;color:var(--ink)}.rest{background:#0001}.wide small{display:block;margin-top:3px}.lookup .ghost{margin-top:8px}.res small{margin-top:2px}.idea h2{font-size:26px}
 .paircode{letter-spacing:.06em;font-variant-numeric:tabular-nums;font-size:clamp(23px,7vw,32px)!important}
 .explanation{margin:12px 0}
@@ -708,6 +709,13 @@ function dailyIdea(){
  return `<div class="idea"><small>Today’s tip · ${date(real,{month:'short',day:'numeric'})}</small><h2>${title}</h2><p>${body}</p></div>`
 }
 let skillIndex=0,worksheet=0;
+const librarySubjects=['Math','Reading and Writing'];
+function chooseLibrarySubject(subject){
+ if(shelf[skillIndex][0]===subject)return;
+ skillIndex=shelf.findIndex(entry=>entry[0]===subject);
+ worksheet=0;
+ draw()
+}
 const lessonSkills={'Equations':'Linear Equations in One Variable','Transitions':'Transitions','Systems':'Systems of Linear Equations','Punctuation':'Boundaries','Quadratics':'Nonlinear Functions','Verbs':'Form, Structure, and Sense','Words':'Words in Context','Percents':'Percentages','Evidence':'Command of Evidence','Triangles':'Right Triangles and Trigonometry','Main idea':'Central Ideas and Details'};
 function openShelf(t){
  const i=shelf.findIndex(x=>x[2]===lessonSkills[t]);
@@ -743,8 +751,12 @@ function directLibrary(){
  const hosted=!local&&libraryAccess.enabled;
  return `<div class="top"><h1 class="title">Study library</h1><button class="pill" onclick="go('Practice')">Back</button></div>
  <p class="lead">Choose a skill and open a practice set.</p>
+ <p class="set" id="librarySubjectLabel">Subject</p>
+ <div class="seg library-subjects" role="group" aria-labelledby="librarySubjectLabel">
+ ${librarySubjects.map(name=>`<button aria-pressed="${name===subject}" onclick="chooseLibrarySubject('${name}')">${name}</button>`).join('')}
+ </div>
  <label class="set" for="topicPick">Skill</label><select class="in" id="topicPick" onchange="skillIndex=+this.value;worksheet=0;draw()">
- ${['Math','Reading and Writing'].map(s=>`<optgroup label="${s}">${shelf.map(([kind,,name],i)=>kind===s?`<option value="${i}" ${skillIndex===i?'selected':''}>${name}</option>`:'').join('')}</optgroup>`).join('')}</select>
+ ${shelf.map(([kind,,name],i)=>kind===subject?`<option value="${i}" ${skillIndex===i?'selected':''}>${name}</option>`:'').join('')}</select>
  ${chooseRobot(['Set 1','Set 2','Set 3'],worksheet,'worksheet')}
  <div class="lookup"><small>${subject} · ${domain}</small><h2>${skill}</h2><p>Set ${worksheet+1} · ${counts[worksheet]} questions</p>
  ${hosted?libraryAccess.panel():questions&&answers?`<a class="play" href="${questions}" target="_blank" rel="noopener">Open questions ↗</a>
